@@ -67,6 +67,15 @@ describe('advertising restrictions', () => {
 });
 
 describe('copy quality', () => {
+  it('gives four reasons without testimonials or promises of a confirmed appointment', () => {
+    const home = pages.find(p => p.route === '/')!;
+    const points = home.dom.querySelectorAll('main [data-reasons] li');
+    expect(home.dom.querySelector('[data-reasons] h2')?.structuredText.trim()).toBe('Why clients choose us');
+    expect(points).toHaveLength(4);
+    expect(new Set(points.map(point => point.structuredText)).size).toBe(4);
+    expect(visibleText(home)).toMatch(/appointment.*confirmed separately/i);
+    expect(visibleText(home)).not.toMatch(/clients served|why clients trust us/i);
+  });
   it('uses practice voice rather than a third-person biography', () => {
     for (const page of pages) {
       expect(visibleText(page), page.route).not.toMatch(/Saurabh(?: Harjani)?(?:[’']s| (?:is|has|examines|advises|drafts))|\bhis (work|experience|practice)\b/i);
@@ -97,9 +106,16 @@ describe('copy quality', () => {
     }
   });
 
-  it('shows the qualification and explains the limits of a title report', () => {
+  it('uses professional experience, not academic credentials, including in metadata', () => {
+    for (const page of pages) {
+      expect(page.html, page.route).not.toMatch(/BBA[- ]?LLB|IPR Honours|qualifications?\b|bachelor[’']?s? degree|alumniOf|educationalCredential/i);
+    }
     const profile = pages.find((p) => p.route === '/profile')!;
-    expect(visibleText(profile)).toContain('BBA-LLB (IPR Honours)');
+    expect(visibleText(profile)).toMatch(/Title examination/i);
+    expect(visibleText(profile)).toMatch(/liquidation reports/i);
+  });
+
+  it('explains the limits of a title report', () => {
     const guide = pages.find((p) => p.route === '/practice-areas/property-title-search')!;
     expect(visibleText(guide)).toMatch(/cannot guarantee clear title/i);
     expect(visibleText(guide)).toMatch(/No single period applies/i);

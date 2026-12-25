@@ -66,11 +66,12 @@ async function inventory(browser) {
         robots: document.querySelector('meta[name=robots]')?.content,
         nav: [...document.querySelectorAll('header nav a')].map(a=>a.textContent.trim()),
         contactCounts: ['header','[data-nav-panel]'].map(s=>document.querySelectorAll(`${s} a[href$="/contact"]`).length),
-        paragraphs: [...main.querySelectorAll('p')].filter(p=>!p.closest('.disclaimer, nav, details'))
+        paragraphs: [...main.querySelectorAll('p')].filter(p=>!p.closest('.disclaimer, nav, details, .consult-form'))
           .map(p=>p.innerText.trim().replace(/\s+/g,' ')).filter(t=>t.split(' ').length>=18),
         active: document.querySelector('header nav [aria-current=page]')?.innerText,
         topics: [...main.querySelectorAll('.hero__index-item')].map(e=>e.innerText),
-        categories: [...main.querySelectorAll('.hero__index-title, .pa-row__title, #practiceArea option:not([disabled]), section[id] h2')].map(e=>e.textContent.trim()),
+        categories: [...main.querySelectorAll(main.querySelector('.hero') ? '.hero__index-title' :
+          '.pa-row__title, #practiceArea option:not([disabled]), section[id] h2')].map(e=>e.textContent.trim()),
         brokenImages: [...document.images].filter(i=>i.complete && !i.naturalWidth).length,
         questions: main.querySelectorAll('details').length,
         footer: [...document.querySelectorAll('footer a')].filter(a=>a.getClientRects().length).map(a=>a.href),
@@ -144,6 +145,8 @@ async function editorialChecks(browser) {
         beforeFooter:Math.round(document.querySelector('footer').getBoundingClientRect().top),
         total:document.documentElement.scrollHeight, height:innerHeight,
         words:main.innerText.trim().split(/\s+/).length,
+        introductionWords:[...main.querySelectorAll(':scope > section:not(#consultation)')]
+          .map(s=>s.innerText).join(' ').trim().split(/\s+/).length,
         practiceLinks:hrefs.length,distinct:new Set(hrefs).size,
         sections:main.querySelectorAll(':scope > section').length,
       };
@@ -154,8 +157,17 @@ async function editorialChecks(browser) {
   result.homeComparison={previous,current};
   test('Brevity','Measure Home at 390 x 844 after font load','No more than four screens before footer',
     current.beforeFooter<=4*current.height,`${current.beforeFooter}px vs ${previous.beforeFooter}px`);
-  test('Brevity','Count main Home text','At most 150 words outside header and footer',
-    current.words<=150,`${current.words} vs ${previous.words} words`);
+  test('Brevity','Count homepage editorial copy','At most 150 words before the consultation form section',
+    current.introductionWords<=150,`${current.introductionWords} editorial words; ${current.words} total including consultation`);
+  const layout=await page.locator('main > section').evaluateAll(sections=>sections.map(s=>s.querySelector('h1,h2')?.innerText.trim().replace(/\s+/g,' ')));
+  test('Navigation','Follow the vertical homepage sequence','Introduction, practice areas, reasons and consultation',
+    layout.length===4 && layout.slice(1).join('|')==='Areas of practice|Why clients choose us|Consultation',layout.join('; '));
+  const cta=page.getByRole('link',{name:'Book a consultation'});
+  await cta.click();
+  await page.locator('#consultation #fullName').waitFor();
+  await page.waitForFunction(()=>document.querySelector('#fullName').getBoundingClientRect().bottom<=innerHeight,null,{timeout:5000});
+  test('Navigation','Use Book a consultation','Jump to the form on Home without changing pages',
+    page.url()===`${base}#consultation` && await page.locator('#consultation').evaluate(el=>el===document.activeElement),page.url());
   test('Brevity','Count practice destinations on Home','One link to each of four practice areas',
     current.distinct===4 && current.practiceLinks===4,`${current.practiceLinks} links to ${current.distinct} destinations`);
   const home=data.get('');
@@ -471,7 +483,9 @@ function grade(){
   score('Clarity','Process and title limitations are explained',/cannot guarantee clear title/i.test(all) &&
     data.get('faq/').answers.some(t=>/no single period/i.test(t)) && ok('FAQ'));
   score('Fit','All eleven client tasks have supporting text and a contact path',ok('Fit'));
-  score('Fit','Profile provides a degree and specific experience',/BBA-LLB/i.test(profile.text) && /recovery suits|suits.*recover/i.test(profile.text));
+  score('Fit','Specific transaction and litigation experience without academic credentials',
+    /title examination/i.test(profile.experience) && /recovery suits|suits.*recover/i.test(profile.experience) &&
+    !/BBA-LLB|IPR Honours|qualifications?\b/i.test(all));
   score('Fit','Profile or contact identifies a city, courts or regions served',/office address|chambers|courts & forums|jurisdiction|based in|practis(?:es|ing) in|serves clients in/i.test(profile.text+contact.text));
   score('Fit','Explains inquiry versus engagement',/does not by itself create/i.test(contact.text));
   score('Navigation','All destinations load with valid internal links',ok('Links','Route'));

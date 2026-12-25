@@ -128,7 +128,9 @@ export const site = {
   // 6. PROFILE CONTENT
   // --------------------------------------------------------------------------
   profile: {
-    /** Two or three sentences. Appears on the home page profile section. */
+    /** ⚖️ Publish only a verified and approved practice start year, not the enrolment or site year. */
+    practisingSince: null as number | null,
+    /** Two or three sentences introducing the practice on Profile. */
     summary:
       'We advise individuals and businesses on property transactions, civil and commercial disputes, trade marks and corporate insolvency.',
 
@@ -151,14 +153,6 @@ export const site = {
       { meta: 'Trade marks', label: 'Prosecution and infringement', detail: 'Work on trade mark applications before the Registry and representation in infringement proceedings.' },
       { meta: 'Disputes', label: 'Consumer and commercial litigation', detail: 'Consumer complaints, suits for recovery of dues and infringement proceedings.' },
       { meta: 'Insolvency', label: 'Corporate insolvency resolution and liquidation', detail: 'Preparation of asset memorandums, preliminary reports and liquidation reports.' },
-    ] as Credential[],
-
-    /** EDUCATION — e.g. { label: 'LL.B.', detail: '[University]', meta: '[Year]' } */
-    education: [] as Credential[],
-
-    /** QUALIFICATIONS & CERTIFICATIONS — e.g. Trade Marks Agent registration. */
-    qualifications: [
-      { meta: 'Degree', label: 'BBA-LLB (IPR Honours)', detail: 'Honours in Intellectual Property Rights' },
     ] as Credential[],
 
     /** PROFESSIONAL MEMBERSHIPS — bar associations, IP associations, etc. */

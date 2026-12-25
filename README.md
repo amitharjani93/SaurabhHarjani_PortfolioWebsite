@@ -121,10 +121,9 @@ Almost everything about the practice lives in **one file**.
 | Social sharing image | `assets.ogImage` |
 | LinkedIn / X / Instagram | `social.*` |
 | Short profile summary | `profile.summary` |
+| Homepage practice start year | `profile.practisingSince` — leave null until independently confirmed and approved; never infer from enrolment |
 | Full biography (profile page) | `profile.biography` |
 | Experience | `profile.experience` |
-| Education | `profile.education` |
-| Qualifications | `profile.qualifications` |
 | Professional memberships | `profile.memberships` |
 | Courts and forums | `profile.jurisdictions` |
 | Languages | `profile.languages` |
@@ -240,6 +239,12 @@ To attach FAQs to it, add entries to `src/config/faq.ts` with the same `faqKey`.
 ---
 
 ## Consultation inquiries and the future backend
+
+The homepage action scrolls to `#consultation` below the four practice areas
+and “Why clients choose us”. Home and Contact use the same form component.
+An inquiry does not reserve a slot. Keep the confirmation note with the button.
+The four reasons describe professional work, not endorsements. The website
+focuses on experience, not degrees or unverified client counts.
 
 The form is deliberately separated from the way inquiries are delivered. All of
 that logic sits in **`src/services/consultation.ts`**, behind one function:
@@ -397,7 +402,7 @@ client. The following must be supplied and reviewed before it goes live.
 
 - [ ] Confirm the configured email and phone; add a chambers address only if supplied
 - [ ] Bar Council of enrolment, enrolment number and year
-- [ ] Confirm BBA-LLB (IPR Honours); add other credentials only when verified
+- [ ] Confirm experience descriptions and the four reasons on Home
 - [ ] Courts and forums before which the practice appears
 - [ ] Languages the practice works in
 - [ ] Professional photograph

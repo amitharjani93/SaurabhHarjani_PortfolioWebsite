@@ -112,8 +112,8 @@ describe('consultation form', () => {
     const text = phone.querySelector('[data-phone-text] .contact-row__value')!.structuredText.trim();
     expect(phone.querySelector('a[data-phone-call]')?.getAttribute('href')).toBe(`tel:${text.replace(/\s/g, '')}`);
     expect(phone.querySelector('button[data-copy]')?.getAttribute('data-copy')).toBe(text);
-    const home = pages.find((p) => p.route === '/')!;
-    expect(home.dom.querySelector('button[data-phone-copy]')?.getAttribute('data-copy')).toBe(text);
+    const guide = pages.find((p) => p.route === '/practice-areas/property-title-search')!;
+    expect(guide.dom.querySelector('button[data-phone-copy]')?.getAttribute('data-copy')).toBe(text);
   });
 
   it('does not expose a usable form until the submit handler is installed', () => {
@@ -129,11 +129,18 @@ describe('consultation form', () => {
     expect(labels).toMatch(/invoices|recovery/i);
   });
 
-  it('shows one practice list, one profile link and one header contact action', () => {
+  it('keeps a single home action directly below the introduction, with ordinary navigation', () => {
     const home = pages.find(p => p.route === '/')!.dom;
     expect(home.querySelectorAll('main .hero__index-item')).toHaveLength(4);
     expect(home.querySelectorAll('main .pa-row, main .process__step, main .consult-step')).toHaveLength(0);
-    expect(home.querySelectorAll('main a[href$="/profile"]')).toHaveLength(1);
+    expect(home.querySelectorAll('main a.btn')).toHaveLength(1);
+    expect(home.querySelector('.hero__lede + a[href="#consultation"]')?.structuredText.trim()).toBe('Book a consultation');
+    expect(home.querySelectorAll('main form[data-consultation-form]')).toHaveLength(1);
+    expect(home.querySelectorAll('main > section').map(s => s.querySelector('h1, h2')?.structuredText.trim().replace(/\s+/g,' '))).toEqual([
+      'Legal advice for individuals and businesses.', 'Areas of practice', 'Why clients choose us', 'Consultation',
+    ]);
+    expect(home.querySelector('header a[href$="/profile"]')).not.toBeNull();
+    expect(home.querySelector('header .header-cta')).toBeNull();
     expect(home.querySelectorAll('header a[href$="/contact"]')).toHaveLength(1);
     expect(home.querySelectorAll('[data-nav-panel] a[href$="/contact"]')).toHaveLength(1);
   });

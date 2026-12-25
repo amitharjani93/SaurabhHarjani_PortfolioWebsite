@@ -46,6 +46,14 @@ describe('navigation', () => {
 });
 
 describe('site identity', () => {
+  it('only accepts a supplied practice start year in the past or present', () => {
+    const year = site.profile.practisingSince;
+    if (year === null) return;
+    expect(Number.isInteger(year)).toBe(true);
+    expect(year).toBeGreaterThan(1900);
+    expect(year).toBeLessThanOrEqual(new Date().getFullYear());
+  });
+
   it('has a name, title and positioning line', () => {
     expect(site.name.trim()).not.toBe('');
     expect(site.title.trim()).not.toBe('');
@@ -110,8 +118,6 @@ describe('placeholder handling', () => {
   it('keeps every credential list an array, so the profile page can hide empty sections', () => {
     for (const list of [
       site.profile.experience,
-      site.profile.education,
-      site.profile.qualifications,
       site.profile.memberships,
       site.profile.jurisdictions,
       site.profile.languages,
@@ -123,8 +129,6 @@ describe('placeholder handling', () => {
   it('gives every supplied credential both a label and a detail', () => {
     for (const entry of [
       ...site.profile.experience,
-      ...site.profile.education,
-      ...site.profile.qualifications,
       ...site.profile.memberships,
     ]) {
       expect(entry.label.trim()).not.toBe('');

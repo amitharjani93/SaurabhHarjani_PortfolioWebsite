@@ -27,7 +27,7 @@ process:
   - title: 'Reconcile asset information'
     body: 'Compare asset schedules with deeds, financing documents and correspondence. Note where an identifier, amount or description differs.'
   - title: 'Document the findings'
-    body: 'Record the sources, any qualifications and the outstanding requests for information in the relevant memorandum or report.'
+    body: 'Record the sources, any limitations and the outstanding requests for information in the relevant memorandum or report.'
 ---
 
 When a company enters insolvency proceedings, a supplier may be concerned

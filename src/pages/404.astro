@@ -8,7 +8,7 @@ import { url } from '../lib/url';
 const areas = await practiceAreas();
 
 const destinations = [
-  { label: 'Profile', href: '/profile', note: 'Experience and qualifications' },
+  { label: 'Profile', href: '/profile', note: 'Professional experience' },
   ...areas.map((a) => ({ label: a.data.title, href: `/practice-areas/${a.id}`, note: a.data.summary })),
   { label: 'FAQs', href: '/faq', note: 'Common questions and answers' },
   { label: 'Contact', href: '/contact', note: 'Consultation information' },

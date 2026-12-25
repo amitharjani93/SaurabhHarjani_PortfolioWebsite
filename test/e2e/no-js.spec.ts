@@ -20,7 +20,12 @@ test.describe('without JavaScript', () => {
       const words = await page.locator('main').innerText();
       if (route.path === '' || route.path === 'practice-areas') {
         await expect(page.locator('main a[href*="/practice-areas/"]')).toHaveCount(4);
-        await expect(page.locator('main a[href$="/profile"], main a[href$="/faq"]')).toBeVisible();
+        await expect(page.locator(route.path === '' ? 'main a[href="#consultation"]' : 'main a[href$="/faq"]')).toBeVisible();
+        if (!route.path) {
+          await page.locator('main a[href="#consultation"]').click();
+          await expect(page.locator('#consultation [data-form-fallback]')).toBeInViewport();
+          await expect(page.locator('#consultation form')).toBeHidden();
+        }
       } else if (route.path === 'insights') {
         await expect(page.getByRole('link', { name: 'Property title guide' })).toBeVisible();
         await expect(page.getByText(/mutation entry and proof of ownership/)).toBeVisible();

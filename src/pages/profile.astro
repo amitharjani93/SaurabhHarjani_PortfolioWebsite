@@ -10,14 +10,12 @@ import { url } from '../lib/url';
 const p = site.profile;
 const blocks: { title: string; items: Credential[] }[] = [
   { title: 'Experience', items: p.experience },
-  { title: 'Qualifications', items: p.qualifications },
-  { title: 'Education', items: p.education },
   { title: 'Professional memberships', items: p.memberships },
 ].filter(({ items }) => items.length);
 const enrolment = [site.bar.council, site.bar.enrolmentNumber, site.bar.enrolmentYear].filter(Boolean);
 ---
 
-<BaseLayout title="Profile" description={`${site.name}, ${site.title} — qualifications and experience in property, disputes, trade marks and corporate insolvency.`} path="/profile" type="profile">
+<BaseLayout title="Profile" description={`${site.name}, ${site.title} — professional experience in property, disputes, trade marks and corporate insolvency.`} path="/profile" type="profile">
   <PageHeader eyebrow={site.title} title={site.name} lede={p.summary} crumbs={[{label:'Profile'}]} />
   <section class="bg-paper py-(--spacing-section-sm)">
     <div class="shell grid gap-x-16 gap-y-10 lg:grid-cols-12">

@@ -35,7 +35,7 @@ const address = formattedAddress();
                 <li>
                   <a
                     href={url(item.href)}
-                    class={item.href === '/contact' ? 'header-cta' : 'nav-link'}
+                    class={item.href === '/contact' && !isActive('/', pathname) ? 'header-cta' : 'nav-link'}
                     aria-current={active ? 'page' : undefined}
                     data-active={active ? 'true' : undefined}
                   >

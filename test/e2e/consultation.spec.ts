@@ -67,15 +67,46 @@ test('desktop phone rows stay selectable without dialling, even in a narrow wind
   }
 });
 
+test('Home offers one consultation action above the fold and explains confirmation', async ({ page }) => {
+  await page.goto('');
+  const action = page.getByRole('link', { name: 'Book a consultation' });
+  await expect(action).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('main a.btn')).toHaveCount(1);
+  await expect(page.getByText(/appointment.*confirmed separately/i)).toBeVisible();
+  await action.click();
+  await expect(page).toHaveURL(/\/#consultation$/);
+  await expect(page.locator('#consultation h2')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#fullName')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#consultation')).toBeFocused();
+  await expect(page.getByText(/preferred time is a request/i)).toBeVisible();
+  await expect(page.getByLabel('Preferred time to speak')).toBeVisible();
+  await page.locator('#consultation [data-submit]').click();
+  await expect(page.locator('#fullName')).toBeFocused();
+  await expect(page.locator('#fullName-error')).toBeVisible();
+});
+
+test('the home form prepares the same unsent draft as Contact', async ({ page }) => {
+  await page.goto('');
+  const form = page.locator('#consultation form');
+  test.skip(!!(await form.getAttribute('data-endpoint')), 'Do not submit a real inquiry');
+  await page.route('mailto:**', route => route.abort());
+  await fillValidInquiry(page);
+  await form.locator('[data-submit]').click();
+  await expect(form.locator('[data-result]')).toContainText(/nothing has been sent/i);
+  await expect(form.locator('[data-result] a')).toHaveAttribute('href', /^mailto:.*A%20contract/);
+  await page.locator('#message').fill('A correction to the first inquiry.');
+  await expect(form.locator('[data-result] a')).toHaveCount(0);
+});
+
 test('desktop consultation button copies the displayed phone by keyboard and click', async ({ page, context, isMobile }) => {
   test.skip(isMobile, 'desktop only');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const path of ['', 'practice-areas/property-title-search']) {
+  for (const path of ['practice-areas/civil-matters', 'practice-areas/property-title-search']) {
     await page.goto(path);
     const copy = page.getByRole('button', { name: /Copy phone number/ });
     await expect(copy).toContainText('+91 75037 82318');
     await expect(page.locator('a[href^="tel:"]:visible')).toHaveCount(0);
-    if (path) await copy.press('Enter');
+    if (path.endsWith('property-title-search')) await copy.press('Enter');
     else await copy.click();
     await expect(copy).toHaveText('Copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('+91 75037 82318');
@@ -88,6 +119,9 @@ test('mobile keeps native calling and separate copy actions', async ({ page, isM
   await expect(page.locator('main address a[href="tel:+917503782318"]')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy phone number' })).toBeVisible();
   await page.goto('');
+  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
+  await expect(page.locator('footer a[href="tel:+917503782318"]')).toBeVisible();
+  await page.goto('practice-areas/property-title-search');
   await expect(page.locator('main a[href="tel:+917503782318"]')).toBeVisible();
   await expect(page.locator('footer a[href="tel:+917503782318"]')).toBeVisible();
   await expect(page.getByRole('button', { name: /Copy phone number/ })).toHaveCount(0);

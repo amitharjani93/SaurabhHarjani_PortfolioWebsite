@@ -4,8 +4,6 @@ import Icon from './Icon.astro';
 import { site } from '../config/site';
 import { url } from '../lib/url';
 
-const credentialCount =
-  site.profile.education.length + site.profile.qualifications.length + site.profile.memberships.length;
 ---
 
 <section class="bg-paper py-(--spacing-section)">
@@ -34,11 +32,6 @@ const credentialCount =
               <div>
                 <dt class="profile-meta__label">Bar enrolment</dt>
                 <dd class="profile-meta__value">{site.bar.council}</dd>
-              </div>
-            ) : credentialCount > 0 ? (
-              <div>
-                <dt class="profile-meta__label">Qualifications</dt>
-                <dd class="profile-meta__value">{site.profile.qualifications[0]?.label ?? 'See full profile'}</dd>
               </div>
             ) : (
               <div>

@@ -370,10 +370,13 @@ profile evidence, desktop sharing and reliable draft editing. These are content
 and interaction proxies, not evidence of engagement or observed user behaviour.
 
 V2 compares live Home against `/staging/` at 390 × 844. Clarity now also
-requires at most four screens before the footer, 150 main-content words,
+requires at most four screens before the footer (including the form), 150
+editorial words before the consultation section, a working same-page booking link,
 one set of four practice links, consistent labels, no repeated long Home
 paragraphs, practice voice and a unique topic match per scenario. Matching
-text is a proxy, not a test with first-time readers. The two property guides
+text is a proxy, not a test with first-time readers. The total Home word count
+also includes form labels, instructions and notices. The Profile criterion checks
+transaction and litigation experience instead of academic credentials. The two property guides
 count as a second choice (eight more seconds and one more click).
 
 Job times assume the correct shortcut is chosen in eight seconds, then 210 words

@@ -8,6 +8,10 @@ import { site } from '../config/site';
 import { getDeliveryMode } from '../services/consultation';
 
 const areas = await practiceAreas();
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 
 const transport = {
   endpoint: site.consultation.endpoint,
@@ -103,7 +107,7 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
         name="message"
         label="Brief description of the matter"
         type="textarea"
-        rows={7}
+        rows={compact ? 4 : 7}
         maxlength={3000}
         required
         hint="Briefly describe what happened and when. Leave out other people’s names, identity numbers and private details."

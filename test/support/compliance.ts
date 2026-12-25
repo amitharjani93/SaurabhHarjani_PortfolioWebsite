@@ -32,6 +32,7 @@ export const prohibitedCopy: ProhibitedPattern[] = [
   { reason: 'success-rate claim', pattern: /\b\d{1,3}\s?%\s*(success|win|favourable|favorable)/i },
   { reason: 'case-count claim', pattern: /\b(thousands?|hundreds?|\d[\d,]*)\s+(of\s+)?cases\s+(won|handled|resolved)\b/i },
   { reason: 'client-count claim', pattern: /\b(\d[\d,]*|thousands?|hundreds?)\+?\s+(happy\s+)?clients\b/i },
+  { reason: 'client endorsement or count', pattern: /\b(why (our )?clients trust us|clients served\s*[:·]?\s*\d|trusted by \d)\b/i },
   { reason: 'testimonial', pattern: /\b(testimonial|what our clients say|client reviews?)\b/i },
   { reason: 'star rating', pattern: /\b\d(\.\d)?\s*\/\s*5\b|\b\d(\.\d)?\s*star(s)?\b/i },
   { reason: 'urgency / manipulative conversion tactic', pattern: /\b(book now|hurry|limited (slots|time|offer)|slots? (are )?running out|act fast|only \d+ left)\b/i },
