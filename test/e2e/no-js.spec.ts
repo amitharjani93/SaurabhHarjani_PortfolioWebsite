@@ -59,6 +59,7 @@ test.describe('without JavaScript', () => {
     await expect(page.locator('.disclaimer--form')).toBeVisible();
     await expect(page.locator('form[data-consultation-form]')).toBeHidden();
     await expect(page.locator('main address a[href^="mailto:"]')).toBeVisible();
-    await expect(page.locator('main address a[href^="tel:"]')).toBeVisible();
+    await expect(page.locator('main address a[href^="tel:"]')).toBeHidden();
+    await expect(page.locator('main address [data-phone-text]')).toContainText('+91 75037 82318');
   });
 });

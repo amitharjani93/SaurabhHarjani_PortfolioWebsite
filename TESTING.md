@@ -335,6 +335,12 @@ directory: existing results are not overwritten.
 public `/staging/` site, **not the checkout**. Use a headless, isolated browser;
 only synthetic form values are used. The judge checks mail links, never receipt.
 
+Phone interactions follow the primary pointer, not the window width. For a
+coarse pointer without hover, verify tap-to-call and the separate Copy action.
+For desktop input, check that phone rows are text, that the outlined number
+button copies the displayed value, and that blocked clipboard access leaves a
+manual fallback. Email links should work in both modes.
+
 `test-cases.csv` lists the action, expectation, observed result and evidence.
 `evaluation.json` includes device timings, journeys and the scoring breakdown.
 Keep the corresponding Word and PDF reports beside these files when archiving

@@ -107,6 +107,15 @@ describe('document structure', () => {
 describe('consultation form', () => {
   const contact = pages.find((p) => p.route === '/contact')!;
 
+  it('keeps the displayed phone, dial link and copy value consistent', () => {
+    const phone = contact.dom.querySelector('[data-channel="phone"]')!;
+    const text = phone.querySelector('[data-phone-text] .contact-row__value')!.structuredText.trim();
+    expect(phone.querySelector('a[data-phone-call]')?.getAttribute('href')).toBe(`tel:${text.replace(/\s/g, '')}`);
+    expect(phone.querySelector('button[data-copy]')?.getAttribute('data-copy')).toBe(text);
+    const home = pages.find((p) => p.route === '/')!;
+    expect(home.dom.querySelector('button[data-phone-copy]')?.getAttribute('data-copy')).toBe(text);
+  });
+
   it('does not expose a usable form until the submit handler is installed', () => {
     const form = contact.dom.querySelector('form[data-consultation-form]')!;
     expect(form.hasAttribute('hidden')).toBe(true);

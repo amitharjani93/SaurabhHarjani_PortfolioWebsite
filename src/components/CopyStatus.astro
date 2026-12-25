@@ -1,0 +1,28 @@
+<span role="status" data-copy-status class="text-caption text-muted"></span>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((button) => {
+    const status = button.closest('[data-copy-group]')?.querySelector<HTMLElement>('[data-copy-status]');
+    const value = button.dataset.copy;
+    if (!status || !value) return;
+
+    const label = button.textContent?.trim() ?? '';
+    let timer: number;
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer);
+      status.textContent = '';
+      button.textContent = label;
+      try {
+        await navigator.clipboard.writeText(value);
+        button.textContent = 'Copied';
+        status.classList.add('sr-only');
+        status.textContent = `${button.getAttribute('aria-label')}: copied.`;
+        timer = window.setTimeout(() => { button.textContent = label; }, 2200);
+      } catch {
+        status.classList.remove('sr-only');
+        status.textContent = `Copy unavailable. Select and copy ${value} manually.`;
+      }
+    });
+    button.hidden = false;
+  });
+</script>

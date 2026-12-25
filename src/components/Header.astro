@@ -116,9 +116,12 @@ const address = formattedAddress();
           hasContactDetails && (
             <address class="not-italic grid text-caption text-paper/65">
               {site.contact.phone && (
-                <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} class="inline-flex min-h-11 items-center hover:text-paper">
-                  {site.contact.phone}
-                </a>
+                <>
+                  <a data-phone-call href={`tel:${site.contact.phone.replace(/\s/g, '')}`} class="inline-flex min-h-11 items-center hover:text-paper">
+                    {site.contact.phone}
+                  </a>
+                  <span data-phone-text class="inline-flex min-h-11 items-center">{site.contact.phone}</span>
+                </>
               )}
               {site.contact.email && (
                 <a href={`mailto:${site.contact.email}`} class="inline-flex min-h-11 items-center hover:text-paper">

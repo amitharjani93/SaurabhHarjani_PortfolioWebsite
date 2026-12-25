@@ -10,6 +10,11 @@ interface Props {
   disabled?: boolean;
   id?: string;
   'aria-label'?: string;
+  'data-copy'?: string;
+  'data-phone-call'?: boolean;
+  'data-phone-copy'?: boolean;
+  hidden?: boolean;
+  title?: string;
 }
 
 const {
@@ -40,7 +45,7 @@ const variants = {
 };
 
 const classes = [base, sizes[size], variants[variant], className].join(' ');
-const isExternal = href ? /^(https?:)?\/\/|^mailto:|^tel:/.test(href) : false;
+const isExternal = href ? /^(https?:)?\/\//.test(href) : false;
 ---
 
 {

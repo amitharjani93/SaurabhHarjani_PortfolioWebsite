@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ConsultationForm from '../components/ConsultationForm.astro';
+import CopyStatus from '../components/CopyStatus.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
 import Icon from '../components/Icon.astro';
 import { faqsFor } from '../config/faq';
@@ -41,20 +42,29 @@ const whatsappHref =
 
             {
               hasContactDetails || whatsappHref ? (
-                <address class="mt-6 grid gap-0 not-italic border-t border-ink-800">
+                <address data-copy-group class="mt-6 grid gap-0 not-italic border-t border-ink-800">
                   {channels.map(({ label, value, href, icon, action }) => value && (
-                    <div class="contact-channel">
-                      <a href={href} class="contact-row">
+                    <div class="contact-channel" data-channel={icon}>
+                      <a href={href} class="contact-row" data-phone-call={icon === 'phone' || undefined}>
                         <Icon name={icon} size={17} class="contact-row__icon" />
                         <span class="min-w-0">
                           <span class="contact-row__label">{label}</span>
                           <span class="contact-row__value">{value}</span>
                         </span>
                       </a>
+                      {icon === 'phone' && (
+                        <span data-phone-text class="contact-row">
+                          <Icon name={icon} size={17} class="contact-row__icon" />
+                          <span class="min-w-0">
+                            <span class="contact-row__label">{label}</span>
+                            <span class="contact-row__value">{value}</span>
+                          </span>
+                        </span>
+                      )}
                       <button type="button" hidden data-copy={value} aria-label={action} class="contact-copy">Copy</button>
                     </div>
                   ))}
-                  <span role="status" data-copy-status class="text-caption text-muted"></span>
+                  <CopyStatus />
 
                   {whatsappHref && (
                     <a href={whatsappHref} rel="noopener noreferrer" target="_blank" class="contact-row">
@@ -165,33 +175,6 @@ const whatsappHref =
     )
   }
 </BaseLayout>
-
-<script>
-  const status = document.querySelector<HTMLElement>('[data-copy-status]');
-  if (status) {
-    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-      let timer: number;
-      button.addEventListener('click', async () => {
-        const value = button.dataset.copy;
-        if (!value) return;
-        window.clearTimeout(timer);
-        button.textContent = 'Copy';
-        status.textContent = '';
-        try {
-          await navigator.clipboard.writeText(value);
-          button.textContent = 'Copied';
-          status.classList.add('sr-only');
-          status.textContent = `${button.getAttribute('aria-label')}: copied.`;
-          timer = window.setTimeout(() => { button.textContent = 'Copy'; }, 2200);
-        } catch {
-          status.classList.remove('sr-only');
-          status.textContent = 'Copy unavailable. Select the number or email address and copy it manually.';
-        }
-      });
-      button.hidden = false;
-    });
-  }
-</script>
 
 <style>
   .contact-channel {

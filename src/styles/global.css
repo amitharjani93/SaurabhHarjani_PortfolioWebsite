@@ -106,6 +106,21 @@
    BASE
    ========================================================================== */
 
+/* Primary input, not window width, determines whether to offer a dial action.
+   These rules must override scoped display styles on rows and buttons. */
+@media (pointer: coarse) and (hover: none) {
+  [data-phone-text], [data-phone-copy] { display: none !important; }
+}
+
+@media not all and (pointer: coarse) and (hover: none) {
+  [data-phone-call] { display: none !important; }
+}
+
+[data-phone-copy][hidden],
+[data-phone-copy]:not([hidden]) + .phone-fallback {
+  display: none !important;
+}
+
 @layer base {
   *,
   *::before,

@@ -43,14 +43,54 @@ test.beforeEach(async ({ page }) => {
 
 test('both contact values are visible on arrival and can be copied independently', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  for (const [protocol, name] of [['tel', 'Copy phone number'], ['mailto', 'Copy email address']]) {
-    const value = page.locator(`main a[href^="${protocol}:"] .contact-row__value`);
+  for (const [channel, name] of [['phone', 'Copy phone number'], ['mail', 'Copy email address']]) {
+    const value = page.locator(`[data-channel="${channel}"] .contact-row__value:visible`);
     await expect(value).toBeInViewport({ ratio: 1 });
     const button = page.getByRole('button', { name });
     await button.click();
     await expect(button).toHaveText('Copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(await value.innerText());
   }
+});
+
+test('desktop phone rows stay selectable without dialling, even in a narrow window', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop only');
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('a[href^="tel:"]:visible')).toHaveCount(0);
+    const row = page.locator('main address .contact-row:visible').first();
+    await expect(row).toContainText('+91 75037 82318');
+    expect(await row.evaluate(el => el.matches('a, button, [role="link"]'))).toBe(false);
+    await row.locator('.contact-row__value').click();
+    await expect(page.locator('main address a[href^="mailto:"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Copy phone number' })).toHaveText('Copy');
+  }
+});
+
+test('desktop consultation button copies the displayed phone by keyboard and click', async ({ page, context, isMobile }) => {
+  test.skip(isMobile, 'desktop only');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const path of ['', 'practice-areas/property-title-search']) {
+    await page.goto(path);
+    const copy = page.getByRole('button', { name: /Copy phone number/ });
+    await expect(copy).toContainText('+91 75037 82318');
+    await expect(page.locator('a[href^="tel:"]:visible')).toHaveCount(0);
+    if (path) await copy.press('Enter');
+    else await copy.click();
+    await expect(copy).toHaveText('Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('+91 75037 82318');
+    await expect(copy).toHaveText('+91 75037 82318');
+  }
+});
+
+test('mobile keeps native calling and separate copy actions', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone only');
+  await expect(page.locator('main address a[href="tel:+917503782318"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy phone number' })).toBeVisible();
+  await page.goto('');
+  await expect(page.locator('main a[href="tel:+917503782318"]')).toBeVisible();
+  await expect(page.locator('footer a[href="tel:+917503782318"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Copy phone number/ })).toHaveCount(0);
 });
 
 test('copy failure offers manual selection without claiming success', async ({ page }) => {

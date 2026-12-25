@@ -65,7 +65,8 @@ async function inventory(browser) {
         topics: [...main.querySelectorAll('.hero__index-title')].map(e=>e.innerText),
         brokenImages: [...document.images].filter(i=>i.complete && !i.naturalWidth).length,
         questions: main.querySelectorAll('details').length,
-        footer: [...document.querySelectorAll('footer a')].map(a=>a.href),
+        footer: [...document.querySelectorAll('footer a')].filter(a=>a.getClientRects().length).map(a=>a.href),
+        footerPhone: document.querySelector('footer [data-phone-text]')?.innerText.trim().replace(/\s/g,''),
         hidden: [...main.querySelectorAll('.reveal')].filter(el=>+getComputedStyle(el).opacity<0.95).length,
       };
     });
@@ -74,7 +75,9 @@ async function inventory(browser) {
     test('Rendering', name, 'No console errors, failed responses or broken loaded images', faults.length===0 && !info.brokenImages, faults.splice(0).join('; ') || `${info.brokenImages} broken images`);
     test('Navigation', name, 'All five primary destinations plus both legal links in footer',
       info.nav.join('|')==='Home|Profile|Practice Areas|Insights|Contact' && ['privacy-policy','legal-disclaimer'].every(s=>info.footer.includes(base+s)), info.nav.join(', '));
-    test('Sharing', name, 'Footer contains correct phone and email destinations', info.footer.includes(`tel:${tel}`) && info.footer.includes(`mailto:${email}`), info.footer.filter(a=>/^(tel|mailto):/.test(a)).join('; '));
+    test('Sharing', name, 'Desktop footer has a selectable phone number, no dial link and a working email link',
+      info.footerPhone===tel && !info.footer.some(h=>h.startsWith('tel:')) && info.footer.includes(`mailto:${email}`),
+      `${info.footerPhone}; ${info.footer.find(h=>h.startsWith('mailto:'))}`);
     test('Review boundary', name, 'Search indexing disabled', /noindex/.test(info.robots),info.robots);
     test('Motion', name, 'Reduced motion exposes every reveal block', info.hidden===0,`${info.hidden} hidden`);
     const widths = [];
@@ -162,13 +165,18 @@ async function tasks(browser, mobile) {
       await page.locator('[data-nav-panel] nav a').filter({hasText:'Contact'}).click();
     } else await page.locator('header nav a').filter({hasText:'Contact'}).click();
     await page.waitForLoadState('load');
-    const contact=await page.locator('main address').evaluate(el=>({
-      phone:el.querySelector('a[href^="tel:"]')?.href,email:el.querySelector('a[href^="mailto:"]')?.href,
-      phoneTop:Math.round(el.querySelector('a[href^="tel:"]').getBoundingClientRect().top),
-      emailTop:Math.round(el.querySelector('a[href^="mailto:"]').getBoundingClientRect().top),
-      height:innerHeight,
-    }));
-    const reached=page.url()===base+'contact/' && contact.email===`mailto:${email}` && contact.phone===`tel:${tel}`;
+    const contact=await page.locator('main address').evaluate(el=>{
+      const row=[...el.querySelectorAll('[data-channel="phone"] .contact-row')].find(r=>r.getClientRects().length);
+      const mail=el.querySelector('a[href^="mailto:"]');
+      return {
+        phone:row?.querySelector('.contact-row__value')?.innerText.replace(/\s/g,''),
+        action:row?.getAttribute('href'), email:mail?.href,
+        phoneTop:Math.round(row?.getBoundingClientRect().top),
+        emailTop:Math.round(mail?.getBoundingClientRect().top),height:innerHeight,
+      };
+    });
+    const reached=page.url()===base+'contact/' && contact.email===`mailto:${email}` && contact.phone===tel &&
+      contact.action===(mobile?`tel:${tel}`:null);
     test('Journey',`${device}: ${path} to Contact`,'Both actions are available with correct destinations',reached,`Phone at ${contact.phoneTop}px; email at ${contact.emailTop}px; screen ${contact.height}px`);
     for (const {audience,job,cues:[a,b]} of byJob) {
       const supported=match && a.test(evidence) && b.test(evidence);
@@ -199,7 +207,8 @@ async function contact(browser,mobile) {
   await page.route('mailto:**',route=>route.abort());
   await go(page,'contact/');
   for (const [type,expected] of [['tel','+91 75037 82318'],['mailto',email],['availability','Consultations are arranged by appointment.']]) {
-    const value=page.locator(type==='availability'?'main .contact-row--static .contact-row__value':`main a[href^="${type}:"] .contact-row__value`);
+    const value=page.locator(type==='availability'?'main .contact-row--static .contact-row__value':
+      `[data-channel="${type==='tel'?'phone':'mail'}"] .contact-row__value:visible`);
     await value.scrollIntoViewIfNeeded();
     const selected=await value.evaluate(el=>{
       const selection=getSelection();

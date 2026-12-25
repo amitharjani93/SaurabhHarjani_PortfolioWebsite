@@ -106,9 +106,12 @@ const socials = [
           hasContactDetails ? (
             <address class="mt-5 grid gap-3 text-sm not-italic text-paper/65">
               {site.contact.phone && (
-                <a href={`tel:${site.contact.phone.replace(/\s/g, '')}`} class="footer-link">
-                  {site.contact.phone}
-                </a>
+                <>
+                  <a data-phone-call href={`tel:${site.contact.phone.replace(/\s/g, '')}`} class="footer-link">
+                    {site.contact.phone}
+                  </a>
+                  <span data-phone-text class="footer-link">{site.contact.phone}</span>
+                </>
               )}
               {site.contact.email && (
                 <a href={`mailto:${site.contact.email}`} class="footer-link break-all">
@@ -196,7 +199,7 @@ const socials = [
     transition: color 240ms var(--ease-out-soft);
   }
 
-  .footer-link:hover {
+  a.footer-link:hover {
     color: var(--color-paper);
   }
 </style>
