@@ -1,7 +1,7 @@
 ---
 title: 'Property & Real Estate'
 shortTitle: 'Property & Real Estate'
-topics: 'Title checks, inheritance, leases, builder delays and corporate purchases'
+topics: 'Title checks, inheritance, leases, builder delays and company purchases'
 order: 1
 numeral: '01'
 summary: 'We check ownership and claims, review sale deeds and leases, and advise on inherited property, company purchases and delayed possession.'

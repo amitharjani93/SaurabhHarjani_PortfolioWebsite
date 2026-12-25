@@ -1,7 +1,7 @@
 ---
 title: 'Insolvency & Restructuring'
 shortTitle: 'Insolvency'
-topics: 'Corporate resolution, liquidation and asset reports'
+topics: 'Debt resolution, liquidation and asset reports'
 order: 4
 numeral: '04'
 summary: 'Our work includes checking company asset records and preparing asset memorandums, preliminary reports and liquidation reports.'

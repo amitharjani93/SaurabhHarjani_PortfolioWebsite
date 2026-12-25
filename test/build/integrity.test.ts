@@ -138,6 +138,14 @@ describe('consultation form', () => {
     expect(home.querySelectorAll('[data-nav-panel] a[href$="/contact"]')).toHaveLength(1);
   });
 
+  it('points company purchases to property rather than insolvency', () => {
+    const home = pages.find(p => p.route === '/')!.dom;
+    const choices = home.querySelectorAll('.hero__index-item')
+      .filter(link => /\b(company|corporate|signatory)\b/i.test(link.structuredText));
+    expect(choices).toHaveLength(1);
+    expect(choices[0]?.getAttribute('href')).toMatch(/\/practice-areas\/real-estate-property$/);
+  });
+
   it('labels every control', () => {
     const controls = contact.dom.querySelectorAll('input:not([type="hidden"]), select, textarea');
     const ids = controls.map((c) => c.getAttribute('id')).filter(Boolean);
