@@ -305,13 +305,14 @@ npm run preview   # serve dist/ exactly as deployed
 
 ## GitHub Pages deployment
 
-The Pages build keeps the existing site at the root and publishes two additional
-copies under `prod/` (original) and `staging/` (review). Both are public, not
+The Pages build keeps the existing site at the root and publishes three additional
+copies: `prod/` (original), `staging/` (first review) and `stagingv2/` (shorter
+four-area version, source branch `content/staging-v2`). All are public, not
 access-controlled. The source commits are pinned in `scripts/build-comparison.mjs`;
 branch pushes alone do not change either copy. To update the review, push and
 verify its branch, then update only the staging pin on `main` after review.
 
-Run `npm run build:comparison` locally to build all three versions, run each
+Run `npm run build:comparison` locally to build all four versions, run each
 snapshot's output tests and compare the original page text to the root.
 The deployment job fetches missing pinned commits from the same repository.
 Ordinary local builds do not fetch them. GitHub Pages has one shared error

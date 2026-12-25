@@ -124,7 +124,7 @@ test.describe('mobile drawer', () => {
 });
 
 test.describe('not found', () => {
-  for (const version of ['staging', 'prod']) {
+  for (const version of ['staging', 'prod', 'stagingv2']) {
     test(`the shared Pages 404 keeps recovery links inside ${version}`, async ({ page, baseURL }) => {
       const template = await page.request.get('404');
       const prefix = new URL(`${version}/`, baseURL);

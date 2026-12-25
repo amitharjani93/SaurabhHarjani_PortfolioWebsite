@@ -42,7 +42,7 @@ const allFiles = walk(distDir).map((f) => relative(distDir, f).split(sep).join(p
 
 export const pages: BuiltPage[] = allFiles
   // Each comparison snapshot runs its own full contract suite before assembly.
-  .filter((f) => f.endsWith('.html') && !/^(prod|staging)\//.test(f))
+  .filter((f) => f.endsWith('.html') && !/^(prod|staging|stagingv2)\//.test(f))
   .map((file) => {
     const html = readFileSync(join(distDir, file), 'utf8');
     const route = '/' + file.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '');
