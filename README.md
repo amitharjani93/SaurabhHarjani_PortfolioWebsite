@@ -314,7 +314,9 @@ verify its branch, then update only the staging pin on `main` after review.
 Run `npm run build:comparison` locally to build all three versions, run each
 snapshot's output tests and compare the original page text to the root.
 The deployment job fetches missing pinned commits from the same repository.
-Ordinary local builds do not fetch them.
+Ordinary local builds do not fetch them. GitHub Pages has one shared error
+document; its script keeps recovery links inside the requested comparison
+path. With JavaScript off, the original site's navigation remains available.
 
 A workflow is included at `.github/workflows/deploy.yml`. It builds on every
 push to `main` and publishes with the official Pages actions.

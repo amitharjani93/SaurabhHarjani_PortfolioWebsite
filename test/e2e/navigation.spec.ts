@@ -124,6 +124,20 @@ test.describe('mobile drawer', () => {
 });
 
 test.describe('not found', () => {
+  for (const version of ['staging', 'prod']) {
+    test(`the shared Pages 404 keeps recovery links inside ${version}`, async ({ page, baseURL }) => {
+      const template = await page.request.get('404');
+      const prefix = new URL(`${version}/`, baseURL);
+      const missing = new URL('missing-page/', prefix);
+      await page.route(missing.href, (route) => route.fulfill({ response: template, status: 404 }));
+      await page.goto(missing.href);
+      await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', prefix.pathname);
+      const paths = await page.locator('a[href^="/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+      expect(paths.length).toBeGreaterThan(5);
+      expect(paths.filter(path => !path?.startsWith(prefix.pathname))).toEqual([]);
+    });
+  }
+
   test('offers a way onward', async ({ page }) => {
     // Served directly, because `astro preview` has no rewrite rule.
     await page.goto('404');

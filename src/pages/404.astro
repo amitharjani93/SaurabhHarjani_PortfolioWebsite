@@ -65,6 +65,22 @@ const destinations = [
       </div>
     </div>
   </section>
+
+  <script>
+    import { url } from '../lib/url';
+
+    // GitHub Pages serves the root 404 document for every comparison path.
+    const root = url('/');
+    const version = ['prod', 'staging'].find((name) => location.pathname.startsWith(`${root}${name}/`));
+    if (version) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        const href = link.getAttribute('href');
+        if (href?.startsWith(root) && !href.startsWith('//')) {
+          link.href = url(`/${version}/${href.slice(root.length)}`);
+        }
+      }
+    }
+  </script>
 </BaseLayout>
 
 <style>
