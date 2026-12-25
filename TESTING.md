@@ -340,6 +340,23 @@ The score is a heuristic: four binary criteria in each of five categories, half
 a point each. The repeated route tests do not boost the score. A missed threshold
 is not automatically a bug. Report readiness separately from the score.
 
+The optional `personas` section of `evaluation.json` records the task checks
+defined in [personas.mjs](./judge/personas.mjs). A personal consumer acts for
+themselves or helps a family member or friend. An enterprise visitor acts for
+a business, including a sole trader. Classify the matter, not the job title.
+Each job earns one point per check. Persona scores are the mean of their jobs,
+not inputs to the separate 20-criterion site score. Results before this split
+are not directly comparable. Run `node --test .\judge\personas.test.mjs` to
+verify the scoring logic.
+
+Both groups need a matching home link, evidence on the relevant practice page,
+two records, a contact route and timely recognition. The working time budgets
+are 60 seconds for a personal question and 90 seconds for a business brief.
+Personal checks additionally cover decision guidance, privacy and phone access
+and sharing. Business checks cover commercial context, a possible work product,
+profile evidence, desktop sharing and reliable draft editing. These are content
+and interaction proxies, not evidence of engagement or observed user behaviour.
+
 Job times assume the correct shortcut is chosen in eight seconds, then 210 words
 per minute to the second matching cue. Add six seconds on desktop or twelve on
 phone, plus five if direct email is below the fold. These are modelled reading

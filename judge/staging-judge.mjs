@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { evaluatePersonas, jobs } from './personas.mjs';
 
 const base = 'https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/';
 const desktop = { width: 1440, height: 900 };
@@ -12,19 +13,8 @@ const tel = '+917503782318';
 const areas = ['property-title-search', 'real-estate-property', 'corporate-commercial-advisory',
   'intellectual-property-trademarks', 'insolvency-restructuring', 'civil-matters'].map(s => `practice-areas/${s}/`);
 const pages = ['', 'profile/', 'practice-areas/', ...areas, 'insights/', 'contact/', 'faq/', 'privacy-policy/', 'legal-disclaimer/'];
-const jobs = [
-  ['Individual', 'Check a flat before paying a deposit', 0, /purchase|buyer/i, /sale deed|deposit/i],
-  ['Individual', 'Sell an inherited share', 0, /inherited|inheritance/i, /co-owner|undivided share/i],
-  ['Individual', 'Respond to delayed possession', 1, /builder/i, /possession date/i],
-  ['Individual', 'Complain about a faulty product', 5, /consumer complaint/i, /defective|faulty/i],
-  ['Independent', 'Respond to a trade mark objection', 3, /objection/i, /examination report/i],
-  ['Independent', 'Recover an unpaid invoice', 5, /invoice/i, /recovery suits/i],
-  ['Independent', 'Review a commercial lease', 1, /lease/i, /deposit/i],
-  ['Enterprise', 'Check authority to sign a property deal', 2, /signatory/i, /resolution/i],
-  ['Enterprise', 'Assess property offered as security', 0, /lender/i, /security/i],
-  ['Enterprise', 'Review liquidation reporting', 4, /asset memorandums/i, /liquidation reports/i],
-  ['Enterprise', 'Assess trade mark infringement', 3, /infringement/i, /claim or defence/i],
-];
+const areaEvidence = new Map();
+const copyResults = { Phone: [], Desktop: [] };
 const result = { base, started: new Date().toISOString(), cases: [], journeys: [], measurements: [], scroll: [], inputs: [], rubric: [] };
 const out = process.argv[2] ?? join('evaluation', result.started.replaceAll(':', '-'));
 const test = (group, action, expected, ok, evidence) => {
@@ -67,6 +57,7 @@ async function inventory(browser) {
       return {
         text: main.innerText, title: document.title, h1: document.querySelectorAll('h1').length,
         answers: [...main.querySelectorAll('details .faq__answer')].map(el=>el.textContent.trim()),
+        experience: [...main.querySelectorAll('.prose-legal, .credential__value')].map(el=>el.innerText).join(' '),
         links: links.map(a=>a.href), ids: [...document.querySelectorAll('[id]')].map(el=>el.id),
         robots: document.querySelector('meta[name=robots]')?.content,
         nav: [...document.querySelectorAll('header nav a')].map(a=>a.innerText.trim()),
@@ -145,13 +136,17 @@ async function tasks(browser, mobile) {
   for (const path of areas) {
     await go(page,'');
     const link=page.locator(`.hero__index a[href="${new URL(base+path).pathname.slice(0,-1)}"]`);
+    const label=clean(await link.locator('.hero__index-title').innerText());
     const firstFold=await link.evaluate(a=>a.getBoundingClientRect().bottom<=innerHeight);
     await link.click();
     await page.waitForLoadState('load');
     const match=page.url()===base+path;
-    const evidence=await page.locator('main').innerText();
+    // A cross-link to another practice is not evidence of work on this page.
+    const evidence=await page.locator('main > section').evaluateAll(sections=>sections
+      .filter(s=>!s.querySelector('.pa-nav, .consult-step')).map(s=>s.innerText).join('\n'));
+    if (!mobile) areaEvidence.set(path,{label,text:[evidence,...data.get(path).answers].join(' ')});
     const nav=await page.locator('header nav a[aria-current=page]').textContent();
-    const byJob=jobs.filter(j=>areas[j[2]]===path);
+    const byJob=jobs.filter(j=>areas[j.area]===path);
     test('Journey',`${device}: Home to ${path}`,'Correct practice page and active parent navigation',match && nav?.trim()==='Practice Areas',`${page.url()}; active: ${nav}`);
     if (mobile) {
       await page.locator('[data-nav-toggle]').click();
@@ -161,8 +156,9 @@ async function tasks(browser, mobile) {
         return a.map(link=>({href:link.href,visible:link.getBoundingClientRect().bottom<=innerHeight &&
           link.contains(document.elementFromPoint(link.getBoundingClientRect().left+10,link.getBoundingClientRect().top+15))}));
       });
-      test('Shortcut',`Phone: open menu from ${path}`,'Phone and email visible and actionable within drawer',
+      const hasShortcut=test('Shortcut',`Phone: open menu from ${path}`,'Phone and email visible and actionable within drawer',
         [`mailto:${email}`,`tel:${tel}`].every(h=>menu.some(a=>a.visible && a.href===h)),JSON.stringify(menu));
+      areaEvidence.get(path).menu=hasShortcut;
       await page.locator('[data-nav-panel] nav a').filter({hasText:'Contact'}).click();
     } else await page.locator('header nav a').filter({hasText:'Contact'}).click();
     await page.waitForLoadState('load');
@@ -174,7 +170,7 @@ async function tasks(browser, mobile) {
     }));
     const reached=page.url()===base+'contact/' && contact.email===`mailto:${email}` && contact.phone===`tel:${tel}`;
     test('Journey',`${device}: ${path} to Contact`,'Both actions are available with correct destinations',reached,`Phone at ${contact.phoneTop}px; email at ${contact.emailTop}px; screen ${contact.height}px`);
-    for (const [audience,job,,a,b] of byJob) {
+    for (const {audience,job,cues:[a,b]} of byJob) {
       const supported=match && a.test(evidence) && b.test(evidence);
       const through=re=>{const m=evidence.match(re);return m?m.index+m[0].length:0;};
       const words=clean(evidence.slice(0,Math.max(through(a),through(b)))).split(' ').length;
@@ -216,8 +212,9 @@ async function contact(browser,mobile) {
     await target.focus();
     await page.keyboard.press('Control+v');
     const pasted=await target.inputValue();
-    test('Copy',`${device}: copy ${type} to another field`,'Selectable text survives browser copy and paste exactly',
+    const copied=test('Copy',`${device}: copy ${type} to another field`,'Selectable text survives browser copy and paste exactly',
       selected[1]!=='none' && selected[0]===expected && pasted===expected,`Selected: ${selected[0]===expected}; round trip: ${pasted===expected}`);
+    if (type !== 'availability') copyResults[device].push(copied);
     await target.fill('');
   }
   const quick=await page.getByRole('button',{name:/copy|share|save contact/i}).count();
@@ -412,8 +409,15 @@ function grade(){
   score('Speed','Scrolling stays within the frame budget',ok('Scroll'));
   score('Speed','Content appears within the reveal budget',ok('Reveal','Motion'));
   score('Speed','Typing is responsive and accurate',ok('Input'));
-  if(result.rubric.length!==20 || result.journeys.length!==22)throw new Error('Incomplete evaluation');
+  if(result.rubric.length!==20 || result.journeys.length!==jobs.length*2)throw new Error('Incomplete evaluation');
   result.score=result.rubric.reduce((total,row)=>total+row.points,0);
+  result.personas=evaluatePersonas(result.journeys,{
+    areas:areaEvidence, profile:profile.experience,
+    privacy:/do not send confidential/i.test(contact.text) && /other people’s names/i.test(contact.text),
+    phoneCopy:copyResults.Phone.length===2 && copyResults.Phone.every(Boolean),
+    desktopCopy:copyResults.Desktop.length===2 && copyResults.Desktop.every(Boolean),
+    draft:ok('Draft','Draft recovery'),
+  });
 }
 
 const browser=await chromium.launch({executablePath:process.env.JUDGE_CHROMIUM || undefined});

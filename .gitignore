@@ -3,6 +3,7 @@ dist/
 .output/
 
 # test reports and coverage
+~$*.docx
 coverage/
 playwright-report/
 test-results/
