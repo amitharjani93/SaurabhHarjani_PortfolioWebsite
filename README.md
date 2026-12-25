@@ -44,7 +44,7 @@ Three versions are pinned exactly rather than with a caret. Each has a reason:
 | `astro` | `5.12.9` | Later releases require Node 20.19+; loosen once everyone is on Node 22 |
 | `tailwindcss`, `@tailwindcss/vite` | `4.1.11` | Later releases import `util.styleText`, which Node 20.11 does not have |
 | `vite` | `6.3.5` | Keeps Vitest on the same major as Astro's bundled Vite |
-| `playwright-core` (override) | `1.55.0` | `@axe-core/playwright` pulls its own copy, producing a second incompatible `Page` type that breaks `astro check` |
+| `@playwright/test` and `playwright-core` (override) | `1.66.1` | Keep the runner and axe on one `Page` type and support Ubuntu 26.04 on GitHub Actions |
 
 On Node 22 the first three can be relaxed. Run `npm run verify` afterwards.
 
