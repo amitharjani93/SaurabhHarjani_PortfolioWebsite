@@ -12,7 +12,7 @@ if (process.env.GITHUB_WORKFLOW !== 'Deploy to GitHub Pages' && !process.argv.in
 const snapshots = {
   prod: '9fb61c80a087c911c1a0581dd8ef22a7080eb3ee',
   staging: '4a086350a93538d774d5f5995d6ceacdc04675c1',
-  stagingv2: 'ba4094520dfb9c51c9b26b92d344800201a8409f',
+  stagingv2: '904675ca265d9323dea8320ac31b3c0714a0877d',
 };
 const base = config.base.replace(/\/$/, '');
 const git = (...args) => execFileSync('git', ['--no-pager', ...args], { maxBuffer: 16 * 1024 * 1024 });
