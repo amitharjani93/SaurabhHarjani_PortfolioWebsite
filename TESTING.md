@@ -248,12 +248,18 @@ Optional repository variables (**Settings → Secrets and variables → Actions*
 
 | Variable | Effect |
 | --- | --- |
-| `PUBLIC_CONSULTATION_ENDPOINT` | Enables real form submission in built sites |
+| `PUBLIC_CONSULTATION_ENDPOINT` | Enables direct submission on the root site, not the pinned comparison copies |
 | `PRODUCTION_URL` | Enables the nightly live smoke test |
 
 ---
 
 ## Local workflow
+
+For the direct-submission browser test, set `PUBLIC_CONSULTATION_ENDPOINT` to
+`https://inquiries.example.invalid/review` before `npm run build:fast`, then
+run `npm run test:e2e -- --grep "configured endpoint handles"`. Playwright
+intercepts the requests locally, simulating a rejection followed by acceptance.
+Unset the variable and rebuild before checking the normal email fallback.
 
 ```bash
 # while working

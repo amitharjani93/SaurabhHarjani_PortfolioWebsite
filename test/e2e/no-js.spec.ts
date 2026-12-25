@@ -57,5 +57,8 @@ test.describe('without JavaScript', () => {
     // The form needs a script to submit, so the page must offer another way.
     await expect(page.getByRole('heading', { name: 'Direct contact' })).toBeVisible();
     await expect(page.locator('.disclaimer--form')).toBeVisible();
+    await expect(page.locator('form[data-consultation-form]')).toBeHidden();
+    await expect(page.locator('main address a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator('main address a[href^="tel:"]')).toBeVisible();
   });
 });

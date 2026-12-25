@@ -37,7 +37,8 @@ process:
 A trade mark objection from the Registry and an infringement notice from
 another business can look similar. They raise different questions. The first
 concerns an application to register a mark. The second challenges its use and
-may affect goods already on sale.
+may affect goods already on sale. For an infringement claim or defence, the
+dates and examples of use by both businesses help establish what is in dispute.
 
 Saurabh Harjani’s intellectual property work focuses on trade mark prosecution
 and infringement proceedings. Prosecution means taking an application through

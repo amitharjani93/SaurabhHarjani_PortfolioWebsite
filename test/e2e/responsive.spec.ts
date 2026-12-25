@@ -14,6 +14,18 @@ import { keyRoutes, routes, breakpoints } from './routes';
  */
 
 test.describe('layout', () => {
+  test('content reveals finish promptly without a long stagger', async ({ page }) => {
+    for (const route of ['', 'profile', 'practice-areas/property-title-search']) {
+      await page.goto(route);
+      const durations = await page.locator('main .reveal').evaluateAll((items) => items.map((item) => {
+        const style = getComputedStyle(item);
+        return parseFloat(style.transitionDuration) + parseFloat(style.transitionDelay);
+      }));
+      expect(durations.length).toBeGreaterThan(0);
+      expect(Math.max(...durations)).toBeLessThanOrEqual(0.45);
+    }
+  });
+
   // Viewport is set per test, so this block runs once rather than per project.
   test.beforeEach(({}, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'viewport is set per test');

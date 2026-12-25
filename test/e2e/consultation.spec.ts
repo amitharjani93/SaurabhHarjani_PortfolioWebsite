@@ -41,6 +41,24 @@ test.beforeEach(async ({ page }) => {
   await page.goto('contact');
 });
 
+test('both contact values are visible on arrival and can be copied independently', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const [protocol, name] of [['tel', 'Copy phone number'], ['mailto', 'Copy email address']]) {
+    const value = page.locator(`main a[href^="${protocol}:"] .contact-row__value`);
+    await expect(value).toBeInViewport({ ratio: 1 });
+    const button = page.getByRole('button', { name });
+    await button.click();
+    await expect(button).toHaveText('Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(await value.innerText());
+  }
+});
+
+test('copy failure offers manual selection without claiming success', async ({ page }) => {
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.getByRole('button', { name: 'Copy email address' }).click();
+  await expect(page.locator('[data-copy-status]')).toContainText('manually');
+});
+
 test.describe('validation', () => {
   test('reports every missing field at once, and confirms nothing', async ({ page }) => {
     await page.getByRole('button', { name: /Send Inquiry|Compose Inquiry Email/i }).click();
@@ -155,6 +173,34 @@ test.describe('submission', () => {
     expect(query, 'spaces must be %20; mail clients render "+" literally').not.toContain('+');
     expect(decodeURIComponent(query)).toContain('A. Client');
     expect(decodeURIComponent(query)).toContain('A contract was breached');
+    await page.locator('#message').fill('Corrected information about my contract.');
+    await expect(result).toBeHidden();
+    await expect(openMail).toHaveCount(0);
+    await page.getByRole('button', { name: /Compose Inquiry Email/i }).click();
+    await expect(openMail).toHaveAttribute('href', /Corrected%20information/);
+    await consentLabel(page).click();
+    await expect(openMail).toHaveCount(0);
+  });
+
+  test('a configured endpoint handles rejection and retry without opening an email app', async ({ page }) => {
+    const { endpoint } = await transport(page);
+    test.skip(!endpoint, 'requires the endpoint-mode build');
+    let attempts = 0;
+    await page.route(endpoint, async (route) => {
+      expect(route.request().method()).toBe('POST');
+      expect(route.request().postDataJSON()).toMatchObject({ email: 'client@example.com', fullName: 'A. Client' });
+      await route.fulfill({ status: ++attempts === 1 ? 503 : 202, json: {} });
+    });
+    await fillValidInquiry(page);
+    const send = page.getByRole('button', { name: 'Send Inquiry' });
+    await send.click();
+    await expect(page.locator('[data-result]')).toContainText('could not be sent');
+    await expect(page.locator('#fullName')).toHaveValue('A. Client');
+    await send.click();
+    await expect(page.locator('[data-result]')).toContainText('Inquiry received');
+    await expect(page.locator('[data-result] a')).toHaveCount(0);
+    await expect(page.locator('#fullName')).toHaveValue('');
+    expect(attempts).toBe(2);
   });
 
   test('never posts anywhere when no endpoint is configured', async ({ page }) => {

@@ -95,6 +95,12 @@ describe('validateInquiry()', () => {
     expect(validateInquiry(inquiry({ phone: 'call me' }))).toHaveProperty('phone');
   });
 
+  it.each(['------', '+( )--', '1-----2', '1234567890123456', '123+456789'])(
+    'rejects a callback without a usable digit count or prefix: %s', (phone) => {
+      expect(validateInquiry(inquiry({ preferredContact: 'Phone', phone }))).toHaveProperty('phone');
+    },
+  );
+
   it('accepts international phone formatting', () => {
     expect(validateInquiry(inquiry({ phone: '+91 98765 43210' }))).toEqual({});
   });
@@ -296,13 +302,14 @@ describe('submitConsultation()', () => {
     }
   });
 
-  it('silently discards a submission that filled the honeypot', async () => {
+  it('never confirms delivery for a discarded inquiry', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
 
     const result = await submitConsultation(inquiry({ company: 'Spam Co' }), endpointTransport);
 
-    expect(result.status).toBe('submitted');
+    expect(result.status).toBe('error');
+    expect(result.message).not.toMatch(AFFIRMATIVE_DELIVERY);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

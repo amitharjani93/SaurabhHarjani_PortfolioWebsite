@@ -6,6 +6,12 @@ import { site } from '../config/site';
 import { url } from '../lib/url';
 
 const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
+const topicLabels: Record<string, string> = {
+  'property-title-search': 'Property Title & Inheritance',
+  'real-estate-property': 'Real Estate, Leases & Builder Delays',
+  'corporate-commercial-advisory': 'Corporate & Commercial Advisory',
+  'civil-matters': 'Consumer Complaints & Invoice Recovery',
+};
 ---
 
 <section class="hero relative isolate overflow-hidden">
@@ -50,7 +56,7 @@ const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.orde
                     <span class="hero__index-numeral nums-tabular" aria-hidden="true">
                       {area.data.numeral}
                     </span>
-                    <span class="hero__index-title">{area.data.shortTitle}</span>
+                    <span class="hero__index-title">{topicLabels[area.id] ?? area.data.shortTitle}</span>
                     <Icon name="arrow-right" size={16} class="hero__index-arrow" />
                   </a>
                 </li>

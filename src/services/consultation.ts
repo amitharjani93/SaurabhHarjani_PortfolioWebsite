@@ -80,8 +80,8 @@ export function validateInquiry(data: ConsultationInquiry): Record<string, strin
   }
 
   const phone = data.phone.trim();
-  if (phone && !/^[+()\d\s-]{6,20}$/.test(phone)) {
-    errors.phone = 'Please enter a phone number using digits, spaces, + or -.';
+  if (phone && (!/^\+?[\d()\s-]+$/.test(phone) || !/^\d{6,15}$/.test(phone.replace(/\D/g, '')))) {
+    errors.phone = 'Enter 6 to 15 digits. You can use a leading +, spaces, hyphens and parentheses.';
   }
   if (data.preferredContact === 'Phone' && !phone) {
     errors.phone = 'A phone number is needed if you would prefer to be called.';
@@ -142,9 +142,8 @@ export async function submitConsultation(
   data: ConsultationInquiry,
   transport: ConsultationTransport,
 ): Promise<SubmissionResult> {
-  // Silently accept and discard bot submissions.
   if (data.company) {
-    return { status: 'submitted', message: 'Thank you. Your inquiry has been received.' };
+    return { status: 'error', message: 'The inquiry was not sent. Please use the direct contact details on this page.' };
   }
 
   const mode = getDeliveryMode(transport);
@@ -153,6 +152,9 @@ export async function submitConsultation(
     try {
       const response = await fetch(transport.endpoint, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
+        redirect: 'error',
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           fullName: data.fullName,
@@ -182,7 +184,7 @@ export async function submitConsultation(
       return {
         status: 'error',
         message:
-          'The inquiry could not be sent — this is usually a network problem. Please try again, or use the contact details listed on this page.',
+          'The service did not confirm submission. Your details are still in the form. Please check by phone or email before trying again.',
       };
     }
   }

@@ -50,8 +50,10 @@ process:
     body: 'Set out the findings, legal assessment and outstanding checks. If a record was unavailable, explain which conclusion depends on it rather than treating the absence of a record as clearance.'
 ---
 
-For a buyer, the question is whether the seller can transfer the property as
-described. A lender needs to know what rights the borrower can offer as security.
+Before paying a deposit, a buyer needs to know what the seller can transfer.
+If a parent inherited a home with a sibling, can one co-owner sell the whole
+house or only an undivided share? Earlier deeds and succession records help
+answer that question. A lender needs to know what rights the borrower can offer as security.
 For a developer, even an established chain of ownership may leave a separate
 question: who has the right to build on the land?
 

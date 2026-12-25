@@ -254,19 +254,33 @@ Three modes, chosen automatically:
 | **Email** | No endpoint, but `contact.email` is set | The details are composed into a pre-filled email in the visitor's own mail client. The UI states clearly that nothing has been sent yet. |
 | **Unavailable** | Neither is set | The form explains that online submission is not available and points to the other contact routes. |
 
-**The form never reports success for a message that was not actually sent.**
+An endpoint acknowledgement confirms acceptance by the service, not inbox
+delivery. If scripts are disabled or fail to load, the form stays hidden and
+the direct phone and email links remain available.
 
-### Connecting a real backend later
+### Direct delivery without an email draft
 
-1. Point `PUBLIC_CONSULTATION_ENDPOINT` at any HTTPS URL that accepts a JSON
-   `POST` — a form service, a serverless function, or a full API.
-2. Nothing else changes. The payload shape is documented in
-   `submitConsultation()`; the UI, validation and result states stay as they are.
+GitHub Pages cannot send mail. The simplest option is an approved hosted form
+service such as [Formspree](https://help.formspree.io/articles/building-your-form/submit-forms-with-javascript-ajax/).
+Verify the destination in the provider account and configure email notifications.
+For more control over retention and validation, use a separately hosted function
+with a [restricted sending binding](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/).
+Keep the recipient fixed on the server and any API credentials out of the browser.
 
-For local development, copy `.env.example` to `.env`. For the deployed site, add
-a repository **variable** named `PUBLIC_CONSULTATION_ENDPOINT` (Settings →
-Secrets and variables → Actions → Variables) — the workflow already passes it
-through.
+1. Have the advocate approve the provider, processing location, retention and
+   privacy notice before collecting real inquiries. Keep document uploads off.
+2. Require an HTTPS JSON endpoint accepting `submitConsultation()`'s fields.
+   Allow the website origin, validate fields server-side, rate-limit submissions
+   and avoid logging message bodies. Return 2xx only on acceptance, without a
+   redirect. Do not automatically retry a timeout: delivery may have occurred.
+3. Use `PUBLIC_CONSULTATION_ENDPOINT` locally for a test build. It is public,
+   not a place for credentials. The comparison deployment deliberately clears
+   the endpoint for both snapshots. Do **not** set the shared repository variable
+   to test staging: it applies to the original root site. Enable staging only
+   with a separate, reviewed configuration after provider approval.
+4. Test success and rejection with the browser mock, then use a consenting
+   recipient and synthetic details to confirm actual delivery, reply-to and
+   failure handling before release. Never test with client information.
 
 Document uploads are switched off (`consultation.attachmentsEnabled: false`)
 because static hosting cannot receive files. Turn it on once an endpoint that

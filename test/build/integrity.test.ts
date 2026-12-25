@@ -107,6 +107,19 @@ describe('document structure', () => {
 describe('consultation form', () => {
   const contact = pages.find((p) => p.route === '/contact')!;
 
+  it('does not expose a usable form until the submit handler is installed', () => {
+    const form = contact.dom.querySelector('form[data-consultation-form]')!;
+    expect(form.hasAttribute('hidden')).toBe(true);
+    expect(form.getAttribute('method')).toBe('post');
+  });
+
+  it('names consumer complaints and invoice recovery in the home practice links', () => {
+    const home = pages.find((p) => p.route === '/')!;
+    const labels = home.dom.querySelectorAll('.hero__index-title').map((el) => el.structuredText).join(' ');
+    expect(labels).toMatch(/consumer/i);
+    expect(labels).toMatch(/invoices|recovery/i);
+  });
+
   it('labels every control', () => {
     const controls = contact.dom.querySelectorAll('input:not([type="hidden"]), select, textarea');
     const ids = controls.map((c) => c.getAttribute('id')).filter(Boolean);

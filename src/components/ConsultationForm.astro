@@ -32,6 +32,8 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
 
   <form
     data-consultation-form
+    hidden
+    method="post"
     novalidate
     data-endpoint={transport.endpoint}
     data-email={transport.email ?? ''}
@@ -162,6 +164,9 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
          configured endpoint has actually accepted the submission. -->
     <div class="mt-8" data-result role="status" aria-live="polite" hidden></div>
   </form>
+  <p data-form-fallback class="text-caption text-muted">
+    If the form is unavailable, use the direct phone or email links on this page.
+  </p>
 </div>
 
 <style>
@@ -281,6 +286,14 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
     const originalLabel = submitLabel.textContent ?? 'Send Inquiry';
 
+    const clearPreviousResult = () => {
+      if (result.hidden) return;
+      result.hidden = true;
+      result.replaceChildren();
+    };
+    form.addEventListener('input', clearPreviousResult);
+    form.addEventListener('change', clearPreviousResult);
+
     // --- Character counter ------------------------------------------------
     const message = form.querySelector<HTMLTextAreaElement>('#message');
     const counter = form.querySelector<HTMLElement>('[data-counter]');
@@ -361,6 +374,8 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
     // --- Submit -------------------------------------------------------------
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (submitButton.disabled) return;
+      clearPreviousResult();
 
       const data = new FormData(form);
       const inquiry: ConsultationInquiry = {
@@ -395,8 +410,14 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
       submitButton.disabled = true;
       submitLabel.textContent = 'Sending…';
 
+      // Keep the pending submission and the visible values in sync.
+      const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+        'input:enabled, select:enabled, textarea:enabled',
+      );
+      controls.forEach((control) => { control.disabled = true; });
       const outcome = await submitConsultation(inquiry, transport);
 
+      controls.forEach((control) => { control.disabled = false; });
       submitButton.disabled = false;
       submitLabel.textContent = originalLabel;
 
@@ -429,5 +450,7 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
     if (getDeliveryMode(transport) === 'email' && submitLabel.textContent === 'Send Inquiry') {
       submitLabel.textContent = 'Compose Inquiry Email';
     }
+    form.hidden = false;
+    document.querySelector('[data-form-fallback]')?.setAttribute('hidden', '');
   }
 </script>

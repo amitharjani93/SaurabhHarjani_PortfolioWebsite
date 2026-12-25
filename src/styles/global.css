@@ -380,9 +380,9 @@
     opacity: 0;
     transform: translateY(14px);
     transition:
-      opacity 700ms var(--ease-out-soft),
-      transform 700ms var(--ease-out-soft);
-    transition-delay: var(--reveal-delay, 0ms);
+      opacity 240ms var(--ease-out-soft),
+      transform 240ms var(--ease-out-soft);
+    transition-delay: min(var(--reveal-delay, 0ms), 65ms);
   }
 
   .reveal.is-visible {

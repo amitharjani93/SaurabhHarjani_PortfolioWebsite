@@ -36,6 +36,11 @@ process:
     body: 'Before signing, reflect agreed changes in the document. If a dispute has arisen, identify the relevant terms, evidence and possible remedies.'
 ---
 
+If a builder changes the possession date, compare the allotment letter with
+the payment schedule and any written extensions. For a commercial lease,
+check whether the planned use of the shop or office is permitted, who pays
+for repairs and how the deposit is returned.
+
 An agreement may say that the balance price is due on registration but leave
 the date of possession open. A buyer planning to move in immediately needs to
 know whether the seller has agreed to vacate by that date, who holds the keys
