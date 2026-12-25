@@ -1,19 +1,6 @@
-/**
- * Frequently asked questions.
- *
- * Questions are written about PROCESS, not about the law. Nothing here gives
- * jurisdiction-specific legal advice, quotes a fee, or promises an outcome.
- *
- * `areas` controls where a question appears:
- *   'general'                     → /faq page
- *   an entry from a practice area → that practice area page
- *
- * ⚖️ Review all wording before publication.
- */
-
+/** ⚖️ General information for review by the advocate before publication. */
 export interface FaqItem {
   question: string;
-  /** Plain paragraphs. Rendered in order. */
   answer: string[];
   areas: string[];
 }
@@ -22,132 +9,155 @@ export const faqs: FaqItem[] = [
   {
     question: 'What happens during an initial consultation?',
     answer: [
-      'The first conversation is about understanding the matter rather than acting on it. You describe the situation, we go through whatever documents are available, and the questions that follow are usually about dates, correspondence and what has already been said or signed.',
-      'By the end of it you should have a clear view of what the issue actually is, what the realistic options are, and whether a legal step is worth taking at all.',
+      'The discussion starts with what happened, the decision you face and any relevant dates. It may identify options immediately or show that a document or public record needs to be checked first.',
     ],
     areas: ['general'],
   },
   {
     question: 'What should I prepare before getting in touch?',
     answer: [
-      'A short written summary of what happened, in the order it happened, is more useful than anything else. Alongside that, gather any agreements, notices, receipts, registration certificates, email or message threads, and anything you have received from the other side.',
-      'If a deadline or hearing date has been given to you, mention it at the outset. Do not send documents before they are asked for.',
+      'Make a short timeline and note what you want to resolve. Keep relevant deeds, agreements, notices, receipts and correspondence to hand. A brief, non-confidential summary is enough for the first inquiry.',
+      'Do not rely on the form for an urgent hearing or filing deadline. Sending an inquiry does not stop time running.',
     ],
     areas: ['general'],
   },
   {
     question: 'Does submitting an inquiry create an advocate-client relationship?',
     answer: [
-      'No. An inquiry is a request for a conversation. An advocate-client relationship begins only once the matter has been reviewed for conflicts, accepted, and the terms of engagement have been agreed in writing.',
-      'Until that point, please do not send confidential or privileged material.',
+      'No. An inquiry alone does not mean that Saurabh has agreed to advise or represent you. Confirm acceptance and the scope of any engagement separately before relying on anyone to act on your behalf.',
     ],
     areas: ['general'],
   },
   {
     question: 'How are consultation arrangements confirmed?',
     answer: [
-      'You will receive a reply by your preferred contact method proposing a time. Consultations can be held at the chambers or remotely, depending on the matter and where you are.',
+      'Consultations are by appointment. A preferred time on the form is a request, not a booking. Confirm the date, format and any applicable fee separately.',
     ],
     areas: ['general'],
   },
   {
-    question: 'Can documents be reviewed before a consultation?',
-    answer: [
-      'Sometimes. Where a document review would make the discussion more productive, you will be told which documents to send and how to send them securely. Please wait for that request rather than attaching material to your first inquiry.',
-    ],
+    question: 'Should I send documents with my inquiry?',
+    answer: ['Please wait until you know which documents are needed and how to share them. Do not include confidential information, identity numbers or copies of deeds in the initial message.'],
     areas: ['general'],
   },
   {
     question: 'Is there a charge for the first consultation?',
-    answer: [
-      'Fee arrangements depend on the nature and scope of the matter and are discussed and confirmed before any work begins. Nothing is charged without your agreement.',
-    ],
+    answer: ['The scope of a discussion and a detailed document review can differ. Ask about the fee and what it covers before confirming an appointment.'],
     areas: ['general'],
   },
   {
-    question: 'What if my matter falls outside these areas of practice?',
-    answer: [
-      'You will be told so directly. Where the matter sits outside the practice, the inquiry is declined rather than accepted and passed on.',
-    ],
+    question: 'What if I am unsure which practice area applies?',
+    answer: ['Choose “Another matter / not sure” on the form. Describe the decision you need to make rather than trying to identify the legal category.'],
     areas: ['general'],
   },
-
-  // ---------------------------------------------------------------- IP / TM
   {
-    question: 'Should a trade mark search be done before filing?',
-    answer: [
-      'A search will not guarantee registration, but it shows what is already on the register and in use, which is often enough to tell you whether a mark is worth investing in. It is far cheaper to discover a conflict before filing than after a brand has been built around it.',
-    ],
-    areas: ['intellectual-property-trademarks'],
+    question: 'Is a registered sale deed enough to establish clear title?',
+    answer: ['Registration records a transaction. It does not by itself establish that the seller held the entire interest transferred or that no other claim exists. Earlier deeds, inheritance records and outstanding mortgages may affect what the buyer acquires.'],
+    areas: ['property-title-search'],
   },
   {
-    question: 'My trade mark application has received an examination report. What now?',
-    answer: [
-      'An examination report sets out the Registry’s objections and gives a period within which to respond. The response addresses each objection with reasons and, where useful, evidence of use or distinctiveness.',
-      'The date on the report matters. Bring it as soon as you receive it, because the reply window is fixed.',
-    ],
-    areas: ['intellectual-property-trademarks'],
+    question: 'Does mutation establish ownership?',
+    answer: ['Mutation updates revenue or municipal records, often for tax purposes. An entry in a person’s name does not by itself confer title. The basis for the entry, such as a deed or inheritance, needs separate examination.'],
+    areas: ['property-title-search'],
   },
   {
-    question: 'Someone is using a mark similar to mine. What are my options?',
-    answer: [
-      'The first step is establishing what rights you hold and since when — registration, use, or both — and gathering evidence of the other party’s use. Depending on what that shows, the options can range from a cease-and-desist notice, to opposition or rectification before the Registry, to proceedings before a court.',
-      'Which of these is appropriate depends on the facts, not on a standard sequence.',
-    ],
-    areas: ['intellectual-property-trademarks'],
+    question: 'What is the difference between a title search and property due diligence?',
+    answer: ['A title search traces ownership and checks for competing rights. Due diligence may also cover land use, permissions, building plans and the terms of the proposed transaction. A buyer may need both even if the ownership history is clear.'],
+    areas: ['property-title-search'],
   },
   {
-    question: 'How long does a trade mark registration take?',
-    answer: [
-      'Timelines are set by the Trade Marks Registry and vary considerably depending on whether objections are raised and whether the application is opposed. An estimate specific to your application can be given once the mark and class are known.',
-    ],
-    areas: ['intellectual-property-trademarks'],
+    question: 'Is a 30-year title search always required?',
+    answer: ['No single period applies to every property. The starting point depends on the nature of the property, its ownership history, available documents and applicable legal requirements. A lender may have separate requirements for its own review.'],
+    areas: ['property-title-search'],
   },
-
-  // ---------------------------------------------------------------- Property
   {
-    question: 'What does a title review actually involve?',
-    answer: [
-      'It means tracing how ownership reached the current holder and checking that each link in that chain is documented and consistent. That typically covers the parent documents, the registered instruments, tax and utility records, encumbrance position, approvals where relevant, and any pending litigation that touches the property.',
-      'The output is a plain statement of what is clear, what is unclear, and what should be resolved before money changes hands.',
-    ],
+    question: 'Can an encumbrance search reveal every claim?',
+    answer: ['No. A search is limited by the records, identifiers and dates covered. An unregistered interest, an undisclosed claim or a record indexed under a different property description may not appear in the result.'],
+    areas: ['property-title-search'],
+  },
+  {
+    question: 'Which documents are relevant for inherited property?',
+    answer: ['The earlier owner’s title documents, death certificate, will if any, succession records and any partition or release deeds are useful starting points. The documents needed depend on how the property passed and the law that applies.'],
+    areas: ['property-title-search'],
+  },
+  {
+    question: 'What does a title search report tell a buyer?',
+    answer: ['The report identifies the interest the seller appears to hold, the supporting records and any gaps or risks. It may call for a lender’s release, a missing deed or further verification before payment. It is not a guarantee of clear title.'],
+    areas: ['property-title-search'],
+  },
+  {
+    question: 'What should I look for before paying an advance?',
+    answer: ['Check what the advance secures, whether it is refundable, which records the seller must supply and what happens if a title issue or delay prevents completion. The answer depends on the proposed terms.'],
     areas: ['real-estate-property'],
   },
   {
-    question: 'Should an agreement be reviewed before signing?',
-    answer: [
-      'Yes, and preferably before any advance is paid. Most property disputes trace back to a clause that was accepted without being read against the underlying documents — on possession, payment milestones, default, or what happens if approvals do not come through.',
-    ],
+    question: 'Which records matter if the builder has delayed possession?',
+    answer: ['The allotment letter, agreement, promised possession date, payment receipts and correspondence about extensions help establish the timeline. Any notices or revised offers may affect the options available.'],
     areas: ['real-estate-property'],
   },
   {
-    question: 'The builder has not delivered possession on time. What can be done?',
-    answer: [
-      'The starting point is the agreement itself and the record of what was promised, paid and communicated. What follows depends on those terms and on which forum is appropriate for the claim. The available routes are explained once the documents have been read.',
-    ],
+    question: 'What should be checked when buying a builder floor?',
+    answer: ['Compare the floor and area offered with the approved plan and the owner’s arrangement with the builder. Check the share in the land, access, parking and rights over common areas or the terrace.'],
     areas: ['real-estate-property'],
   },
-
-  // ---------------------------------------------------------------- Civil
   {
-    question: 'Is a legal notice always necessary before filing a case?',
-    answer: [
-      'Not always, though in some categories of matter it is required and in many others it is sensible. A well-drafted notice sets out the facts and the demand clearly, and it frequently resolves the dispute without proceedings. It also becomes part of the record if proceedings follow.',
-    ],
+    question: 'Why check the authority of a company signatory?',
+    answer: ['A company acts through individuals. Their authority may cover only certain documents, amounts or steps. The proposed transaction should be compared with the relevant resolution or delegation.'],
+    areas: ['corporate-commercial-advisory'],
+  },
+  {
+    question: 'What belongs in a corporate due diligence file for a property purchase?',
+    answer: ['Start with the proposed agreement, ownership documents, company particulars, relevant resolutions and details of any lender or third-party approvals. The list depends on the parties and the structure of the transaction.'],
+    areas: ['corporate-commercial-advisory'],
+  },
+  {
+    question: 'Does a trade mark search guarantee registration?',
+    answer: ['No. A search can identify earlier marks, but the Registry may raise other objections and third parties may oppose the application. Some earlier use may not appear on the register.'],
+    areas: ['intellectual-property-trademarks'],
+  },
+  {
+    question: 'What does a trade mark examination report mean?',
+    answer: ['It sets out objections to an application. The report, application details, date of receipt and any cited marks help identify the issues and the time available to respond.'],
+    areas: ['intellectual-property-trademarks'],
+  },
+  {
+    question: 'Someone is using a similar mark. What records are relevant?',
+    answer: ['Keep dated examples of both marks as used, such as invoices, packaging, catalogues and screenshots. The goods or services, registration details and dates of use help distinguish a possible infringement claim from a registration issue.'],
+    areas: ['intellectual-property-trademarks'],
+  },
+  {
+    question: 'How long does trade mark registration take?',
+    answer: ['Timing varies with examination, objections and any opposition. The application status and latest Registry communication are more useful than a general estimate.'],
+    areas: ['intellectual-property-trademarks'],
+  },
+  {
+    question: 'How does corporate insolvency resolution differ from liquidation?',
+    answer: ['Resolution considers proposals for dealing with the company’s financial distress. Liquidation involves dealing with its assets and distributing proceeds under the applicable law. The latest order helps identify which stage applies.'],
+    areas: ['insolvency-restructuring'],
+  },
+  {
+    question: 'Which records help identify a secured asset?',
+    answer: ['The financing and security documents, registration records, asset schedule and ownership papers can be compared. A mismatch in the property description or asset number may require further checks.'],
+    areas: ['insolvency-restructuring'],
+  },
+  {
+    question: 'What records help support a consumer complaint?',
+    answer: ['Keep the invoice, warranty, product or service description, complaint numbers and replies. Dates of repairs, replacement requests and refund offers help show how the supplier responded.'],
     areas: ['civil-matters'],
   },
   {
-    question: 'How long do civil matters take?',
-    answer: [
-      'It depends on the forum, the nature of the relief sought and the conduct of the other side. No honest estimate can be given without seeing the matter, and any estimate given afterwards is a range rather than a date.',
-    ],
+    question: 'Is an invoice enough to recover an unpaid amount?',
+    answer: ['An invoice records a demand for payment. Orders, delivery acknowledgements, bank entries and correspondence may also be needed to establish performance and the balance due.'],
+    areas: ['civil-matters'],
+  },
+  {
+    question: 'Is a legal notice always necessary before filing a case?',
+    answer: ['No. The applicable law, contract, parties and remedy determine whether notice or another preliminary step is required. A notice does not necessarily extend the time available to file.'],
     areas: ['civil-matters'],
   },
   {
     question: 'Can a dispute be settled without going to court?',
-    answer: [
-      'Often, yes. Negotiation, mediation and — where the contract provides for it — arbitration are all worth weighing against litigation. Where settlement is realistic and the terms are sound, it is put forward as an option rather than treated as a fallback.',
-    ],
+    answer: ['Negotiation or mediation may help if the parties can agree on a remedy. A settlement should identify the obligations, dates for performance and consequences if the terms are not met.'],
     areas: ['civil-matters'],
   },
 ];

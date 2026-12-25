@@ -12,8 +12,8 @@ interface Props {
 
 const {
   variant = 'section',
-  heading = 'Start with a conversation.',
-  lede = 'Describe the matter in a few lines. You will receive a reply setting out whether it falls within the practice, and if so, what a first consultation would involve.',
+  heading = 'Consultation information.',
+  lede = 'For an initial inquiry, describe the decision you face in a few lines. There is no need to send documents or confidential details.',
 } = Astro.props;
 
 const address = formattedAddress();
@@ -31,7 +31,7 @@ const address = formattedAddress();
 
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
               <Button href="/contact" variant="primary" size="lg">
-                Request a Consultation
+                Contact details
                 <Icon name="arrow-right" size={17} />
               </Button>
               {site.contact.phone && (
@@ -47,18 +47,18 @@ const address = formattedAddress();
               {[
                 {
                   n: 'i',
-                  t: 'Send a short summary',
-                  d: 'A few lines about the situation and any deadline you are working to. Documents are not needed yet.',
+                  t: 'Identify the question',
+                  d: 'For example, do you need to check ownership before paying a deposit, or understand a notice you have received?',
                 },
                 {
                   n: 'ii',
-                  t: 'Receive a reply',
+                  t: 'Check the dates',
                   d: site.consultation.responseNote,
                 },
                 {
                   n: 'iii',
-                  t: 'Meet, in person or remotely',
-                  d: 'A time is proposed by your preferred contact method. The scope and any fee are confirmed before work begins.',
+                  t: 'Confirm arrangements',
+                  d: 'Check the time, scope and any fee for the consultation, and agree how to share relevant records.',
                 },
               ].map((step) => (
                 <li class="consult-step">
@@ -109,7 +109,7 @@ const address = formattedAddress();
             <p class="mt-3 max-w-[52ch] text-body">{lede}</p>
           </div>
           <Button href="/contact" variant="primary" size="lg" class="shrink-0 self-start md:self-auto">
-            Request a Consultation
+            Contact details
             <Icon name="arrow-right" size={17} />
           </Button>
         </div>

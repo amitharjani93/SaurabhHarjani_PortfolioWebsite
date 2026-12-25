@@ -20,8 +20,13 @@ const faqKeys = new Set(areas.map((a) => a.data.faqKey));
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 describe('practice areas', () => {
-  it('exist', () => {
-    expect(areas.length).toBeGreaterThan(0);
+  it('features title searches first and numbers all six areas in display order', () => {
+    const ordered = [...areas].sort((a, b) => a.data.order - b.data.order);
+    expect(ordered.map((area) => area.slug)).toEqual([
+      'property-title-search', 'real-estate-property', 'corporate-commercial-advisory',
+      'intellectual-property-trademarks', 'insolvency-restructuring', 'civil-matters',
+    ]);
+    ordered.forEach(({ data }, i) => expect(data.numeral).toBe(String(i + 1).padStart(2, '0')));
   });
 
   it.each(areas)('$slug has a URL-safe slug', ({ slug }) => {
@@ -149,10 +154,9 @@ describe('insights', () => {
     expect(new Set(titles).size).toBe(titles.length);
   });
 
-  it('flags placeholder articles so they cannot be mistaken for real commentary', () => {
-    // This is a reminder, not a failure: the README lists removing them as a
-    // pre-launch task. It fails only if a sample article loses its flag.
+  it('keeps sample content out of published routes', () => {
     for (const article of articles) {
+      if (article.data.sample) expect(article.data.draft, article.slug).toBe(true);
       const looksLikeSample = /sample|placeholder|lorem/i.test(article.data.title);
       if (looksLikeSample) expect(article.data.sample, article.slug).toBe(true);
     }

@@ -173,7 +173,7 @@ test failures. CI uses two.
 | `responsive.spec.ts` | No sideways scrolling at 320/375/430/768/1024/1440; the 1024px navigation switch; readable text on a small phone; comfortable line length; touch targets; reduced-motion behaviour |
 | `accessibility.spec.ts` | axe-core against WCAG 2.1/2.2 A and AA, plus the open drawer, the form's error state and visible focus rings |
 | `no-js.spec.ts` | Every page renders its content, the FAQ still opens (it is built on `<details>`), navigation works, animated sections are visible |
-| `content.spec.ts` | FAQ accordion behaviour, article contents list, practice-area cross-links |
+| `content.spec.ts` | FAQ accordion behaviour, Insights link to the title guide while articles are drafts, consultation choices and practice-area cross-links |
 | `smoke.spec.ts` | Every route responds, renders an `h1` and logs no console errors; assets load; compliance notices are present; `robots.txt` and the sitemap are served. Tagged `@smoke` so it can also run against a deployed URL |
 
 ### Route coverage

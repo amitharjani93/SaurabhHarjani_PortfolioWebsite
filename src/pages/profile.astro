@@ -31,7 +31,7 @@ const hasCredentials = credentialBlocks.length > 0 || barLines.length > 0 || p.j
 
 <BaseLayout
   title="Profile"
-  description={`${site.name}, ${site.title} — professional profile, philosophy of practice, areas of focus and how matters are handled.`}
+  description={`${site.name}, ${site.title} — qualifications and experience in title examination, real estate, trade marks, consumer disputes, recovery suits and insolvency.`}
   path="/profile"
   type="profile"
 >
@@ -54,7 +54,7 @@ const hasCredentials = credentialBlocks.length > 0 || barLines.length > 0 || p.j
             !site.assets.portrait && (
               <p class="mt-4 text-caption text-muted">
                 {/* Add a photograph at public/profile/portrait.jpg and set assets.portrait in src/config/site.ts */}
-                A professional photograph will appear here.
+                {site.name} · {site.title}
               </p>
             )
           }
@@ -111,9 +111,9 @@ const hasCredentials = credentialBlocks.length > 0 || barLines.length > 0 || p.j
       <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <span class="eyebrow">Areas of focus</span>
-          <h2 class="mt-6 text-h3 max-w-[16ch]">Where matters are accepted.</h2>
+          <h2 class="mt-6 text-h3 max-w-[16ch]">Areas of practice.</h2>
           <p class="mt-6 max-w-[38ch] text-body">
-            Instructions outside these areas are declined rather than accepted and passed on.
+            Each page describes the questions that arise, the records involved and possible next steps.
           </p>
         </div>
 
@@ -144,7 +144,7 @@ const hasCredentials = credentialBlocks.length > 0 || barLines.length > 0 || p.j
       <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
         <div class="lg:col-span-4">
           <span class="eyebrow">Credentials</span>
-          <h2 class="mt-6 text-h3 max-w-[16ch]">Enrolment, education and standing.</h2>
+          <h2 class="mt-6 text-h3 max-w-[16ch]">Experience and qualifications.</h2>
         </div>
 
         <div class="lg:col-span-7 lg:col-start-6">
@@ -221,8 +221,8 @@ const hasCredentials = credentialBlocks.length > 0 || barLines.length > 0 || p.j
 
   <ConsultationCTA
     variant="band"
-    heading="Have a matter you would like assessed?"
-    lede="Send a short summary. You will be told whether it falls within the practice and what a first consultation would involve."
+    heading="Consultations by appointment."
+    lede="For an initial inquiry, a brief description of the issue is enough. Please keep documents and confidential details for a separate discussion."
   />
 </BaseLayout>
 

@@ -24,6 +24,7 @@ export const prohibitedCopy: ProhibitedPattern[] = [
   // honest copy such as "a search will not guarantee registration".
   { reason: 'guarantee of outcome', pattern: /\b(we|i|the practice|the firm)\s+guarantee\b/i },
   { reason: 'guarantee of outcome', pattern: /\bguaranteed\s+(results?|outcomes?|success|win|victory|relief|registration|approval)\b/i },
+  { reason: 'title assurance', pattern: /\b(guaranteed (clear|marketable) title|a title search eliminates all (claims|risks))\b/i },
   { reason: 'guarantee of outcome', pattern: /\b(results?|outcomes?|success)\s+(are|is)\s+guaranteed\b/i },
   { reason: 'guarantee of outcome', pattern: /\b(money[- ]back|satisfaction|100%)\s+guarantee\b/i },
   { reason: 'guarantee of outcome', pattern: /\bassured\s+(results?|outcomes?|success)\b/i },

@@ -176,7 +176,7 @@ export async function submitConsultation(
 
       return {
         status: 'submitted',
-        message: 'Your inquiry has been received. A reply will follow by your preferred contact method.',
+        message: 'Your inquiry has been received. This does not confirm an appointment or acceptance of the matter.',
       };
     } catch {
       return {
@@ -191,7 +191,7 @@ export async function submitConsultation(
     return {
       status: 'handoff',
       message:
-        'Your details have been placed into an email, which will open in your mail application. Nothing has been sent yet — please review it and press send.',
+        'Nothing has been sent yet. Review the draft in your email app and press Send. If the app does not open, use the email address on this page.',
       mailtoUrl: buildMailtoUrl(data, transport),
     };
   }

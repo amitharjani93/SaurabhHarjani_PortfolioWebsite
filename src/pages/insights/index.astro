@@ -18,13 +18,13 @@ const hasSamples = entries.some((e) => e.data.sample);
 
 <BaseLayout
   title="Insights"
-  description="Short notes on trade marks, intellectual property, property and civil matters — written for people dealing with the question, not for other lawyers."
+  description="General legal information from Saurabh Harjani’s practice, including where to find guidance on property title checks and transaction documents."
   path="/insights"
 >
   <PageHeader
     eyebrow="Insights"
-    title="Notes on questions that come up often."
-    lede="Short, practical pieces on the points that cause the most difficulty. General information rather than advice on any particular matter."
+    title="Legal insights."
+    lede="General information on the legal questions that arise in transactions and disputes."
     crumbs={[{ label: 'Insights' }]}
   />
 
@@ -34,12 +34,14 @@ const hasSamples = entries.some((e) => e.data.sample);
         entries.length === 0 ? (
           /* Empty state — the section stays composed with no articles. */
           <div class="mx-auto max-w-xl border-t border-ink-800 pt-10 text-center">
-            <h2 class="text-h3">Nothing published yet.</h2>
+            <h2 class="text-h3">Understanding a property title.</h2>
             <p class="mt-5 text-body">
-              Articles will appear here as they are written. In the meantime, the practice area pages
-              set out how each type of matter is usually handled.
+              A property may be in the seller’s name in municipal records. Does that mean the
+              seller can transfer it? The property title guide explains the difference between
+              a mutation entry and proof of ownership, how earlier transfers are traced and
+              what an encumbrance search can miss.
             </p>
-            <a href={url('/practice-areas')} class="link-rule mt-9">Practice areas</a>
+            <a href={url('/practice-areas/property-title-search')} class="link-rule mt-9">Property title guide</a>
           </div>
         ) : (
           <>
@@ -73,7 +75,7 @@ const hasSamples = entries.some((e) => e.data.sample);
   </section>
 
   <div class="shell pb-(--spacing-section-sm)">
-    <LegalDisclaimer text="Articles in this section are general information about the law and procedure. They are not advice on any particular matter and should not be relied upon as such." />
+    <LegalDisclaimer text="The material in this section is general information about law and procedure. It is not legal advice on any particular matter and should not be relied upon as such." />
   </div>
 
   <ConsultationCTA variant="band" />

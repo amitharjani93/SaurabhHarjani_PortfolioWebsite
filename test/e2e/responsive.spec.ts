@@ -88,11 +88,11 @@ test.describe('layout', () => {
 
   test('keeps line length within a comfortable measure on desktop', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('insights/what-a-legal-notice-is-for');
+    await page.goto('practice-areas/property-title-search');
 
     const overlyWide = await page.evaluate(() => {
       const body = document.querySelector('.prose-legal');
-      if (!body) return ['no article body found'];
+      if (!body) return ['no practice area body found'];
       const width = body.getBoundingClientRect().width;
       const fontSize = Number.parseFloat(getComputedStyle(body).fontSize);
       const charactersPerLine = width / (fontSize * 0.5);

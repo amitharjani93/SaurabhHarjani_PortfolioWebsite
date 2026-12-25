@@ -13,7 +13,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { site } from '../config/site';
 import { url } from '../lib/url';
 
-const updated = 'Not yet published';
+const updated = '25 December 2026';
 ---
 
 <BaseLayout
@@ -39,8 +39,8 @@ const updated = 'Not yet published';
 
         <div class="prose-legal lg:col-span-8 lg:col-start-5">
           <p class="text-lead">
-            This website belongs to {site.name}, an independent advocate. It is published to provide
-            information about the practice and about areas of law in which instructions are accepted.
+            This website provides general information about {site.name}, Advocate, his professional
+            experience and areas of practice in India.
           </p>
 
           <h2>No advertisement or solicitation</h2>
@@ -51,9 +51,8 @@ const updated = 'Not yet published';
             comparative claims, success rates or fee offers.
           </p>
           <p>
-            By using this website you acknowledge that you are seeking information about {site.name}
-            of your own accord, and that no advertisement, personal communication, solicitation,
-            invitation or inducement has been made to you.
+            The information is intended for people seeking it of their own accord. Descriptions of
+            earlier work do not imply a particular outcome or an offer to act in a new matter.
           </p>
 
           <h2>Not legal advice</h2>
@@ -63,28 +62,27 @@ const updated = 'Not yet published';
             and procedure change, and material on this site may not reflect the current position.
           </p>
           <p>
-            No liability is accepted for any action taken, or not taken, on the basis of anything
-            published here.
+            For example, the description of a title search is not an opinion on any particular
+            property. The records available, the location and the facts of the transaction matter.
           </p>
 
           <h2>No advocate-client relationship</h2>
           <p>
             Reading this website, sending an inquiry through the consultation form, or corresponding
-            about a possible matter does not create an advocate-client relationship. Such a
-            relationship arises only after the matter has been reviewed for conflicts, accepted, and
-            the terms of engagement have been agreed.
+            about a possible matter does not by itself create an advocate-client relationship.
+            Confirm whether the matter has been accepted and what work has been agreed before
+            relying on the advocate to act.
           </p>
           <p>
-            Until that point, please do not send confidential or privileged material. Information
-            sent before an engagement is agreed may not attract the protection that applies to
-            communications with an advocate.
+            Please do not send confidential or privileged material with a first inquiry.
+            Confirm which records are needed and how to share them.
           </p>
 
           <h2>Time-sensitive matters</h2>
           <p>
             Legal rights and remedies are frequently subject to limitation periods and other
             deadlines. This website must not be used to convey anything urgent. If a deadline is
-            approaching, take advice immediately by direct contact.
+            approaching, seek advice promptly rather than waiting for a reply. An inquiry does not extend a deadline.
           </p>
 
           <h2>Third-party links</h2>
@@ -95,21 +93,20 @@ const updated = 'Not yet published';
 
           <h2>Intellectual property</h2>
           <p>
-            The text, design and other material on this website are the property of {site.name}
-            unless otherwise stated, and may not be reproduced without permission.
+            Rights in the text, design and other material belong to their respective owners.
+            Reuse may require permission unless permitted by law.
           </p>
 
           <h2>Jurisdiction</h2>
           <p>
             This website is directed to visitors in India. Nothing on it is intended as advice on the
-            law of any other jurisdiction, and any dispute concerning this website is subject to the
-            laws of India.
+            law of any other jurisdiction. Local rules and procedures may differ within India.
           </p>
 
           <h2>Questions</h2>
           <p>
-            If anything on this page is unclear, please raise it through the
-            <a href={url('/contact')}>consultation form</a> before relying on any part of this site.
+            For questions about this disclaimer, see the
+            <a href={url('/contact')}>contact details</a>.
           </p>
         </div>
       </div>

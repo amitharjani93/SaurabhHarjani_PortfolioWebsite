@@ -155,11 +155,12 @@ describe('structured data', () => {
     }
   });
 
-  it('marks up articles and breadcrumbs where they apply', () => {
-    const article = pages.find((p) => p.route.startsWith('/insights/'))!;
-    const raw = article.dom.querySelectorAll('script[type="application/ld+json"]').map((s) => s.rawText).join('');
-    expect(raw).toContain('"Article"');
-    expect(raw).toContain('"BreadcrumbList"');
+  it('only marks up published article pages as articles', () => {
+    for (const { route, dom } of pages) {
+      const raw = dom.querySelectorAll('script[type="application/ld+json"]').map((s) => s.rawText).join('');
+      expect(raw.includes('"Article"'), route).toBe(route.startsWith('/insights/'));
+      if (route.startsWith('/insights/')) expect(raw).toContain('"BreadcrumbList"');
+    }
   });
 
   it('marks up FAQs on the pages that carry them', () => {

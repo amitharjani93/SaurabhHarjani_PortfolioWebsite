@@ -1,7 +1,7 @@
 # Saurabh Harjani — Legal & Business Advisory
 
-The website for an independent advocate practising in intellectual property and
-trade marks, real estate and property, and civil matters.
+An advocate’s portfolio focused on property title searches and real estate due
+diligence, with corporate advisory, trade marks, insolvency and disputes.
 
 Built with **Astro**, **TypeScript** and **Tailwind CSS v4**. It ships as static
 files with almost no client-side JavaScript, and deploys to GitHub Pages.
@@ -215,8 +215,11 @@ or more, a contents list appears alongside the article automatically.
 Reading time, the date, the category, the disclaimer, the `Article` structured
 data and the related-practice-area link are all handled for you.
 
-**The three articles currently in the folder are marked `sample: true`.** Delete
-them once real articles exist.
+**The three examples are retained as drafts (`sample: true`, `draft: true`).**
+Drafts generate no public routes. The Insights index links to the property
+title guide while there are no published articles. Before releasing an approved
+article, add its route to the build and browser suites and replace the empty-state
+browser check with coverage of the article and its contents links.
 
 ---
 
@@ -376,16 +379,17 @@ client. The following must be supplied and reviewed before it goes live.
 
 **Information needed**
 
-- [ ] Email address, telephone number and chambers address
+- [ ] Confirm the configured email and phone; add a chambers address only if supplied
 - [ ] Bar Council of enrolment, enrolment number and year
-- [ ] Education, qualifications and any professional memberships
+- [ ] Confirm BBA-LLB (IPR Honours); add other credentials only when verified
 - [ ] Courts and forums before which the practice appears
 - [ ] Languages the practice works in
 - [ ] Professional photograph
 - [ ] LinkedIn or other professional profile URLs, if any
 - [ ] Confirmation that every service category listed on the practice area pages
       is actually offered
-- [ ] The real GitHub account and repository names, or the custom domain
+- [ ] Confirm the final domain and base path; check HTTPS and email handoff on a real device
+- [ ] Keep `site.indexable` false until express approval. This is not access control.
 
 **Review needed by the advocate**
 
@@ -399,7 +403,8 @@ client. The following must be supplied and reviewed before it goes live.
 - [ ] The biography and philosophy text in `profile`
 - [ ] Practice area descriptions in `src/content/practice-areas/`
 
-Every one of these is marked in the source with a `⚖️` comment.
+Check applicable Rule 36 website particulars and intimation/approval requirements
+before publication. A disclaimer and the copy tests are not legal clearance.
 
 ---
 
@@ -433,11 +438,14 @@ src/
 | `/` | Home |
 | `/profile` | Profile |
 | `/practice-areas` | Practice areas index |
-| `/practice-areas/intellectual-property-trademarks` | IP & trade marks |
-| `/practice-areas/real-estate-property` | Real estate & property |
-| `/practice-areas/civil-matters` | Civil matters & disputes |
+| `/practice-areas/property-title-search` | Property Title Search and Due Diligence |
+| `/practice-areas/real-estate-property` | Real Estate and Property Law |
+| `/practice-areas/corporate-commercial-advisory` | Corporate and Commercial Advisory |
+| `/practice-areas/intellectual-property-trademarks` | Intellectual Property Rights |
+| `/practice-areas/insolvency-restructuring` | Insolvency and Restructuring |
+| `/practice-areas/civil-matters` | Civil and Commercial Disputes |
 | `/insights` | Insights index |
-| `/insights/<slug>` | Article |
+| `/insights/<slug>` | Approved, non-draft articles only |
 | `/contact` | Consultation request |
 | `/faq` | Frequently asked questions |
 | `/legal-disclaimer` | Legal disclaimer |

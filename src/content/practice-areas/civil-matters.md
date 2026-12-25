@@ -1,58 +1,51 @@
 ---
-title: 'Civil Matters & Dispute Resolution'
-shortTitle: 'Civil & Disputes'
-order: 3
-numeral: '03'
-summary: 'Contractual and recovery disputes, injunctions, notices and the documentation that keeps matters out of court.'
-statement: 'The question is not only whether you are right, but what being right is worth.'
+title: 'Civil and Commercial Disputes'
+shortTitle: 'Civil & Commercial Disputes'
+order: 6
+numeral: '06'
+summary: 'Consumer complaints, recovery suits, contractual disputes and responses to notices, from assessing a claim to representation in proceedings.'
+statement: 'What was promised, what was delivered and what remedy would address the loss?'
 faqKey: 'civil-matters'
-seoDescription: 'Advice and representation in contractual disputes, recovery matters, injunctions, legal notices, agreements and general civil advisory.'
 services:
+  - title: 'Consumer complaints'
+    description: 'Review the purchase record, warranty, service requests and replies to assess a complaint about defective goods or deficient services and the remedy sought.'
+  - title: 'Recovery suits'
+    description: 'Reconcile orders, invoices, delivery records, part payments and acknowledgements. Identify the outstanding amount, the party liable and any dispute over performance.'
   - title: 'Contractual disputes'
-    description: 'Breach, non-performance, termination and questions of interpretation, argued from the contract and the correspondence rather than from general principle.'
-  - title: 'Recovery of dues'
-    description: 'Recovery of money owed under contracts, invoices and acknowledged debts, including the pre-litigation steps that often resolve them.'
-  - title: 'Injunctions & urgent relief'
-    description: 'Applications to restrain a party from acting, or to preserve a position, where delay would make the eventual remedy meaningless.'
-  - title: 'Legal notices'
-    description: 'Notices drafted to state the facts, the obligation and the demand accurately — usable in correspondence and durable as part of the record.'
-  - title: 'Agreements & documentation'
-    description: 'Drafting and reviewing commercial agreements, settlements, undertakings and confidentiality terms, with attention to how each clause behaves in a dispute.'
-  - title: 'Civil litigation'
-    description: 'Conduct of suits and applications before the appropriate civil forum, including pleadings, evidence and interim applications.'
-  - title: 'Settlement & negotiation'
-    description: 'Structured negotiation and settlement documentation where resolution serves the client better than a judgment would.'
-  - title: 'General civil advisory'
-    description: 'A considered view on where a party stands before a step is taken, including advice that no step should be taken.'
+    description: 'Examine the agreed obligations, later variations, alleged breach and resulting loss. Check notice requirements and any agreed process for resolving disputes.'
+  - title: 'Legal notices and replies'
+    description: 'Set out the facts, obligation and demand or response. Identify disputed assertions and documents supporting the position taken.'
+  - title: 'Civil proceedings and interim relief'
+    description: 'Assess the appropriate forum and relief, including whether an injunction or other interim measure may be relevant while the main dispute is pending.'
+  - title: 'Settlement terms'
+    description: 'Review payment dates, releases and consequences of default so that each party can identify what remains due under a proposed settlement.'
 situations:
-  - 'A contract has been breached and the next step is unclear'
-  - 'Money is owed and correspondence has stopped being answered'
-  - 'A notice has been received and a reply is required within a period'
-  - 'A party is about to do something that would be difficult to undo'
-  - 'An agreement needs drafting so that it holds if it is ever tested'
-  - 'Proceedings have been filed and a defence must be prepared'
-  - 'A dispute could be settled, but the terms need to be sound'
-  - 'A long-running matter needs a realistic assessment of whether to continue'
+  - 'A product remains faulty after repeated service visits.'
+  - 'A customer has paid only part of an invoice and disputes the balance.'
+  - 'The other party has terminated an agreement and withheld a deposit.'
+  - 'You have received a demand notice or court papers and need to understand the response required.'
+  - 'A settlement has been proposed but the payment schedule is unclear.'
 process:
-  - title: 'Reconstruct the sequence'
-    body: 'A civil matter is a chronology before it is an argument. Establishing what was agreed, what was done and what was said, with dates, comes first.'
-  - title: 'Test the claim honestly'
-    body: 'Strength, limitation, the correct forum and the practical prospect of enforcement are assessed together. A claim that cannot be enforced is rarely worth bringing.'
-  - title: 'Try the shorter route'
-    body: 'A precise notice or a negotiated resolution ends a significant proportion of disputes. Where that is realistic, it is attempted before proceedings.'
-  - title: 'Conduct the matter'
-    body: 'Where proceedings are necessary, pleadings and evidence are prepared against the relief actually sought, and you are told where the matter stands as it moves.'
+  - title: 'Reconstruct the events'
+    body: 'Put the agreement, performance, payments and communications in date order. Identify which facts both sides accept.'
+  - title: 'Assess the claim or defence'
+    body: 'Consider the evidence, time limits, appropriate forum and available remedies, including how an order could be enforced.'
+  - title: 'Compare possible next steps'
+    body: 'Consider whether correspondence, a settlement discussion or proceedings would address the issue. Check whether any step is required before filing.'
+  - title: 'Prepare for the chosen course'
+    body: 'Depending on the instructions, prepare a notice, settlement terms, complaint, suit or defence with the supporting record.'
 ---
 
-Civil disputes are decided on records, not on grievances. Two parties usually
-agree on far more of the history than they expect; what separates them is what
-the documents say about it, and what can be proved.
+An unpaid invoice may reflect a delay in payment or a disagreement about the
+work delivered. The distinction matters. If the customer says the goods were
+defective, the delivery record, inspection notes and correspondence about
+replacements may be central to the dispute.
 
-The work in this area runs from advisory and drafting — where the aim is to keep
-a matter from becoming a dispute at all — through notices and negotiation, to
-conduct of proceedings where they cannot be avoided.
+Saurabh Harjani’s litigation experience includes consumer complaints, commercial
+recovery suits and infringement proceedings. In a consumer matter, the review
+considers what the supplier promised, how the problem was reported and what
+the supplier did in response.
 
-You will be told at the outset how strong the position appears to be, including
-where it is weak, and what pursuing it is likely to involve in time and cost. No
-view is offered on the likely outcome of proceedings, because no one is in a
-position to give one honestly.
+For someone facing a claim, the first questions are what the other party is
+asking for, whether a response is due and what records are available to support
+a defence. A notice, a summons and an order can each require a different response.

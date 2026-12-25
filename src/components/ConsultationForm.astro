@@ -104,8 +104,8 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
         rows={7}
         maxlength={3000}
         required
-        hint="A few lines is enough — what happened, roughly when, and any deadline you are working to. Please leave out names and details you would not want to send by ordinary email."
-        placeholder="For example: I received an examination report on a trade mark application last week and need to respond."
+        hint="Briefly describe what happened and when. Leave out other people’s names, identity numbers and private details."
+        placeholder="For example: I am considering buying a flat. An earlier sale deed is missing. What should I check before paying an advance?"
       />
       <p class="mt-2 text-caption text-muted nums-tabular" data-counter aria-live="polite"></p>
     </div>
@@ -152,7 +152,7 @@ const showAttachments = site.consultation.attachmentsEnabled && mode === 'endpoi
           mode === 'endpoint'
             ? site.consultation.responseNote
             : mode === 'email'
-              ? 'Your details will be placed into an email for you to review and send.'
+              ? 'This opens a draft in your email app. Review it and press Send there. If it does not open, use the email address on this page.'
               : 'Online submission is not configured yet — please use the contact details on this page.'
         }
       </p>

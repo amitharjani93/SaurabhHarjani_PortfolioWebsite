@@ -47,7 +47,7 @@ export const site = {
    */
   title: 'Advocate',
   /** One-line positioning statement. Used in the hero and metadata. */
-  positioning: 'Considered counsel in intellectual property, property and civil matters.',
+  positioning: 'Property title examination, real estate transactions and dispute resolution.',
 
   // --------------------------------------------------------------------------
   // 2. CONTACT
@@ -130,35 +130,36 @@ export const site = {
   profile: {
     /** Two or three sentences. Appears on the home page profile section. */
     summary:
-      'Saurabh Harjani is an independent advocate advising individuals and businesses on intellectual property, property and civil matters. The practice is built around direct access — the person who assesses a matter is the person who advises on it.',
+      'Saurabh Harjani is an advocate whose work focuses on property title searches and real estate due diligence. His experience also includes trade mark proceedings, consumer complaints, commercial recovery suits and corporate insolvency.',
 
     /**
      * The longer biography for the Profile page. Written as paragraphs.
-     * ⚖️ Replace with the advocate’s own account of the practice before launch.
+     * ⚖️ Confirm the scope of work and particulars before publication.
      */
     biography: [
-      'The practice was established to give individuals and owner-managed businesses the kind of attention that is often reserved for larger institutional clients. Matters are handled personally, from the first assessment through to resolution.',
-      'Work spans two connected strands. The first is intellectual property, with a focus on trade marks — clearance, filing, responses to objections, opposition proceedings and the ongoing protection of a brand once it is registered. The second is property and civil work, where the questions are usually about title, documentation, obligations under an agreement, and what a person can realistically expect from a dispute.',
-      'The common thread is preparation. Most matters are decided long before they are argued, on the strength of documents, timelines and the accuracy of the record. That is where the majority of the effort goes.',
+      'When a property changes hands, a buyer needs to know how the seller acquired it and what rights the seller can transfer. Saurabh examines the documents behind each transfer, checks for gaps in ownership and identifies questions that still need an answer before the parties sign.',
+      'His real estate work includes preparing corporate due diligence reports and drafting and reviewing transaction documents. For a company acquiring land, for example, a review may need to address both the title to the land and the authority of the person signing on the company’s behalf.',
+      'Saurabh’s intellectual property work covers trade mark applications and infringement proceedings. His litigation experience also includes consumer complaints and suits to recover money owed under commercial arrangements.',
+      'In corporate insolvency resolution and liquidation proceedings, he has worked on records of company assets and reports for the proceedings. This work has involved financial institutions and other stakeholders.',
     ],
 
     /** Practice philosophy — shown on the Profile page. */
     philosophy: [
       {
-        heading: 'Plain assessment before advice',
-        body: 'A matter is worth pursuing only when the likely outcome justifies the cost and the time. That view is given at the outset, including when the answer is that no legal step is warranted.',
+        heading: 'Start with the decision',
+        body: 'A buyer deciding whether to pay an advance needs different information from an owner responding to a competing claim. The decision and any deadline guide the review.',
       },
       {
-        heading: 'The record decides the matter',
-        body: 'Documents, dates and correspondence carry more weight than argument. Establishing them accurately is the first task in every engagement.',
+        heading: 'Read the documents together',
+        body: 'A deed, a payment receipt and a letter may describe the same transaction differently. Comparing them in date order can reveal where the accounts diverge.',
       },
       {
-        heading: 'One point of contact',
-        body: 'Instructions are taken, advised on and acted upon by the same person. Nothing is passed down a chain.',
+        heading: 'Explain what remains uncertain',
+        body: 'A missing record is different from evidence of a defect. The assessment distinguishes what the documents establish from what still needs verification.',
       },
       {
-        heading: 'Proportionate steps',
-        body: 'Litigation is one option among several. Where a notice, a negotiation or a corrected document resolves the issue, that route is put forward first.',
+        heading: 'Compare the options',
+        body: 'A correction, a negotiated settlement and court proceedings have different costs and consequences. The choice depends on the remedy sought and the time available.',
       },
     ],
 
@@ -166,18 +167,21 @@ export const site = {
      * EXPERIENCE — each entry is optional and the section hides when empty.
      * ⚖️ Add real roles only. Do not approximate dates.
      */
-    experience: [] as Credential[],
-    /*  Example shape — uncomment and complete:
     experience: [
-      { label: '[Role]', detail: '[Organisation]', meta: '[Years]' },
-    ],
-    */
+      { meta: 'Property', label: 'Title examination', detail: 'Verification of ownership and review of title documents for real estate transactions.' },
+      { meta: 'Transactions', label: 'Real estate due diligence', detail: 'Corporate due diligence reports for real estate clients and drafting and vetting of property documents.' },
+      { meta: 'Trade marks', label: 'Prosecution and infringement', detail: 'Work on trade mark applications before the Registry and representation in infringement proceedings.' },
+      { meta: 'Disputes', label: 'Consumer and commercial litigation', detail: 'Consumer complaints, suits for recovery of dues and infringement proceedings.' },
+      { meta: 'Insolvency', label: 'Corporate insolvency resolution and liquidation', detail: 'Preparation of asset memorandums, preliminary reports and liquidation reports.' },
+    ] as Credential[],
 
     /** EDUCATION — e.g. { label: 'LL.B.', detail: '[University]', meta: '[Year]' } */
     education: [] as Credential[],
 
     /** QUALIFICATIONS & CERTIFICATIONS — e.g. Trade Marks Agent registration. */
-    qualifications: [] as Credential[],
+    qualifications: [
+      { meta: 'Degree', label: 'BBA-LLB (IPR Honours)', detail: 'Honours in Intellectual Property Rights' },
+    ] as Credential[],
 
     /** PROFESSIONAL MEMBERSHIPS — bar associations, IP associations, etc. */
     memberships: [] as Credential[],
@@ -203,7 +207,7 @@ export const site = {
      */
     endpoint: import.meta.env.PUBLIC_CONSULTATION_ENDPOINT ?? '',
     /** Response expectation. Keep this conservative and truthful. */
-    responseNote: 'Inquiries are reviewed personally. A reply usually follows within two working days.',
+    responseNote: 'An inquiry does not confirm an appointment or extend a deadline. For urgent matters, seek timely advice directly.',
     /** Options offered in the "preferred consultation time" field. */
     preferredTimes: ['Morning (10:00–13:00)', 'Afternoon (14:00–17:00)', 'Evening (17:00–19:00)', 'No preference'],
     /** Enables the attachment field. Off by default — static hosting cannot receive files. */
@@ -280,10 +284,10 @@ export const site = {
   // 11. METADATA DEFAULTS
   // --------------------------------------------------------------------------
   meta: {
-    defaultTitle: 'Saurabh Harjani — Advocate | Trade Marks, Property & Civil Matters',
+    defaultTitle: 'Saurabh Harjani — Advocate | Property Title & Real Estate',
     titleTemplate: '%s — Saurabh Harjani',
     defaultDescription:
-      'Independent advocate advising on trade marks and intellectual property, property and real estate matters, and civil disputes. Consultations by appointment.',
+      'Saurabh Harjani, Advocate. Property title searches, real estate and corporate due diligence, trade marks, insolvency, consumer and commercial disputes.',
     locale: 'en_IN',
     /** Handle without the @, or null. */
     twitterHandle: null as string | null,

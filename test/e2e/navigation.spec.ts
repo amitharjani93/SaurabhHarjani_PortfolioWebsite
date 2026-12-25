@@ -53,7 +53,7 @@ test.describe('primary navigation', () => {
   test('the logo returns to the home page', async ({ page }) => {
     await page.goto('faq');
     await page.getByRole('link', { name: /home$/i }).first().click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/clarity/i);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal advice on property and disputes.');
   });
 });
 

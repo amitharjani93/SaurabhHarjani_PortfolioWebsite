@@ -17,7 +17,7 @@ import { site } from '../config/site';
 import { url } from '../lib/url';
 import { getDeliveryMode } from '../services/consultation';
 
-const updated = 'Not yet published';
+const updated = '25 December 2026';
 
 const mode = getDeliveryMode({
   endpoint: site.consultation.endpoint,
@@ -30,7 +30,7 @@ const analyticsEnabled = site.analytics.provider !== 'none';
 
 <BaseLayout
   title="Privacy Policy"
-  description="What information this website collects, how consultation inquiries are handled, and how long details are kept."
+  description="How the website handles consultation inquiries, email drafts and hosting records, and how to raise a privacy question."
   path="/privacy-policy"
 >
   <PageHeader
@@ -50,14 +50,14 @@ const analyticsEnabled = site.analytics.provider !== 'none';
 
         <div class="prose-legal lg:col-span-8 lg:col-start-5">
           <p class="text-lead">
-            This website is deliberately plain. It sets no cookies of its own, runs no advertising
-            technology, and collects nothing about you unless you choose to send an inquiry.
+            You can read this site without creating an account. The hosting provider may log visits.
+            If you make an inquiry, the practice uses the details you send to consider the matter
+            and respond to you.
           </p>
 
           <h2>Who is responsible</h2>
           <p>
-            {site.name}, an independent advocate, is responsible for this website and for any
-            personal information you send through it.
+            {site.name}, Advocate, is the contact for questions about this website and the handling of inquiries.
             {
               site.contact.email && (
                 <>
@@ -72,7 +72,7 @@ const analyticsEnabled = site.analytics.provider !== 'none';
           <p>
             If you complete the consultation form, you provide your name, email address, optionally a
             telephone number, your preferred method and time of contact, the area your matter relates
-            to, and a short description of it. Nothing else is collected from the form.
+            to, and a short description of it. The form also asks you to acknowledge the inquiry notice.
           </p>
           <p>
             Please do not include confidential, privileged or time-sensitive information in that
@@ -84,16 +84,15 @@ const analyticsEnabled = site.analytics.provider !== 'none';
           {
             mode === 'endpoint' ? (
               <p>
-                Inquiries are sent over an encrypted connection to a service that forwards them to the
-                practice. They are used only to respond to you and to assess whether the matter can be
-                accepted.
+                The form sends the inquiry details and submission time to a service that processes
+                inquiries for the practice. The service may also keep technical records of the request.
               </p>
             ) : mode === 'email' ? (
               <p>
-                This site is hosted statically and has no server that can receive your details.
-                Submitting the form composes an email in your own mail application, pre-filled with
-                what you entered. Nothing leaves your device until you send that email yourself, and
-                the message then travels through your own email provider.
+                The form prepares a draft in your email app. It does not submit your details to a
+                website inbox. Your app or email provider may save or sync the draft. The practice
+                receives the message only if you send it and it is delivered. Email providers
+                process the message as part of delivery.
               </p>
             ) : (
               <p>
@@ -105,9 +104,9 @@ const analyticsEnabled = site.analytics.provider !== 'none';
 
           <h2>Cookies and storage</h2>
           <p>
-            No cookies are set by this website. Nothing is stored in your browser except, where the
-            entry acknowledgement is in use, a single session entry recording that you have
-            acknowledged it — which is cleared when you close the browser.
+            The site does not set advertising cookies. If the entry notice is enabled, the site
+            records your acknowledgement in session storage so it need not ask again in that tab.
+            Your browser may separately retain information such as browsing history or form entries.
           </p>
 
           <h2>Analytics</h2>
@@ -119,30 +118,28 @@ const analyticsEnabled = site.analytics.provider !== 'none';
               </p>
             ) : (
               <p>
-                No analytics or tracking scripts are loaded. Page visits are not measured, and no
-                third-party script runs on this site.
+                The practice does not use analytics or advertising scripts on this site.
               </p>
             )
           }
 
           <h2>Hosting</h2>
           <p>
-            The site is served as static files by a hosting provider, which may keep standard server
-            logs including IP addresses for security and operational purposes. Those logs are held by
-            the provider under its own terms and are not used by the practice to identify visitors.
+            GitHub Pages hosts the site. GitHub may record IP addresses and other request
+            information for operational and security purposes under its own privacy terms.
           </p>
 
           <h2>How long details are kept</h2>
           <p>
-            Inquiries that do not lead to an engagement are retained only as long as needed to
-            respond and to check for conflicts, and are then deleted. Where a matter is accepted,
-            records are kept in accordance with the professional obligations that apply to advocates.
+            The period for keeping correspondence depends on whether the inquiry leads to an
+            engagement, the need to check conflicts and any record-keeping obligations.
+            You can ask about the retention of a particular inquiry using the contact above.
           </p>
 
           <h2>Sharing</h2>
           <p>
-            Personal information is not sold, rented or shared for marketing. It may be disclosed
-            only where required by law or by an order of a competent authority.
+            Providers involved in hosting and delivering messages may process information as
+            described above. Disclosure may also be required by law or a court order.
           </p>
 
           <h2>Your choices</h2>

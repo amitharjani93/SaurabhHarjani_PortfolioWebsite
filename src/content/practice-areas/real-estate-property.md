@@ -1,59 +1,51 @@
 ---
-title: 'Real Estate & Property'
+title: 'Real Estate and Property Law'
 shortTitle: 'Real Estate & Property'
 order: 2
 numeral: '02'
-summary: 'Title and document review, transaction papers, and disputes over ownership, possession and performance.'
-statement: 'Most property disputes were written into the documents before they began.'
+summary: 'Drafting and review of sale deeds, agreements, leases and other property documents, including terms for payment, possession and completion.'
+statement: 'What must happen before you pay the balance or take possession?'
 faqKey: 'real-estate-property'
-seoDescription: 'Advice on property title and document review, sale and purchase agreements, leases, due diligence, and disputes over ownership, possession and builder obligations.'
 services:
-  - title: 'Title & document review'
-    description: 'Tracing the chain of ownership through the parent and registered documents, and reporting plainly on what is established, what is missing and what should be corrected.'
-  - title: 'Due diligence before purchase'
-    description: 'Verification of the seller’s capacity to convey, encumbrance position, tax and utility records, approvals where relevant, and pending litigation affecting the property.'
-  - title: 'Sale & purchase documentation'
-    description: 'Drafting and reviewing agreements to sell, sale deeds, allotment and construction agreements, powers of attorney and related instruments.'
-  - title: 'Lease & licence matters'
-    description: 'Commercial and residential leases and leave-and-licence arrangements, including renewal, termination, deposit and possession terms.'
-  - title: 'Ownership & inheritance questions'
-    description: 'Advisory where title is held jointly, has passed by succession, or is contested between family members or co-owners.'
-  - title: 'Builder & developer disputes'
-    description: 'Delay in possession, deviation from the sanctioned plan, changes to common areas, and failure to perform obligations under the agreement.'
-  - title: 'Possession & injunction matters'
-    description: 'Applications concerning obstruction, dispossession or interference with a party’s enjoyment of property.'
-  - title: 'Notices & pre-litigation correspondence'
-    description: 'Formal notices that set out the facts and the demand precisely, and which stand as part of the record if proceedings follow.'
+  - title: 'Agreements to sell'
+    description: 'Check how the agreement identifies the property, the advance payable, conditions for completing the sale and what happens if a party cannot meet those conditions.'
+  - title: 'Sale and conveyance deeds'
+    description: 'Compare the proposed deed with the title records and agreed terms. Check the parties, boundaries, area, share in the land, consideration and arrangements for handing over original documents.'
+  - title: 'Lease and licence documents'
+    description: 'Review the permitted use, term, deposit, renewal and termination provisions. Identify who is responsible for repairs, recurring charges and the condition of the premises on return.'
+  - title: 'Allotment and builder agreements'
+    description: 'Compare the allotment letter, payment schedule and agreed possession date. Identify the documents due on handover and the provisions that address delay or changes to the plans.'
+  - title: 'Joint ownership and inheritance'
+    description: 'Examine how the agreement describes each owner’s share and whether signatures, releases or further documents are needed before a transfer.'
+  - title: 'Possession and performance'
+    description: 'Read notices, receipts and correspondence against the agreement to establish what remains to be done, what each party disputes and when the issue arose.'
 situations:
-  - 'A property is about to be purchased and the title has not been independently checked'
-  - 'An agreement or sale deed has been drafted by the other side and needs review before signing'
-  - 'Possession has not been handed over on the date promised'
-  - 'A co-owner or family member disputes the extent of ownership'
-  - 'A tenant will not vacate, or a landlord is withholding a deposit'
-  - 'Documents are missing from the chain and a bank has raised a query'
-  - 'Construction has deviated from what was sanctioned or agreed'
-  - 'A property is the subject of proceedings that were not disclosed'
+  - 'A seller wants the balance payment before the bank releases the original deeds.'
+  - 'The draft sale deed omits a parking or access right mentioned in the agreement.'
+  - 'A lease is about to expire and the parties disagree about the deposit.'
+  - 'A builder has revised the possession date or changed the agreed specifications.'
+  - 'A family member proposes to sign on behalf of the other owners.'
 process:
-  - title: 'Read the documents first'
-    body: 'Nothing useful can be said about a property matter until the instruments have been read in sequence. That review comes before any view is expressed on the merits.'
-  - title: 'Identify the gap'
-    body: 'Most property problems are traceable to one defect — an unregistered link, an undisclosed encumbrance, an unclear clause on possession or payment. Naming it precisely is most of the work.'
-  - title: 'Fix it where it can be fixed'
-    body: 'A rectification, a supplementary document or a negotiated amendment is frequently faster and cheaper than a dispute. Where that route exists it is put first.'
-  - title: 'Proceed where it cannot'
-    body: 'Where the matter has to be contested, the forum and the relief are chosen against the outcome you actually want, not against the widest claim available.'
+  - title: 'Establish the agreed terms'
+    body: 'Compare the offer, draft agreement and correspondence. Identify any material terms that have been discussed but not recorded.'
+  - title: 'Check the supporting documents'
+    body: 'Read the title papers, approvals and authorisations alongside the draft. Flag any issue that calls for a separate title search or further verification.'
+  - title: 'Review the sequence of obligations'
+    body: 'Match each payment to the documents, approvals and possession arrangements due at that stage. Consider the effect of delay or non-performance.'
+  - title: 'Record changes or assess a dispute'
+    body: 'Before signing, reflect agreed changes in the document. If a dispute has arisen, identify the relevant terms, evidence and possible remedies.'
 ---
 
-Property matters turn on documents. Whether the question is a purchase, a lease,
-an inheritance or a dispute with a builder, the answer is almost always contained
-in the instruments already signed and registered — and in the ones that should
-have been but were not.
+An agreement may say that the balance price is due on registration but leave
+the date of possession open. A buyer planning to move in immediately needs to
+know whether the seller has agreed to vacate by that date, who holds the keys
+and how outstanding charges will be settled.
 
-The work here begins with reading those documents in order. That review produces
-a plain account of what has been established and what has not, which is the basis
-for everything that follows: whether to proceed with a transaction, what to insist
-on before signing, and whether a dispute is worth pursuing.
+Saurabh Harjani drafts and reviews property documents for real estate
+transactions. The review covers what each party has agreed to transfer, pay
+and deliver. Where ownership is uncertain, a separate title examination can
+help identify what the proposed seller is entitled to transfer.
 
-Where a transaction is still open, the aim is to close the gaps before money moves.
-Where a dispute has already arisen, the aim is to be accurate about the position
-before deciding how hard to press it.
+If a transaction has stalled, the signed agreement is only part of the record.
+Payment receipts, notices, requests for extensions and replies can help
+establish which obligations remain outstanding.

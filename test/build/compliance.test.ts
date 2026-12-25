@@ -86,13 +86,19 @@ describe('copy quality', () => {
     }
   });
 
-  it('labels sample articles visibly, so they cannot be read as real commentary', () => {
-    const samples = pages.filter((p) => p.route.startsWith('/insights/'));
-    for (const page of samples) {
-      const text = visibleText(page);
-      if (/Sample article\./i.test(text)) {
-        expect(text, page.route).toMatch(/not published commentary|should not be relied upon/i);
-      }
+  it('keeps sample articles, placeholders and unsupported promises out of the review build', () => {
+    for (const page of pages) {
+      expect(visibleText(page), page.route).not.toMatch(/sample article|placeholder content|photograph will appear|not yet published|within two working days|work is not delegated/i);
     }
+  });
+
+  it('shows the qualification and explains the limits of a title report', () => {
+    const profile = pages.find((p) => p.route === '/profile')!;
+    expect(visibleText(profile)).toContain('BBA-LLB (IPR Honours)');
+    const guide = pages.find((p) => p.route === '/practice-areas/property-title-search')!;
+    expect(visibleText(guide)).toMatch(/cannot guarantee clear title/i);
+    expect(visibleText(guide)).toMatch(/No single period applies/i);
+    expect(guide.dom.querySelectorAll('.process-row')).toHaveLength(7);
+    expect(guide.dom.querySelectorAll('.prose-legal ol li')).toHaveLength(10);
   });
 });

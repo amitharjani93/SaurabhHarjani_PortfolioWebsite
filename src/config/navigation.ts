@@ -19,7 +19,7 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const primaryCta = {
-  label: 'Request a Consultation',
+  label: 'Consultation information',
   shortLabel: 'Consultation',
   href: '/contact',
 };

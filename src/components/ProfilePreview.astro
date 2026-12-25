@@ -25,8 +25,8 @@ const credentialCount =
 
         <dl class="mt-10 grid gap-x-10 gap-y-6 border-t border-stone-200 pt-8 sm:grid-cols-2">
           <div>
-            <dt class="profile-meta__label">Areas of focus</dt>
-            <dd class="profile-meta__value">Intellectual property · Property · Civil</dd>
+            <dt class="profile-meta__label">Primary focus</dt>
+            <dd class="profile-meta__value">Property title and due diligence</dd>
           </div>
 
           {
@@ -38,12 +38,12 @@ const credentialCount =
             ) : credentialCount > 0 ? (
               <div>
                 <dt class="profile-meta__label">Qualifications</dt>
-                <dd class="profile-meta__value">Set out in full on the profile page</dd>
+                <dd class="profile-meta__value">{site.profile.qualifications[0]?.label ?? 'See full profile'}</dd>
               </div>
             ) : (
               <div>
                 <dt class="profile-meta__label">Engagement</dt>
-                <dd class="profile-meta__value">Direct, with a single point of contact</dd>
+                <dd class="profile-meta__value">{site.contact.availabilityNote}</dd>
               </div>
             )
           }

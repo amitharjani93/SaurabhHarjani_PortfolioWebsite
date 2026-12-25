@@ -215,6 +215,8 @@ describe('submitConsultation()', () => {
     const result = await submitConsultation(inquiry(), endpointTransport);
 
     expect(result.status).toBe('submitted');
+    expect(result.message).toContain('does not confirm an appointment');
+    expect(result.message).not.toMatch(/reply will follow/i);
     expect(fetchMock).toHaveBeenCalledOnce();
     const [calledUrl, init] = fetchMock.mock.calls[0]!;
     expect(calledUrl).toBe(endpointTransport.endpoint);
@@ -266,6 +268,7 @@ describe('submitConsultation()', () => {
       expect(result.mailtoUrl.startsWith('mailto:')).toBe(true);
       // The visitor must not be led to believe anything has been sent.
       expect(result.message).toMatch(/nothing has been sent/i);
+      expect(result.message).toMatch(/if the app does not open/i);
       expect(result.message).not.toMatch(AFFIRMATIVE_DELIVERY);
     }
   });
