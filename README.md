@@ -44,7 +44,7 @@ Three versions are pinned exactly rather than with a caret. Each has a reason:
 | `astro` | `5.12.9` | Later releases require Node 20.19+; loosen once everyone is on Node 22 |
 | `tailwindcss`, `@tailwindcss/vite` | `4.1.11` | Later releases import `util.styleText`, which Node 20.11 does not have |
 | `vite` | `6.3.5` | Keeps Vitest on the same major as Astro's bundled Vite |
-| `playwright-core` (override) | `1.55.0` | `@axe-core/playwright` pulls its own copy, producing a second incompatible `Page` type that breaks `astro check` |
+| `@playwright/test` and `playwright-core` (override) | `1.66.1` | Keep the runner and axe on one `Page` type and support Ubuntu 26.04 on GitHub Actions |
 
 On Node 22 the first three can be relaxed. Run `npm run verify` afterwards.
 
@@ -304,6 +304,17 @@ npm run preview   # serve dist/ exactly as deployed
 ---
 
 ## GitHub Pages deployment
+
+The Pages build keeps the existing site at the root and publishes two additional
+copies under `prod/` (original) and `staging/` (review). Both are public, not
+access-controlled. The source commits are pinned in `scripts/build-comparison.mjs`;
+branch pushes alone do not change either copy. To update the review, push and
+verify its branch, then update only the staging pin on `main` after review.
+
+Run `npm run build:comparison` locally to build all three versions, run each
+snapshot's output tests and compare the original page text to the root.
+The deployment job fetches missing pinned commits from the same repository.
+Ordinary local builds do not fetch them.
 
 A workflow is included at `.github/workflows/deploy.yml`. It builds on every
 push to `main` and publishes with the official Pages actions.
