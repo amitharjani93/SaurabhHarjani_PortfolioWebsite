@@ -20,12 +20,15 @@ const faqKeys = new Set(areas.map((a) => a.data.faqKey));
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 describe('practice areas', () => {
-  it('features title searches first and numbers all six areas in display order', () => {
+  it('organises six preserved routes under four client choices', () => {
     const ordered = [...areas].sort((a, b) => a.data.order - b.data.order);
-    expect(ordered.map((area) => area.slug)).toEqual([
-      'property-title-search', 'real-estate-property', 'corporate-commercial-advisory',
-      'intellectual-property-trademarks', 'insolvency-restructuring', 'civil-matters',
+    const primary = ordered.filter(({ data }) => !data.guideFor);
+    expect(primary.map((area) => area.slug)).toEqual([
+      'real-estate-property', 'civil-matters', 'intellectual-property-trademarks', 'insolvency-restructuring',
     ]);
+    for (const area of primary) expect(area.data.topics).toBeTruthy();
+    expect(ordered.filter(({ data }) => data.guideFor === 'real-estate-property').map(area => area.slug))
+      .toEqual(['property-title-search', 'corporate-commercial-advisory']);
     ordered.forEach(({ data }, i) => expect(data.numeral).toBe(String(i + 1).padStart(2, '0')));
   });
 

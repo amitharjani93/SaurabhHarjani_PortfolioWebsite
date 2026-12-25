@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { practiceAreas } from '../config/practice';
 import { site } from '../config/site';
 import { absoluteUrl } from '../lib/url';
 
@@ -55,7 +55,7 @@ const person: Record<string, unknown> = {
   jobTitle: site.title,
   url: absoluteUrl('/', Astro.site),
   description: site.profile.summary,
-  knowsAbout: (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order).map((area) => area.data.title),
+  knowsAbout: (await practiceAreas()).map((area) => area.data.title),
 };
 
 if (site.contact.email) person.email = site.contact.email;

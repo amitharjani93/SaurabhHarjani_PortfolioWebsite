@@ -6,7 +6,6 @@ import ConsultationCTA from '../../components/ConsultationCTA.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
 import InsightCard from '../../components/InsightCard.astro';
 import Icon from '../../components/Icon.astro';
-import { site } from '../../config/site';
 import { absoluteUrl, url } from '../../lib/url';
 import { formatDate, isoDate, readingTime } from '../../lib/format';
 
@@ -156,11 +155,7 @@ const schema = [
     )
   }
 
-  <ConsultationCTA
-    variant="band"
-    heading="Dealing with something similar?"
-    lede={`Send a short summary of the matter. ${site.consultation.responseNote}`}
-  />
+  <ConsultationCTA />
 </BaseLayout>
 
 <style>

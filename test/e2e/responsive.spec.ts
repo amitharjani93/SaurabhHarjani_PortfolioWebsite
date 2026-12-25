@@ -15,7 +15,7 @@ import { keyRoutes, routes, breakpoints } from './routes';
 
 test.describe('layout', () => {
   test('content reveals finish promptly without a long stagger', async ({ page }) => {
-    for (const route of ['', 'profile', 'practice-areas/property-title-search']) {
+    for (const route of ['practice-areas', 'profile', 'practice-areas/property-title-search']) {
       await page.goto(route);
       const durations = await page.locator('main .reveal').evaluateAll((items) => items.map((item) => {
         const style = getComputedStyle(item);
@@ -24,6 +24,13 @@ test.describe('layout', () => {
       expect(durations.length).toBeGreaterThan(0);
       expect(Math.max(...durations)).toBeLessThanOrEqual(0.45);
     }
+  });
+
+  test('home content fits within four phone screens before the footer', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.locator('footer').evaluate(el => el.getBoundingClientRect().top / innerHeight)).toBeLessThanOrEqual(4);
   });
 
   // Viewport is set per test, so this block runs once rather than per project.
@@ -164,7 +171,7 @@ test.describe('motion', () => {
   test('shows all content immediately when motion is reduced', async ({ page }) => {
     // Emulated explicitly, at the point of use, so the intent is unambiguous.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('');
+    await page.goto('practice-areas');
 
     const state = await page.evaluate(() => {
       const all = [...document.querySelectorAll('.reveal')];

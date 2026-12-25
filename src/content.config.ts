@@ -19,6 +19,8 @@ const practiceAreas = defineCollection({
     title: z.string(),
     /** Compact form for navigation and lists. */
     shortTitle: z.string(),
+    topics: z.string().optional(),
+    guideFor: z.string().optional(),
     /** Controls ordering everywhere the areas are listed. */
     order: z.number(),
     /** One sentence. Used on cards and in metadata. */

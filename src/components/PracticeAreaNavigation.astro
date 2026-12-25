@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { practiceAreas } from '../config/practice';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib/url';
 
@@ -12,9 +12,7 @@ interface Props {
 
 const { current, heading = 'Other areas of practice', class: className = '' } = Astro.props;
 
-const areas = (await getCollection('practice-areas'))
-  .sort((a, b) => a.data.order - b.data.order)
-  .filter((a) => a.id !== current);
+const areas = (await practiceAreas()).filter((a) => a.id !== current);
 ---
 
 {

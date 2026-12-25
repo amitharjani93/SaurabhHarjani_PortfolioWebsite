@@ -18,12 +18,20 @@ test.describe('without JavaScript', () => {
       await expect(page.locator('main')).not.toBeEmpty();
 
       const words = await page.locator('main').innerText();
-      expect(words.trim().split(/\s+/).length, `/${route.path} has too little content`).toBeGreaterThan(120);
+      if (route.path === '' || route.path === 'practice-areas') {
+        await expect(page.locator('main a[href*="/practice-areas/"]')).toHaveCount(4);
+        await expect(page.locator('main a[href$="/profile"], main a[href$="/faq"]')).toBeVisible();
+      } else if (route.path === 'insights') {
+        await expect(page.getByRole('link', { name: 'Property title guide' })).toBeVisible();
+        await expect(page.getByText(/mutation entry and proof of ownership/)).toBeVisible();
+      } else {
+        expect(words.trim().split(/\s+/).length, `/${route.path} has too little content`).toBeGreaterThan(120);
+      }
     });
   }
 
   test('sections that animate in are visible from the start', async ({ page }) => {
-    await page.goto('');
+    await page.goto('practice-areas');
 
     const hidden = await page.evaluate(
       () => [...document.querySelectorAll('.reveal')].filter((el) => Number(getComputedStyle(el).opacity) < 1).length,

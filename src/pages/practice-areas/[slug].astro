@@ -11,6 +11,7 @@ import Reveal from '../../components/Reveal.astro';
 import Icon from '../../components/Icon.astro';
 import { faqsFor } from '../../config/faq';
 import { site } from '../../config/site';
+import { guidesFor, practiceAreas } from '../../config/practice';
 import { absoluteUrl, url } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -23,6 +24,8 @@ interface Props {
 }
 
 const { area } = Astro.props;
+const guides = await guidesFor(area.id);
+const parent = (await practiceAreas()).find(item => item.id === area.data.guideFor);
 const { title, shortTitle, summary, statement, numeral, services, situations, process, faqKey, seoTitle, seoDescription } =
   area.data;
 
@@ -73,12 +76,13 @@ if (faqs.length > 0) {
   schema={schema}
 >
   <PageHeader
-    eyebrow={shortTitle}
-    numeral={numeral}
+    eyebrow={parent ? 'Property guide' : 'Practice area'}
+    numeral={parent ? undefined : numeral}
     title={title}
     lede={summary}
     statement={statement}
-    crumbs={[{ label: 'Practice Areas', href: '/practice-areas' }, { label: shortTitle }]}
+    crumbs={[{ label: 'Practice Areas', href: '/practice-areas' },
+      ...(parent ? [{ label: parent.data.title, href: `/practice-areas/${parent.id}` }] : []), { label: shortTitle }]}
   />
 
   <!-- ------------------------------------------------------- Introduction -->
@@ -86,7 +90,12 @@ if (faqs.length > 0) {
     <div class="shell">
       <div class="grid gap-x-16 gap-y-10 lg:grid-cols-12">
         <div class="lg:col-span-4">
-          <span class="eyebrow">Overview</span>
+          <span class="eyebrow">{guides.length ? 'Property guides' : 'Overview'}</span>
+          {guides.length > 0 && (
+            <nav class="mt-5 grid gap-3 justify-items-start" aria-label="Property guides">
+              {guides.map(guide => <a href={url(`/practice-areas/${guide.id}`)} class="link-rule">{guide.data.title}</a>)}
+            </nav>
+          )}
         </div>
         <div class="prose-legal lg:col-span-7 lg:col-start-6 text-lead">
           <Content />
@@ -102,12 +111,7 @@ if (faqs.length > 0) {
         <div class="shell">
           <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
-              <span class="eyebrow">Scope of work</span>
-              <h2 class="mt-6 text-h3 max-w-[16ch]">What this work involves.</h2>
-              <p class="mt-6 max-w-[38ch] text-caption text-muted">
-                {/* ⚖️ Confirm that every category below is offered before publishing. */}
-                The scope of a review depends on the facts, the records available and the question you need answered.
-              </p>
+              <h2 class="text-h3 max-w-[16ch]">What we review</h2>
             </div>
 
             <div class="lg:col-span-7 lg:col-start-6">
@@ -133,11 +137,7 @@ if (faqs.length > 0) {
         <div class="shell">
           <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
-              <span class="eyebrow eyebrow-inverse">Examples</span>
-              <h2 class="mt-6 text-h2 text-paper max-w-[14ch]">Situations this may cover.</h2>
-              <p class="mt-6 max-w-[36ch] text-paper/65">
-                These examples illustrate the issues involved. They do not describe individual cases or predict outcomes.
-              </p>
+              <h2 class="text-h2 text-paper max-w-[14ch]">Common situations</h2>
             </div>
 
             <ul class="lg:col-span-7 lg:col-start-6 grid gap-0">
@@ -158,8 +158,7 @@ if (faqs.length > 0) {
         <div class="shell">
           <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
             <div class="lg:col-span-4">
-              <span class="eyebrow">How assistance works</span>
-              <h2 class="mt-6 text-h3 max-w-[16ch]">The usual sequence.</h2>
+              <h2 class="text-h3 max-w-[16ch]">How we work</h2>
             </div>
 
             <ol class="lg:col-span-7 lg:col-start-6">
@@ -224,17 +223,12 @@ if (faqs.length > 0) {
   <!-- ----------------------------------------------- Disclaimer + next steps -->
   <section class="border-t border-stone-200 bg-paper py-(--spacing-section-sm)">
     <div class="shell">
-      <LegalDisclaimer
-        text={`${site.compliance.pageDisclaimer} Whether any of the work described on this page can be undertaken in your matter depends on its particular facts.`}
-      />
-      <PracticeAreaNavigation current={area.id} class="mt-14" />
+      <LegalDisclaimer text={site.compliance.pageDisclaimer} />
+      <PracticeAreaNavigation current={parent?.id ?? area.id} class="mt-14" />
     </div>
   </section>
 
-  <ConsultationCTA
-    heading="Before a consultation."
-    lede="Make a note of the key dates, the documents you have and the question you want to resolve. Please leave confidential details out of an initial inquiry."
-  />
+  <ConsultationCTA />
 </BaseLayout>
 
 <style>

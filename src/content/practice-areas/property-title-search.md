@@ -1,9 +1,10 @@
 ---
 title: 'Property Title Search and Due Diligence'
 shortTitle: 'Property Title Search'
-order: 1
-numeral: '01'
-summary: 'Tracing ownership, checking for claims and identifying what needs to be resolved before a purchase, investment, loan or development.'
+guideFor: 'real-estate-property'
+order: 5
+numeral: '05'
+summary: 'We trace ownership and check claims before a purchase, investment, loan or development.'
 statement: 'A registered sale deed alone may not establish a clear, marketable title.'
 faqKey: 'property-title-search'
 seoDescription: 'Property title examination for buyers, investors, lenders and developers: ownership history, encumbrances, statutory checks and title search reports.'
@@ -50,18 +51,12 @@ process:
     body: 'Set out the findings, legal assessment and outstanding checks. If a record was unavailable, explain which conclusion depends on it rather than treating the absence of a record as clearance.'
 ---
 
-Before paying a deposit, a buyer needs to know what the seller can transfer.
-If a parent inherited a home with a sibling, can one co-owner sell the whole
-house or only an undivided share? Earlier deeds and succession records help
-answer that question. A lender needs to know what rights the borrower can offer as security.
-For a developer, even an established chain of ownership may leave a separate
-question: who has the right to build on the land?
+Before a buyer pays a deposit, we check the seller’s rights. For inherited
+property, that includes each co-owner’s share. For a lender, we check what
+interest the borrower can offer as security.
 
-A title search examines ownership and competing rights. Wider due diligence
-looks at the proposed transaction, including restrictions on use and approvals
-that may affect it. Saurabh Harjani examines the documents and available public
-records in light of the decision the buyer, investor, lender or developer needs
-to make.
+A title search covers ownership and competing rights. Wider due diligence
+also considers the proposed use, approvals and transaction terms.
 
 **What a title search report may include**
 

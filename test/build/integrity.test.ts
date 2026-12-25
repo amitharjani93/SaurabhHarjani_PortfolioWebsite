@@ -124,9 +124,18 @@ describe('consultation form', () => {
 
   it('names consumer complaints and invoice recovery in the home practice links', () => {
     const home = pages.find((p) => p.route === '/')!;
-    const labels = home.dom.querySelectorAll('.hero__index-title').map((el) => el.structuredText).join(' ');
+    const labels = home.dom.querySelectorAll('.hero__index-item').map((el) => el.structuredText).join(' ');
     expect(labels).toMatch(/consumer/i);
     expect(labels).toMatch(/invoices|recovery/i);
+  });
+
+  it('shows one practice list, one profile link and one header contact action', () => {
+    const home = pages.find(p => p.route === '/')!.dom;
+    expect(home.querySelectorAll('main .hero__index-item')).toHaveLength(4);
+    expect(home.querySelectorAll('main .pa-row, main .process__step, main .consult-step')).toHaveLength(0);
+    expect(home.querySelectorAll('main a[href$="/profile"]')).toHaveLength(1);
+    expect(home.querySelectorAll('header a[href$="/contact"]')).toHaveLength(1);
+    expect(home.querySelectorAll('[data-nav-panel] a[href$="/contact"]')).toHaveLength(1);
   });
 
   it('labels every control', () => {

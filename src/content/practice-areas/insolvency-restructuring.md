@@ -1,9 +1,10 @@
 ---
-title: 'Insolvency and Restructuring'
+title: 'Insolvency & Restructuring'
 shortTitle: 'Insolvency'
-order: 5
-numeral: '05'
-summary: 'Work on company asset records, preliminary reports and liquidation reports in corporate insolvency and liquidation proceedings.'
+topics: 'Corporate resolution, liquidation and asset reports'
+order: 4
+numeral: '04'
+summary: 'Our work includes checking company asset records and preparing asset memorandums, preliminary reports and liquidation reports.'
 statement: 'An asset in the company’s accounts may also be subject to a lender’s security or a disputed claim.'
 faqKey: 'insolvency-restructuring'
 services:
@@ -39,6 +40,6 @@ financial difficulties can be resolved through a plan. Liquidation is a distinct
 process involving the identification and realisation of assets and distribution
 of proceeds under the applicable law.
 
-Saurabh Harjani’s experience includes work in both processes, involving
-financial institutions and other stakeholders. His reporting work has included
-asset memorandums, preliminary reports and liquidation reports.
+We compare the company’s schedules with deeds and financing documents supplied
+by financial institutions and other stakeholders. We record discrepancies and
+identify what still needs verification.

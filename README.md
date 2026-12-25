@@ -120,9 +120,8 @@ Almost everything about the practice lives in **one file**.
 | Portrait photograph | `assets.portrait` |
 | Social sharing image | `assets.ogImage` |
 | LinkedIn / X / Instagram | `social.*` |
-| Short profile summary (home page) | `profile.summary` |
+| Short profile summary | `profile.summary` |
 | Full biography (profile page) | `profile.biography` |
-| Practice philosophy | `profile.philosophy` |
 | Experience | `profile.experience` |
 | Education | `profile.education` |
 | Qualifications | `profile.qualifications` |
@@ -229,9 +228,12 @@ Create a file in `src/content/practice-areas/`. The filename becomes the URL
 (`/practice-areas/<filename>`). Copy an existing file for the frontmatter shape;
 `src/content.config.ts` documents every field.
 
-A new file automatically appears in the home page list, the practice areas
-index, the footer, the "other areas" navigation, the profile page and the
-consultation form's subject list. No code changes are needed.
+V2 uses four top-level practice areas across Home, Practice Areas, the FAQ,
+the footer and the contact form. `topics` supplies plain-language examples
+for the home links. Set `guideFor` to a parent slug for a supporting guide:
+its URL remains accessible but it is not a separate practice choice. Property
+title searches and corporate property checks both sit under `real-estate-property`.
+FAQs replace Insights in the primary menu until articles are approved.
 
 To attach FAQs to it, add entries to `src/config/faq.ts` with the same `faqKey`.
 

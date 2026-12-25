@@ -1,16 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
+import { practiceAreas } from '../config/practice';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib/url';
 
-const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
+const areas = await practiceAreas();
 
 const destinations = [
-  { label: 'Profile', href: '/profile', note: 'Background, philosophy and areas of focus' },
+  { label: 'Profile', href: '/profile', note: 'Experience and qualifications' },
   ...areas.map((a) => ({ label: a.data.title, href: `/practice-areas/${a.id}`, note: a.data.summary })),
-  { label: 'Insights', href: '/insights', note: 'Legal information and reading' },
+  { label: 'FAQs', href: '/faq', note: 'Common questions and answers' },
   { label: 'Contact', href: '/contact', note: 'Consultation information' },
 ];
 ---

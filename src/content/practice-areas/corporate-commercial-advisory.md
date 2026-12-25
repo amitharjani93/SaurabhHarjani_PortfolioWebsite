@@ -1,9 +1,10 @@
 ---
-title: 'Corporate and Commercial Advisory'
-shortTitle: 'Commercial Advisory'
-order: 3
-numeral: '03'
-summary: 'Corporate due diligence for real estate transactions, with a focus on who can sign, what the parties have agreed and which documents are missing.'
+title: 'Corporate Property Due Diligence'
+shortTitle: 'Company purchases'
+guideFor: 'real-estate-property'
+order: 6
+numeral: '06'
+summary: 'We compare the signatory’s authority with the company resolution and the proposed terms of sale.'
 statement: 'Who can commit the company to the transaction?'
 faqKey: 'corporate-commercial-advisory'
 services:
@@ -34,8 +35,6 @@ the seller’s authority to complete the sale. If the agreement requires payment
 on signing, that sequence matters. The buyer needs to know which records it can
 check before it commits funds.
 
-Saurabh Harjani’s corporate advisory experience includes preparing due diligence
-reports for real estate clients. The review connects the company records with
-the terms of the proposed deal. A title search asks what the owner holds. The
-corporate review asks who may act for that owner and what each party must do
-to complete the transaction.
+We prepare corporate due diligence reports for property transactions. These
+identify who can act for each company and what each side must do to complete
+the sale.

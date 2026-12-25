@@ -1,17 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-import Button from './Button.astro';
+import { practiceAreas } from '../config/practice';
 import Icon from './Icon.astro';
 import { site } from '../config/site';
 import { url } from '../lib/url';
 
-const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
-const topicLabels: Record<string, string> = {
-  'property-title-search': 'Property Title & Inheritance',
-  'real-estate-property': 'Real Estate, Leases & Builder Delays',
-  'corporate-commercial-advisory': 'Corporate & Commercial Advisory',
-  'civil-matters': 'Consumer Complaints & Invoice Recovery',
-};
+const areas = await practiceAreas();
 ---
 
 <section class="hero relative isolate overflow-hidden">
@@ -25,22 +18,16 @@ const topicLabels: Record<string, string> = {
         <p class="eyebrow hero__eyebrow">{site.title} · India</p>
 
         <h1 class="hero__title optical-left mt-8">
-          Legal advice on<br class="hidden sm:inline" />
-          <span class="hero__title-em"> property and disputes.</span>
+          Legal advice for
+          <span class="hero__title-em"> individuals and businesses.</span>
         </h1>
 
         <p class="hero__lede mt-8">
-          Saurabh Harjani examines property titles, reviews transaction documents and advises on
-          disputes. His work also covers trade marks, commercial matters and corporate insolvency.
+          We check property titles, review agreements and represent clients in civil and commercial
+          disputes. We also advise on trade marks and corporate insolvency.
         </p>
 
-        <div class="mt-11 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <Button href="/contact" variant="primary" size="lg">
-            Contact details
-            <Icon name="arrow-right" size={17} />
-          </Button>
-          <Button href="/practice-areas" variant="secondary" size="lg">Explore Practice Areas</Button>
-        </div>
+        <a class="link-rule mt-8" href={url('/profile')}>{site.name} · Profile <Icon name="arrow-right" size={16} /></a>
       </div>
 
       <!-- --------------------------------------------------- Practice index -->
@@ -56,7 +43,10 @@ const topicLabels: Record<string, string> = {
                     <span class="hero__index-numeral nums-tabular" aria-hidden="true">
                       {area.data.numeral}
                     </span>
-                    <span class="hero__index-title">{topicLabels[area.id] ?? area.data.shortTitle}</span>
+                    <span>
+                      <span class="hero__index-title">{area.data.title}</span>
+                      <span class="mt-1 block text-sm leading-relaxed text-muted">{area.data.topics}</span>
+                    </span>
                     <Icon name="arrow-right" size={16} class="hero__index-arrow" />
                   </a>
                 </li>
@@ -64,7 +54,6 @@ const topicLabels: Record<string, string> = {
             }
           </ul>
 
-          <p class="hero__index-note">Each area explains what to check, which records may help and what the next step could be.</p>
         </div>
       </div>
     </div>

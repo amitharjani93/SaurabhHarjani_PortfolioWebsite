@@ -67,6 +67,11 @@ describe('advertising restrictions', () => {
 });
 
 describe('copy quality', () => {
+  it('uses practice voice rather than a third-person biography', () => {
+    for (const page of pages) {
+      expect(visibleText(page), page.route).not.toMatch(/Saurabh(?: Harjani)?(?:[’']s| (?:is|has|examines|advises|drafts))|\bhis (work|experience|practice)\b/i);
+    }
+  });
   it.each(pages)('$route avoids generic filler phrasing', (page) => {
     const violations = findViolations(visibleText(page), page.route, bannedFiller);
     expect(violations.map((v) => `${v.reason}: ${v.excerpt}`)).toEqual([]);

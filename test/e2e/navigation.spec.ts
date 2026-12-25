@@ -14,7 +14,7 @@ test.describe('primary navigation', () => {
     await page.goto('');
     const nav = page.getByRole('navigation', { name: 'Primary' });
 
-    for (const label of ['Profile', 'Practice Areas', 'Insights', 'Contact']) {
+    for (const label of ['Profile', 'Practice Areas', 'FAQs', 'Contact']) {
       await nav.getByRole('link', { name: label, exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.goBack();
@@ -53,7 +53,7 @@ test.describe('primary navigation', () => {
   test('the logo returns to the home page', async ({ page }) => {
     await page.goto('faq');
     await page.getByRole('link', { name: /home$/i }).first().click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal advice on property and disputes.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Legal advice for individuals and businesses.');
   });
 });
 

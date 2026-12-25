@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import InsightCard from '../../components/InsightCard.astro';
-import ConsultationCTA from '../../components/ConsultationCTA.astro';
 import LegalDisclaimer from '../../components/LegalDisclaimer.astro';
 import Reveal from '../../components/Reveal.astro';
 import { url } from '../../lib/url';
@@ -18,7 +17,7 @@ const hasSamples = entries.some((e) => e.data.sample);
 
 <BaseLayout
   title="Insights"
-  description="General legal information from Saurabh Harjani’s practice, including where to find guidance on property title checks and transaction documents."
+  description="Our guide to checking ownership, title documents and encumbrances before a property transaction."
   path="/insights"
 >
   <PageHeader
@@ -78,7 +77,6 @@ const hasSamples = entries.some((e) => e.data.sample);
     <LegalDisclaimer text="The material in this section is general information about law and procedure. It is not legal advice on any particular matter and should not be relied upon as such." />
   </div>
 
-  <ConsultationCTA variant="band" />
 </BaseLayout>
 
 <style>

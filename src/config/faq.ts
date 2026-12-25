@@ -24,7 +24,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'Does submitting an inquiry create an advocate-client relationship?',
     answer: [
-      'No. An inquiry alone does not mean that Saurabh has agreed to advise or represent you. Confirm acceptance and the scope of any engagement separately before relying on anyone to act on your behalf.',
+      'No. An inquiry alone does not mean we have agreed to advise or represent you. We confirm acceptance and the scope of work separately.',
     ],
     areas: ['general'],
   },

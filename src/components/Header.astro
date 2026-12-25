@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { primaryNav, primaryCta, utilityNav } from '../config/navigation';
+import { primaryNav, utilityNav } from '../config/navigation';
 import { site, hasContactDetails, formattedAddress } from '../config/site';
 import { url, isActive } from '../lib/url';
 
@@ -35,7 +35,7 @@ const address = formattedAddress();
                 <li>
                   <a
                     href={url(item.href)}
-                    class="nav-link"
+                    class={item.href === '/contact' ? 'header-cta' : 'nav-link'}
                     aria-current={active ? 'page' : undefined}
                     data-active={active ? 'true' : undefined}
                   >
@@ -48,11 +48,7 @@ const address = formattedAddress();
         </ul>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href={url(primaryCta.href)} class="header-cta">
-          {primaryCta.label}
-        </a>
-
+      <div class="flex items-center gap-2 lg:hidden">
         <button
           type="button"
           data-nav-toggle
@@ -107,10 +103,6 @@ const address = formattedAddress();
       </nav>
 
       <div class="nav-panel__footer">
-        <a href={url(primaryCta.href)} class="nav-panel__cta">
-          {primaryCta.label}
-          <Icon name="arrow-right" size={17} />
-        </a>
 
         {
           hasContactDetails && (
@@ -368,27 +360,6 @@ const address = formattedAddress();
   .nav-panel__footer {
     display: grid;
     gap: 1.75rem;
-  }
-
-  .nav-panel__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 3.25rem;
-    padding-inline: 1.5rem;
-    background-color: var(--color-paper);
-    color: var(--color-ink-800);
-    border-radius: var(--radius-sm);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: background-color 240ms var(--ease-out-soft);
-  }
-
-  .nav-panel__cta:hover {
-    background-color: var(--color-bronze-200);
   }
 
   /* Staggered entry for the drawer links. */

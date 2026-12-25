@@ -1,9 +1,10 @@
 ---
-title: 'Civil and Commercial Disputes'
+title: 'Civil & Commercial Disputes'
 shortTitle: 'Civil & Commercial Disputes'
-order: 6
-numeral: '06'
-summary: 'Consumer complaints, recovery suits, contractual disputes and responses to notices, from assessing a claim to representation in proceedings.'
+topics: 'Consumer complaints, unpaid invoices and contract disputes'
+order: 2
+numeral: '02'
+summary: 'We handle consumer complaints, recovery suits and contractual disputes, including replies to notices and representation in proceedings.'
 statement: 'What was promised, what was delivered and what remedy would address the loss?'
 faqKey: 'civil-matters'
 services:
@@ -36,16 +37,9 @@ process:
     body: 'Depending on the instructions, prepare a notice, settlement terms, complaint, suit or defence with the supporting record.'
 ---
 
-An unpaid invoice may reflect a delay in payment or a disagreement about the
-work delivered. The distinction matters. If the customer says the goods were
-defective, the delivery record, inspection notes and correspondence about
-replacements may be central to the dispute.
+For an unpaid invoice, we compare the order, delivery record and payments
+to see what the customer disputes and how much remains due.
 
-Saurabh Harjani’s litigation experience includes consumer complaints, commercial
-recovery suits and infringement proceedings. In a consumer matter, the review
-considers what the supplier promised, how the problem was reported and what
-the supplier did in response.
-
-For someone facing a claim, the first questions are what the other party is
-asking for, whether a response is due and what records are available to support
-a defence. A notice, a summons and an order can each require a different response.
+For a faulty product, we review the warranty, service requests and the
+supplier’s response. If you have received a notice, we check what it asks
+for and when a reply is due.

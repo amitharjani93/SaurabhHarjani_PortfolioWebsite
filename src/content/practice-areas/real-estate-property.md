@@ -1,10 +1,11 @@
 ---
-title: 'Real Estate and Property Law'
-shortTitle: 'Real Estate & Property'
-order: 2
-numeral: '02'
-summary: 'Drafting and review of sale deeds, agreements, leases and other property documents, including terms for payment, possession and completion.'
-statement: 'What must happen before you pay the balance or take possession?'
+title: 'Property & Real Estate'
+shortTitle: 'Property & Real Estate'
+topics: 'Title checks, inheritance, leases, builder delays and corporate purchases'
+order: 1
+numeral: '01'
+summary: 'We check ownership and claims, review sale deeds and leases, and advise on inherited property, company purchases and delayed possession.'
+statement: 'What can the seller transfer?'
 faqKey: 'real-estate-property'
 services:
   - title: 'Agreements to sell'
@@ -36,21 +37,9 @@ process:
     body: 'Before signing, reflect agreed changes in the document. If a dispute has arisen, identify the relevant terms, evidence and possible remedies.'
 ---
 
-If a builder changes the possession date, compare the allotment letter with
-the payment schedule and any written extensions. For a commercial lease,
-check whether the planned use of the shop or office is permitted, who pays
-for repairs and how the deposit is returned.
+If two siblings inherited a house, can one sell it? We trace the title to
+check whether the seller owns the whole property or only a share.
 
-An agreement may say that the balance price is due on registration but leave
-the date of possession open. A buyer planning to move in immediately needs to
-know whether the seller has agreed to vacate by that date, who holds the keys
-and how outstanding charges will be settled.
-
-Saurabh Harjani drafts and reviews property documents for real estate
-transactions. The review covers what each party has agreed to transfer, pay
-and deliver. Where ownership is uncertain, a separate title examination can
-help identify what the proposed seller is entitled to transfer.
-
-If a transaction has stalled, the signed agreement is only part of the record.
-Payment receipts, notices, requests for extensions and replies can help
-establish which obligations remain outstanding.
+If a builder changes the possession date, we compare the allotment letter,
+payment receipts and written extensions. For a commercial lease, we review
+permitted use, the deposit and the terms for leaving the premises.

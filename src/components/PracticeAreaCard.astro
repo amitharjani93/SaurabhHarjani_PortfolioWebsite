@@ -42,7 +42,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     <p class="pa-row__summary">{summary}</p>
 
     {
-      services.length > 0 && (
+      serviceCount > 0 && services.length > 0 && (
         <ul class="pa-row__services">
           {services.slice(0, serviceCount).map((service) => (
             <li>{service.title}</li>

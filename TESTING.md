@@ -332,7 +332,7 @@ After installing the project dependencies and Chromium, run
 An optional first argument specifies a different output directory. Use a fresh
 directory: existing results are not overwritten.
 `JUDGE_CHROMIUM` can specify an installed Chromium executable. This checks the
-public `/staging/` site, **not the checkout**. Use a headless, isolated browser;
+public `/stagingv2/` site, **not the checkout**. Use a headless, isolated browser;
 only synthetic form values are used. The judge checks mail links, never receipt.
 
 Phone interactions follow the primary pointer, not the window width. For a
@@ -368,6 +368,13 @@ Personal checks additionally cover decision guidance, privacy and phone access
 and sharing. Business checks cover commercial context, a possible work product,
 profile evidence, desktop sharing and reliable draft editing. These are content
 and interaction proxies, not evidence of engagement or observed user behaviour.
+
+V2 compares live Home against `/staging/` at 390 × 844. Clarity now also
+requires at most four screens before the footer, 150 main-content words,
+one set of four practice links, consistent labels, no repeated long Home
+paragraphs, practice voice and a unique topic match per scenario. Matching
+text is a proxy, not a test with first-time readers. The two property guides
+count as a second choice (eight more seconds and one more click).
 
 Job times assume the correct shortcut is chosen in eight seconds, then 210 words
 per minute to the second matching cue. Add six seconds on desktop or twelve on

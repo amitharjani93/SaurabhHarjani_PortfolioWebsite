@@ -1,12 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { getCollection } from 'astro:content';
+import { practiceAreas } from '../config/practice';
 import { primaryNav, utilityNav } from '../config/navigation';
 import { site, hasContactDetails, formattedAddress } from '../config/site';
 import { url } from '../lib/url';
 
-const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
+const areas = await practiceAreas();
 const address = formattedAddress();
 const year = new Date().getFullYear();
 const yearRange = year > site.foundingYear ? `${site.foundingYear}–${year}` : `${year}`;
@@ -69,17 +69,6 @@ const socials = [
               </li>
             ))
           }
-          {
-            utilityNav
-              .filter((i) => i.href === '/faq')
-              .map((item) => (
-                <li>
-                  <a href={url(item.href)} class="footer-link">
-                    FAQ
-                  </a>
-                </li>
-              ))
-          }
         </ul>
       </nav>
 
@@ -137,10 +126,6 @@ const socials = [
           )
         }
 
-        <a href={url('/contact')} class="mt-5 inline-flex min-h-11 items-center gap-2.5 text-caption tracking-[0.08em] uppercase text-bronze-300 transition-colors duration-300 hover:text-paper">
-          Consultation information
-          <Icon name="arrow-right" size={16} />
-        </a>
       </div>
     </div>
 
@@ -155,7 +140,6 @@ const socials = [
         <ul class="flex flex-wrap gap-x-6">
           {
             utilityNav
-              .filter((i) => i.href !== '/faq')
               .map((item) => (
                 <li>
                   <a

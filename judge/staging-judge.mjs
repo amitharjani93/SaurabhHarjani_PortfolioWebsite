@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { evaluatePersonas, jobs } from './personas.mjs';
 
-const base = 'https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/';
+const base = 'https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/stagingv2/';
+const originalStaging = new URL('../staging/', base).href;
 const desktop = { width: 1440, height: 900 };
 const phone = { width: 390, height: 844 };
 const email = 'saurabhharjani1996@gmail.com';
@@ -13,6 +14,9 @@ const tel = '+917503782318';
 const areas = ['property-title-search', 'real-estate-property', 'corporate-commercial-advisory',
   'intellectual-property-trademarks', 'insolvency-restructuring', 'civil-matters'].map(s => `practice-areas/${s}/`);
 const pages = ['', 'profile/', 'practice-areas/', ...areas, 'insights/', 'contact/', 'faq/', 'privacy-policy/', 'legal-disclaimer/'];
+const propertyGuides = [areas[0], areas[2]];
+const primaryPath = path => propertyGuides.includes(path) ? areas[1] : path;
+const labels = ['Property & Real Estate','Civil & Commercial Disputes','Trade Marks','Insolvency & Restructuring'];
 const areaEvidence = new Map();
 const copyResults = { Phone: [], Desktop: [] };
 const result = { base, started: new Date().toISOString(), cases: [], journeys: [], measurements: [], scroll: [], inputs: [], rubric: [] };
@@ -60,9 +64,13 @@ async function inventory(browser) {
         experience: [...main.querySelectorAll('.prose-legal, .credential__value')].map(el=>el.innerText).join(' '),
         links: links.map(a=>a.href), ids: [...document.querySelectorAll('[id]')].map(el=>el.id),
         robots: document.querySelector('meta[name=robots]')?.content,
-        nav: [...document.querySelectorAll('header nav a')].map(a=>a.innerText.trim()),
+        nav: [...document.querySelectorAll('header nav a')].map(a=>a.textContent.trim()),
+        contactCounts: ['header','[data-nav-panel]'].map(s=>document.querySelectorAll(`${s} a[href$="/contact"]`).length),
+        paragraphs: [...main.querySelectorAll('p')].filter(p=>!p.closest('.disclaimer, nav, details'))
+          .map(p=>p.innerText.trim().replace(/\s+/g,' ')).filter(t=>t.split(' ').length>=18),
         active: document.querySelector('header nav [aria-current=page]')?.innerText,
-        topics: [...main.querySelectorAll('.hero__index-title')].map(e=>e.innerText),
+        topics: [...main.querySelectorAll('.hero__index-item')].map(e=>e.innerText),
+        categories: [...main.querySelectorAll('.hero__index-title, .pa-row__title, #practiceArea option:not([disabled]), section[id] h2')].map(e=>e.textContent.trim()),
         brokenImages: [...document.images].filter(i=>i.complete && !i.naturalWidth).length,
         questions: main.querySelectorAll('details').length,
         footer: [...document.querySelectorAll('footer a')].filter(a=>a.getClientRects().length).map(a=>a.href),
@@ -74,7 +82,7 @@ async function inventory(browser) {
     test('Route', `Open ${name}`, 'HTTPS 200, one H1 and correct final staging path', status===200 && info.h1===1 && page.url()===base+path, `${status}; ${info.h1} H1; ${page.url()}`);
     test('Rendering', name, 'No console errors, failed responses or broken loaded images', faults.length===0 && !info.brokenImages, faults.splice(0).join('; ') || `${info.brokenImages} broken images`);
     test('Navigation', name, 'All five primary destinations plus both legal links in footer',
-      info.nav.join('|')==='Home|Profile|Practice Areas|Insights|Contact' && ['privacy-policy','legal-disclaimer'].every(s=>info.footer.includes(base+s)), info.nav.join(', '));
+      info.nav.join('|')==='Home|Profile|Practice Areas|FAQs|Contact' && ['privacy-policy','legal-disclaimer'].every(s=>info.footer.includes(base+s)), info.nav.join(', '));
     test('Sharing', name, 'Desktop footer has a selectable phone number, no dial link and a working email link',
       info.footerPhone===tel && !info.footer.some(h=>h.startsWith('tel:')) && info.footer.includes(`mailto:${email}`),
       `${info.footerPhone}; ${info.footer.find(h=>h.startsWith('mailto:'))}`);
@@ -123,6 +131,60 @@ async function inventory(browser) {
   await page.context().close();
 }
 
+async function editorialChecks(browser) {
+  const page=await newPage(browser,mobileOptions);
+  const measure=async url=>{
+    const response=await page.goto(url);
+    if(response.status()!==200) throw new Error(`Could not compare ${url}: HTTP ${response.status()}`);
+    await page.evaluate(()=>document.fonts.ready.then(()=>true));
+    return page.evaluate(()=>{
+      const main=document.querySelector('main');
+      const hrefs=[...main.querySelectorAll('a[href*="/practice-areas/"]')].map(a=>a.pathname);
+      return {
+        beforeFooter:Math.round(document.querySelector('footer').getBoundingClientRect().top),
+        total:document.documentElement.scrollHeight, height:innerHeight,
+        words:main.innerText.trim().split(/\s+/).length,
+        practiceLinks:hrefs.length,distinct:new Set(hrefs).size,
+        sections:main.querySelectorAll(':scope > section').length,
+      };
+    });
+  };
+  const previous=await measure(originalStaging);
+  const current=await measure(base);
+  result.homeComparison={previous,current};
+  test('Brevity','Measure Home at 390 x 844 after font load','No more than four screens before footer',
+    current.beforeFooter<=4*current.height,`${current.beforeFooter}px vs ${previous.beforeFooter}px`);
+  test('Brevity','Count main Home text','At most 150 words outside header and footer',
+    current.words<=150,`${current.words} vs ${previous.words} words`);
+  test('Brevity','Count practice destinations on Home','One link to each of four practice areas',
+    current.distinct===4 && current.practiceLinks===4,`${current.practiceLinks} links to ${current.distinct} destinations`);
+  const home=data.get('');
+  const repeats=home.paragraphs.filter(p=>pages.slice(1).some(path=>data.get(path).paragraphs.includes(p)));
+  test('Brevity','Compare Home to all other pages','No repeated overview paragraphs of 18+ words outside notices',
+    !repeats.length,repeats.join('; ')||'No repeated long paragraphs');
+  test('Brevity','Check header and drawer across routes','One Contact destination in each menu',
+    [...data.values()].every(v=>v.contactCounts.every(n=>n===1)),`${pages.length} pages checked`);
+  for(const path of ['', 'practice-areas/','faq/','contact/']){
+    const cats=data.get(path).categories.filter(label=>label!=='The process' && !/not sure|please choose/i.test(label));
+    test('Choices',path||'Home','Same four labels in the same order',cats.join('|')===labels.join('|'),cats.join('; '));
+  }
+  const narrative=['','profile/',...areas,'faq/'];
+  const thirdPerson=/Saurabh(?: Harjani)?(?:[’']s| (?:is|has|examines|advises|drafts))|\bhis (work|experience|practice)\b/i;
+  for(const path of narrative){
+    const info=data.get(path);
+    const text=[info.text,...info.answers].join(' ');
+    test('Voice',path||'Home','Practice voice without third-person biographical phrasing',
+      /\b(we|our)\b/i.test(text) && !thirdPerson.test(text),text.match(thirdPerson)?.[0]||'Checked practice voice');
+  }
+  for(const task of jobs){
+    const links=await page.locator('.hero__index-item').evaluateAll(items=>items.map(a=>({text:a.innerText,href:a.href})));
+    const matches=links.filter(item=>task.shortcut.test(item.text));
+    test('First choice',task.job,'One relevant shortcut matches the intended area',
+      matches.length===1 && matches[0].href+'/'===base+primaryPath(areas[task.area]),matches.map(m=>clean(m.text)).join('; ')||'No match');
+  }
+  await page.context().close();
+}
+
 async function tasks(browser, mobile) {
   const device=mobile?'Phone':'Desktop';
   const page=await newPage(browser, mobile?mobileOptions:{viewport:desktop});
@@ -138,11 +200,17 @@ async function tasks(browser, mobile) {
   }
   for (const path of areas) {
     await go(page,'');
-    const link=page.locator(`.hero__index a[href="${new URL(base+path).pathname.slice(0,-1)}"]`);
-    const label=clean(await link.locator('.hero__index-title').innerText());
+    const entry=primaryPath(path);
+    const link=page.locator(`.hero__index a[href="${new URL(base+entry).pathname.slice(0,-1)}"]`);
+    const label=clean(await link.innerText());
     const firstFold=await link.evaluate(a=>a.getBoundingClientRect().bottom<=innerHeight);
     await link.click();
     await page.waitForLoadState('load');
+    if(entry!==path){
+      const guide=page.locator(`nav[aria-label="Property guides"] a[href="${new URL(base+path).pathname.slice(0,-1)}"]`);
+      await guide.click();
+      await page.waitForLoadState('load');
+    }
     const match=page.url()===base+path;
     // A cross-link to another practice is not evidence of work on this page.
     const evidence=await page.locator('main > section').evaluateAll(sections=>sections
@@ -182,8 +250,8 @@ async function tasks(browser, mobile) {
       const supported=match && a.test(evidence) && b.test(evidence);
       const through=re=>{const m=evidence.match(re);return m?m.index+m[0].length:0;};
       const words=clean(evidence.slice(0,Math.max(through(a),through(b)))).split(' ').length;
-      const stepCount=mobile?4:3;
-      const fit=Math.round(8+words*60/210);
+      const stepCount=(mobile?4:3)+(entry===path?0:1);
+      const fit=Math.round((entry===path?8:16)+words*60/210);
       result.journeys.push({audience,job,path,device,supported,reached,firstFold,contact,words,stepCount,fit,
         contactSeconds:fit+(mobile?12:6)+(contact.emailTop>=contact.height?5:0)});
       test('Fit',`${device}: ${job}`,'Both task-specific terms are present and direct contact is reachable',supported&&reached,`${path} | ${a.source}, ${b.source} | ${words} words through evidence`);
@@ -340,10 +408,10 @@ async function performanceChecks(browser,mobile) {
     await link.click();
     await page.locator('main h1').waitFor();
     await page.waitForLoadState('load');
-    if(page.url()!==base+areas[0])throw new Error('Wrong timing target');
+    if(page.url()!==base+areas[1])throw new Error('Wrong timing target');
     result.measurements.push({device,run:i+1,...sample,click:Math.round(performance.now()-start)});
     if(i===0) {
-      for (const path of [areas[0],'','profile/','faq/']) {
+      for (const path of [areas[0],'','practice-areas/','profile/','faq/']) {
         await go(page,path);
         await page.waitForTimeout(1100);
         const metrics=await page.evaluate(async()=>{
@@ -390,16 +458,16 @@ async function performanceChecks(browser,mobile) {
   const med=key=>Math.round(percentile(samples.map(m=>m[key]),0.5));
   test('Loading',`${device}: three fresh home visits`,'Median observed largest paint <=2.5s and accumulated early shift <=0.1',
     samples.every(m=>m.lcp>0 && m.shift<=0.1) && med('lcp')<=2500,`Median ${med('lcp')}ms; max shift ${Math.max(...samples.map(s=>s.shift)).toFixed(3)}`);
-  test('Navigation speed',`${device}: home to title guide, three runs`,'Median click to loaded destination <=1.5s',med('click')<=1500,`Median ${med('click')}ms`);
+  test('Navigation speed',`${device}: home to property, three runs`,'Median click to loaded destination <=1.5s',med('click')<=1500,`Median ${med('click')}ms`);
 }
 
 function grade(){
   const ok=(...groups)=>groups.every(g=>result.cases.some(t=>t.group===g) && result.cases.filter(t=>t.group===g).every(t=>t.status==='Pass'));
   const home=data.get(''), profile=data.get('profile/'), contact=data.get('contact/');
   const all=pages.map(p=>data.get(p).text).join(' ');
-  score('Clarity','Home identifies the advocate and work in its first 80 words',/advocate/i.test(home.text.split(/\s+/).slice(0,80).join(' ')) && /property titles/i.test(home.text.slice(0,500)));
-  score('Clarity','Each service page gives at least one situation and a sequence',areas.every(p=>/situations this may cover/i.test(data.get(p).text) && /usual sequence/i.test(data.get(p).text)));
-  score('Clarity','Home shortcuts explicitly identify consumer and recovery work',/consumer/i.test(home.topics.join(' ')) && /recover|invoice/i.test(home.topics.join(' ')));
+  score('Clarity','Concise Home identifies the advocate and work',ok('Brevity') && /advocate/i.test(home.text.split(/\s+/).slice(0,80).join(' ')) && /property titles/i.test(home.text.slice(0,500)));
+  score('Clarity','Practice voice, examples and process',ok('Voice') && areas.every(p=>/common situations/i.test(data.get(p).text) && /how we work/i.test(data.get(p).text)));
+  score('Clarity','Distinct and consistent client choices',ok('Choices','First choice') && /consumer/i.test(home.topics.join(' ')) && /recover|invoice/i.test(home.topics.join(' ')));
   score('Clarity','Process and title limitations are explained',/cannot guarantee clear title/i.test(all) &&
     data.get('faq/').answers.some(t=>/no single period/i.test(t)) && ok('FAQ'));
   score('Fit','All eleven client tasks have supporting text and a contact path',ok('Fit'));
@@ -433,6 +501,7 @@ const browser=await chromium.launch({executablePath:process.env.JUDGE_CHROMIUM |
 try{
   result.browser=browser.version();
   await inventory(browser);
+  await editorialChecks(browser);
   await noScript(browser);
   for(const mobile of [false,true]){
     await tasks(browser,mobile);

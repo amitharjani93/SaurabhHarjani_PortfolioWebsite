@@ -54,19 +54,32 @@ test('directs readers to the title guide while articles are in draft', async ({ 
 test('offers the featured practice first in the consultation form', async ({ page }) => {
   await page.goto('contact');
   const options = page.locator('#practiceArea option');
-  await expect(options).toHaveCount(8);
-  await expect(options.nth(1)).toHaveText('Property Title Search and Due Diligence');
+  await expect(options).toHaveCount(6);
+  await expect(options.nth(1)).toHaveText('Property & Real Estate');
 });
 
 test.describe('practice area pages', () => {
   test('cross-link to the other areas', async ({ page }) => {
     await page.goto('practice-areas/civil-matters');
     const nav = page.getByRole('navigation', { name: 'Other areas of practice' });
-    await expect(nav.getByRole('link')).toHaveCount(5);
+    await expect(nav.getByRole('link')).toHaveCount(3);
 
     await nav.getByRole('link').first().click();
     await expect(page).toHaveURL(/\/practice-areas\/[a-z-]+$/);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
+  test('home offers four direct routes, with two more guides under property', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('main a[href*="/practice-areas/"]')).toHaveCount(4);
+    await page.locator('.hero__index-item').first().click();
+    const guides = page.getByRole('navigation', { name: 'Property guides' });
+    await expect(guides.getByRole('link')).toHaveCount(2);
+    for (const slug of ['property-title-search', 'corporate-commercial-advisory']) {
+      await guides.locator(`a[href$="/${slug}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`/${slug}/?$`));
+      await page.goBack();
+    }
   });
 
   test('carry a disclaimer and a route to a consultation', async ({ page }) => {

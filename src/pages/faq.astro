@@ -1,24 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
+import { practiceAreas, guidesFor } from '../config/practice';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
-import ConsultationCTA from '../components/ConsultationCTA.astro';
 import LegalDisclaimer from '../components/LegalDisclaimer.astro';
 import { faqs, faqsFor } from '../config/faq';
 import { url } from '../lib/url';
 
 const general = faqsFor('general');
-const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
+const areas = await practiceAreas();
 
 const groups = [
   { key: 'general', title: 'The process', items: general },
-  ...areas.map((area) => ({
+  ...await Promise.all(areas.map(async (area) => ({
     key: area.data.faqKey,
     title: area.data.title,
-    items: faqsFor(area.data.faqKey),
+    items: [...(await guidesFor(area.id)).flatMap(guide => faqsFor(guide.data.faqKey)), ...faqsFor(area.data.faqKey)],
     href: `/practice-areas/${area.id}`,
-  })),
+  }))),
 ].filter((g) => g.items.length > 0);
 
 const schema = [
@@ -96,7 +95,6 @@ const schema = [
     </div>
   </section>
 
-  <ConsultationCTA variant="band" />
 </BaseLayout>
 
 <style>

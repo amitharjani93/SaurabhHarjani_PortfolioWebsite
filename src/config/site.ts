@@ -47,7 +47,7 @@ export const site = {
    */
   title: 'Advocate',
   /** One-line positioning statement. Used in the hero and metadata. */
-  positioning: 'Property title examination, real estate transactions and dispute resolution.',
+  positioning: 'Legal advice for individuals and businesses in India.',
 
   // --------------------------------------------------------------------------
   // 2. CONTACT
@@ -130,37 +130,15 @@ export const site = {
   profile: {
     /** Two or three sentences. Appears on the home page profile section. */
     summary:
-      'Saurabh Harjani is an advocate whose work focuses on property title searches and real estate due diligence. His experience also includes trade mark proceedings, consumer complaints, commercial recovery suits and corporate insolvency.',
+      'We advise individuals and businesses on property transactions, civil and commercial disputes, trade marks and corporate insolvency.',
 
     /**
      * The longer biography for the Profile page. Written as paragraphs.
      * ⚖️ Confirm the scope of work and particulars before publication.
      */
     biography: [
-      'When a property changes hands, a buyer needs to know how the seller acquired it and what rights the seller can transfer. Saurabh examines the documents behind each transfer, checks for gaps in ownership and identifies questions that still need an answer before the parties sign.',
-      'His real estate work includes preparing corporate due diligence reports and drafting and reviewing transaction documents. For a company acquiring land, for example, a review may need to address both the title to the land and the authority of the person signing on the company’s behalf.',
-      'Saurabh’s intellectual property work covers trade mark applications and infringement proceedings. His litigation experience also includes consumer complaints and suits to recover money owed under commercial arrangements.',
-      'In corporate insolvency resolution and liquidation proceedings, he has worked on records of company assets and reports for the proceedings. This work has involved financial institutions and other stakeholders.',
-    ],
-
-    /** Practice philosophy — shown on the Profile page. */
-    philosophy: [
-      {
-        heading: 'Start with the decision',
-        body: 'A buyer deciding whether to pay an advance needs different information from an owner responding to a competing claim. The decision and any deadline guide the review.',
-      },
-      {
-        heading: 'Read the documents together',
-        body: 'A deed, a payment receipt and a letter may describe the same transaction differently. Comparing them in date order can reveal where the accounts diverge.',
-      },
-      {
-        heading: 'Explain what remains uncertain',
-        body: 'A missing record is different from evidence of a defect. The assessment distinguishes what the documents establish from what still needs verification.',
-      },
-      {
-        heading: 'Compare the options',
-        body: 'A correction, a negotiated settlement and court proceedings have different costs and consequences. The choice depends on the remedy sought and the time available.',
-      },
+      'Our property work ranges from checking a family’s ownership records before a sale to preparing corporate due diligence reports for real estate acquisitions.',
+      'We also work with financial institutions and other stakeholders on asset records and reports in corporate insolvency and liquidation proceedings.',
     ],
 
     /**

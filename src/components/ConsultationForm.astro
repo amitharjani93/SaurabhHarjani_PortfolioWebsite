@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { practiceAreas } from '../config/practice';
 import FormField from './FormField.astro';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
@@ -7,7 +7,7 @@ import LegalDisclaimer from './LegalDisclaimer.astro';
 import { site } from '../config/site';
 import { getDeliveryMode } from '../services/consultation';
 
-const areas = (await getCollection('practice-areas')).sort((a, b) => a.data.order - b.data.order);
+const areas = await practiceAreas();
 
 const transport = {
   endpoint: site.consultation.endpoint,

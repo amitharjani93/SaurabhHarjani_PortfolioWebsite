@@ -14,18 +14,11 @@ export const primaryNav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Profile', href: '/profile' },
   { label: 'Practice Areas', href: '/practice-areas', matchPrefix: true },
-  { label: 'Insights', href: '/insights', matchPrefix: true },
+  { label: 'FAQs', href: '/faq' },
   { label: 'Contact', href: '/contact' },
 ];
 
-export const primaryCta = {
-  label: 'Consultation information',
-  shortLabel: 'Consultation',
-  href: '/contact',
-};
-
 export const utilityNav: NavItem[] = [
-  { label: 'Frequently Asked Questions', href: '/faq' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Legal Disclaimer', href: '/legal-disclaimer' },
 ];

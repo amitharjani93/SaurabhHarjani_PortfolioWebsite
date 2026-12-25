@@ -1,9 +1,10 @@
 ---
-title: 'Intellectual Property Rights'
+title: 'Trade Marks'
 shortTitle: 'Trade Marks'
-order: 4
-numeral: '04'
-summary: 'Trade mark applications, responses to Registry objections, oppositions and infringement proceedings involving names, logos and other marks.'
+topics: 'Applications, objections, oppositions and infringement'
+order: 3
+numeral: '03'
+summary: 'We file trade mark applications, respond to objections and handle opposition and infringement proceedings.'
 statement: 'Which mark was used, for which goods or services, and from what date?'
 faqKey: 'intellectual-property-trademarks'
 services:
@@ -34,16 +35,9 @@ process:
     body: 'Depending on the issue and the instructions, prepare the filing, reply, supporting evidence or papers for proceedings.'
 ---
 
-A trade mark objection from the Registry and an infringement notice from
-another business can look similar. They raise different questions. The first
-concerns an application to register a mark. The second challenges its use and
-may affect goods already on sale. For an infringement claim or defence, the
-dates and examples of use by both businesses help establish what is in dispute.
+An examination report concerns your application to register a mark. We review
+the Registry’s objections, the marks it cites and the response deadline.
 
-Saurabh Harjani’s intellectual property work focuses on trade mark prosecution
-and infringement proceedings. Prosecution means taking an application through
-the registration process, including responding to objections.
-
-For an existing dispute, a registration certificate helps identify the scope
-of the registered rights. Dated examples of how each business has used its
-mark can be just as important in assessing the parties’ positions.
+An infringement notice concerns use of a mark in the market. For a claim or
+defence, we compare the registered rights with dated evidence of how each
+business used the mark.

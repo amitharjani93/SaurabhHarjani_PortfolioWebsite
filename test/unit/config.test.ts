@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { primaryNav, primaryCta, utilityNav } from '../../src/config/navigation';
+import { primaryNav, utilityNav } from '../../src/config/navigation';
 import { processSteps } from '../../src/config/process';
 import { site, formattedAddress, hasContactDetails } from '../../src/config/site';
 
@@ -13,7 +13,7 @@ import { site, formattedAddress, hasContactDetails } from '../../src/config/site
 
 describe('navigation', () => {
   it('uses app-relative hrefs, so the base-path helper can prefix them', () => {
-    for (const item of [...primaryNav, ...utilityNav, primaryCta]) {
+    for (const item of [...primaryNav, ...utilityNav]) {
       expect(item.href.startsWith('/'), item.href).toBe(true);
     }
   });
@@ -29,12 +29,13 @@ describe('navigation', () => {
 
   it('leads with Home and ends with the contact route', () => {
     expect(primaryNav[0]?.href).toBe('/');
-    expect(primaryNav.at(-1)?.href).toBe(primaryCta.href);
+    expect(primaryNav.at(-1)?.href).toBe('/contact');
+    expect(primaryNav.map(item => item.label)).toEqual(['Home', 'Profile', 'Practice Areas', 'FAQs', 'Contact']);
   });
 
   it('prefix-matches only the sections that have child pages', () => {
     const withChildren = primaryNav.filter((i) => i.matchPrefix).map((i) => i.href);
-    expect(withChildren).toEqual(['/practice-areas', '/insights']);
+    expect(withChildren).toEqual(['/practice-areas']);
   });
 
   it('keeps the disclaimer and privacy routes reachable from the footer', () => {

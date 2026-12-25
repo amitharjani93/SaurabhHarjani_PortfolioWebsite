@@ -46,6 +46,8 @@ function load<T>(relativeDir: string, extensions: string[]): ContentFile<T>[] {
 }
 
 export interface PracticeAreaData {
+  guideFor?: string;
+  topics?: string;
   title: string;
   shortTitle: string;
   order: number;
