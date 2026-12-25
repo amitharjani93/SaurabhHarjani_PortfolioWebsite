@@ -318,6 +318,39 @@ sh scripts/check-test-freshness.sh origin/main
 
 ## Diagnostics
 
+### Live staging judge
+
+After installing the project dependencies and Chromium, run
+`node .\judge\staging-judge.mjs` from the repository root. Each run writes to
+`evaluation/<UTC start time>/` with colons replaced by hyphens for Windows.
+An optional first argument specifies a different output directory. Use a fresh
+directory: existing results are not overwritten.
+`JUDGE_CHROMIUM` can specify an installed Chromium executable. This checks the
+public `/staging/` site, **not the checkout**. Use a headless, isolated browser;
+only synthetic form values are used. The judge checks mail links, never receipt.
+
+`test-cases.csv` lists the action, expectation, observed result and evidence.
+`evaluation.json` includes device timings, journeys and the scoring breakdown.
+Keep the corresponding Word and PDF reports beside these files when archiving
+a run. The [25 December 2026 baseline](./evaluation/2026-12-25T09-49-58.499Z/)
+evaluated staging revision `a7a08dc` at 09:49:58 UTC. Use the judge from the
+same Git commit as the run to recover the scoring criteria used at that time.
+A successful run means measurements completed, not that all checks passed.
+The score is a heuristic: four binary criteria in each of five categories, half
+a point each. The repeated route tests do not boost the score. A missed threshold
+is not automatically a bug. Report readiness separately from the score.
+
+Job times assume the correct shortcut is chosen in eight seconds, then 210 words
+per minute to the second matching cue. Add six seconds on desktop or twelve on
+phone, plus five if direct email is below the fold. These are modelled reading
+times, not user research. Steps include activating an email or phone link but
+exclude scrolling, writing, delivery and any response. Phone timings for loading
+and scrolling simulate 4x CPU slowdown, 4 Mbps download and 100 ms added latency.
+Typing uses the same CPU slowdown, not a network request. Use real devices and
+consenting testers to validate long-press sharing and external application handoff.
+
+### Colour contrast
+
 `scripts/contrast-report.mjs` prints every axe colour-contrast violation across
 the main routes, with the computed ratio, the two colours and the element — far
 more useful than a pass/fail when adjusting the palette.

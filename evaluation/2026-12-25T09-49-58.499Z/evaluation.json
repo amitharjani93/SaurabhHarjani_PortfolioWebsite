@@ -1,0 +1,2745 @@
+{
+  "base": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/",
+  "started": "2026-12-25T09:49:58.499Z",
+  "cases": [
+    {
+      "id": "T001",
+      "group": "Route",
+      "action": "Open Home",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/"
+    },
+    {
+      "id": "T002",
+      "group": "Rendering",
+      "action": "Home",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T003",
+      "group": "Navigation",
+      "action": "Home",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T004",
+      "group": "Sharing",
+      "action": "Home",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T005",
+      "group": "Review boundary",
+      "action": "Home",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T006",
+      "group": "Motion",
+      "action": "Home",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T007",
+      "group": "Layout",
+      "action": "Home",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T008",
+      "group": "Accessibility",
+      "action": "Home",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T009",
+      "group": "Route",
+      "action": "Open profile/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/profile/"
+    },
+    {
+      "id": "T010",
+      "group": "Rendering",
+      "action": "profile/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T011",
+      "group": "Navigation",
+      "action": "profile/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T012",
+      "group": "Sharing",
+      "action": "profile/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T013",
+      "group": "Review boundary",
+      "action": "profile/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T014",
+      "group": "Motion",
+      "action": "profile/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T015",
+      "group": "Layout",
+      "action": "profile/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T016",
+      "group": "Accessibility",
+      "action": "profile/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T017",
+      "group": "Route",
+      "action": "Open practice-areas/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/"
+    },
+    {
+      "id": "T018",
+      "group": "Rendering",
+      "action": "practice-areas/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T019",
+      "group": "Navigation",
+      "action": "practice-areas/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T020",
+      "group": "Sharing",
+      "action": "practice-areas/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T021",
+      "group": "Review boundary",
+      "action": "practice-areas/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T022",
+      "group": "Motion",
+      "action": "practice-areas/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T023",
+      "group": "Layout",
+      "action": "practice-areas/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T024",
+      "group": "Accessibility",
+      "action": "practice-areas/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T025",
+      "group": "Route",
+      "action": "Open practice-areas/property-title-search/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/property-title-search/"
+    },
+    {
+      "id": "T026",
+      "group": "Rendering",
+      "action": "practice-areas/property-title-search/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T027",
+      "group": "Navigation",
+      "action": "practice-areas/property-title-search/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T028",
+      "group": "Sharing",
+      "action": "practice-areas/property-title-search/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T029",
+      "group": "Review boundary",
+      "action": "practice-areas/property-title-search/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T030",
+      "group": "Motion",
+      "action": "practice-areas/property-title-search/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T031",
+      "group": "Layout",
+      "action": "practice-areas/property-title-search/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T032",
+      "group": "Accessibility",
+      "action": "practice-areas/property-title-search/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T033",
+      "group": "Route",
+      "action": "Open practice-areas/real-estate-property/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/real-estate-property/"
+    },
+    {
+      "id": "T034",
+      "group": "Rendering",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T035",
+      "group": "Navigation",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T036",
+      "group": "Sharing",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T037",
+      "group": "Review boundary",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T038",
+      "group": "Motion",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T039",
+      "group": "Layout",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T040",
+      "group": "Accessibility",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T041",
+      "group": "Route",
+      "action": "Open practice-areas/corporate-commercial-advisory/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/corporate-commercial-advisory/"
+    },
+    {
+      "id": "T042",
+      "group": "Rendering",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T043",
+      "group": "Navigation",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T044",
+      "group": "Sharing",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T045",
+      "group": "Review boundary",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T046",
+      "group": "Motion",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T047",
+      "group": "Layout",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T048",
+      "group": "Accessibility",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T049",
+      "group": "Route",
+      "action": "Open practice-areas/intellectual-property-trademarks/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/intellectual-property-trademarks/"
+    },
+    {
+      "id": "T050",
+      "group": "Rendering",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T051",
+      "group": "Navigation",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T052",
+      "group": "Sharing",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T053",
+      "group": "Review boundary",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T054",
+      "group": "Motion",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T055",
+      "group": "Layout",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T056",
+      "group": "Accessibility",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T057",
+      "group": "Route",
+      "action": "Open practice-areas/insolvency-restructuring/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/insolvency-restructuring/"
+    },
+    {
+      "id": "T058",
+      "group": "Rendering",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T059",
+      "group": "Navigation",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T060",
+      "group": "Sharing",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T061",
+      "group": "Review boundary",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T062",
+      "group": "Motion",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T063",
+      "group": "Layout",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T064",
+      "group": "Accessibility",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T065",
+      "group": "Route",
+      "action": "Open practice-areas/civil-matters/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/civil-matters/"
+    },
+    {
+      "id": "T066",
+      "group": "Rendering",
+      "action": "practice-areas/civil-matters/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T067",
+      "group": "Navigation",
+      "action": "practice-areas/civil-matters/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T068",
+      "group": "Sharing",
+      "action": "practice-areas/civil-matters/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T069",
+      "group": "Review boundary",
+      "action": "practice-areas/civil-matters/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T070",
+      "group": "Motion",
+      "action": "practice-areas/civil-matters/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T071",
+      "group": "Layout",
+      "action": "practice-areas/civil-matters/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T072",
+      "group": "Accessibility",
+      "action": "practice-areas/civil-matters/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T073",
+      "group": "Route",
+      "action": "Open insights/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/insights/"
+    },
+    {
+      "id": "T074",
+      "group": "Rendering",
+      "action": "insights/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T075",
+      "group": "Navigation",
+      "action": "insights/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T076",
+      "group": "Sharing",
+      "action": "insights/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T077",
+      "group": "Review boundary",
+      "action": "insights/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T078",
+      "group": "Motion",
+      "action": "insights/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T079",
+      "group": "Layout",
+      "action": "insights/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T080",
+      "group": "Accessibility",
+      "action": "insights/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T081",
+      "group": "Route",
+      "action": "Open contact/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/contact/"
+    },
+    {
+      "id": "T082",
+      "group": "Rendering",
+      "action": "contact/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T083",
+      "group": "Navigation",
+      "action": "contact/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T084",
+      "group": "Sharing",
+      "action": "contact/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T085",
+      "group": "Review boundary",
+      "action": "contact/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T086",
+      "group": "Motion",
+      "action": "contact/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T087",
+      "group": "Layout",
+      "action": "contact/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T088",
+      "group": "Accessibility",
+      "action": "contact/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T089",
+      "group": "Route",
+      "action": "Open faq/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/faq/"
+    },
+    {
+      "id": "T090",
+      "group": "Rendering",
+      "action": "faq/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T091",
+      "group": "Navigation",
+      "action": "faq/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T092",
+      "group": "Sharing",
+      "action": "faq/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T093",
+      "group": "Review boundary",
+      "action": "faq/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T094",
+      "group": "Motion",
+      "action": "faq/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T095",
+      "group": "Layout",
+      "action": "faq/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T096",
+      "group": "Accessibility",
+      "action": "faq/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T097",
+      "group": "Route",
+      "action": "Open privacy-policy/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/privacy-policy/"
+    },
+    {
+      "id": "T098",
+      "group": "Rendering",
+      "action": "privacy-policy/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T099",
+      "group": "Navigation",
+      "action": "privacy-policy/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T100",
+      "group": "Sharing",
+      "action": "privacy-policy/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T101",
+      "group": "Review boundary",
+      "action": "privacy-policy/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T102",
+      "group": "Motion",
+      "action": "privacy-policy/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T103",
+      "group": "Layout",
+      "action": "privacy-policy/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T104",
+      "group": "Accessibility",
+      "action": "privacy-policy/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T105",
+      "group": "Route",
+      "action": "Open legal-disclaimer/",
+      "expected": "HTTPS 200, one H1 and correct final staging path",
+      "status": "Pass",
+      "evidence": "200; 1 H1; https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/legal-disclaimer/"
+    },
+    {
+      "id": "T106",
+      "group": "Rendering",
+      "action": "legal-disclaimer/",
+      "expected": "No console errors, failed responses or broken loaded images",
+      "status": "Pass",
+      "evidence": "0 broken images"
+    },
+    {
+      "id": "T107",
+      "group": "Navigation",
+      "action": "legal-disclaimer/",
+      "expected": "All five primary destinations plus both legal links in footer",
+      "status": "Pass",
+      "evidence": "Home, Profile, Practice Areas, Insights, Contact"
+    },
+    {
+      "id": "T108",
+      "group": "Sharing",
+      "action": "legal-disclaimer/",
+      "expected": "Footer contains correct phone and email destinations",
+      "status": "Pass",
+      "evidence": "tel:+917503782318; mailto:saurabhharjani1996@gmail.com"
+    },
+    {
+      "id": "T109",
+      "group": "Review boundary",
+      "action": "legal-disclaimer/",
+      "expected": "Search indexing disabled",
+      "status": "Pass",
+      "evidence": "noindex,nofollow"
+    },
+    {
+      "id": "T110",
+      "group": "Motion",
+      "action": "legal-disclaimer/",
+      "expected": "Reduced motion exposes every reveal block",
+      "status": "Pass",
+      "evidence": "0 hidden"
+    },
+    {
+      "id": "T111",
+      "group": "Layout",
+      "action": "legal-disclaimer/",
+      "expected": "No horizontal overflow at 320, 390, 768, 1024 or 1440 px",
+      "status": "Pass",
+      "evidence": "5 widths fit"
+    },
+    {
+      "id": "T112",
+      "group": "Accessibility",
+      "action": "legal-disclaimer/",
+      "expected": "No automated WCAG A/AA findings on desktop",
+      "status": "Pass",
+      "evidence": "No violations detected"
+    },
+    {
+      "id": "T113",
+      "group": "Links",
+      "action": "Home",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "50 links resolve"
+    },
+    {
+      "id": "T114",
+      "group": "Links",
+      "action": "profile/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "40 links resolve"
+    },
+    {
+      "id": "T115",
+      "group": "Links",
+      "action": "practice-areas/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "42 links resolve"
+    },
+    {
+      "id": "T116",
+      "group": "Links",
+      "action": "practice-areas/property-title-search/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T117",
+      "group": "Links",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T118",
+      "group": "Links",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T119",
+      "group": "Links",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T120",
+      "group": "Links",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T121",
+      "group": "Links",
+      "action": "practice-areas/civil-matters/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "41 links resolve"
+    },
+    {
+      "id": "T122",
+      "group": "Links",
+      "action": "insights/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "35 links resolve"
+    },
+    {
+      "id": "T123",
+      "group": "Links",
+      "action": "contact/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "34 links resolve"
+    },
+    {
+      "id": "T124",
+      "group": "Links",
+      "action": "faq/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "47 links resolve"
+    },
+    {
+      "id": "T125",
+      "group": "Links",
+      "action": "privacy-policy/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "35 links resolve"
+    },
+    {
+      "id": "T126",
+      "group": "Links",
+      "action": "legal-disclaimer/",
+      "expected": "Every web link and fragment maps to a verified staging destination",
+      "status": "Pass",
+      "evidence": "34 links resolve"
+    },
+    {
+      "id": "T127",
+      "group": "Metadata",
+      "action": "Compare page titles",
+      "expected": "Every route has a unique title",
+      "status": "Pass",
+      "evidence": "14 routes"
+    },
+    {
+      "id": "T128",
+      "group": "FAQ",
+      "action": "Expand every FAQ",
+      "expected": "All 29 answers open on click",
+      "status": "Pass",
+      "evidence": "29 answers"
+    },
+    {
+      "id": "T129",
+      "group": "FAQ",
+      "action": "Toggle a focused question with Enter",
+      "expected": "Open state changes",
+      "status": "Pass",
+      "evidence": "Keyboard toggle"
+    },
+    {
+      "id": "T130",
+      "group": "Insights",
+      "action": "Follow the reading link",
+      "expected": "Leads to the property title guide, not a sample",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/property-title-search/"
+    },
+    {
+      "id": "T131",
+      "group": "Navigation",
+      "action": "Click the logo from Profile",
+      "expected": "Returns to staging home",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/"
+    },
+    {
+      "id": "T132",
+      "group": "Recovery",
+      "action": "Open an unknown staging path",
+      "expected": "HTTP 404 and recovery stays within staging",
+      "status": "Fail",
+      "evidence": "404; first recovery link: /SaurabhHarjani_PortfolioWebsite/"
+    },
+    {
+      "id": "T133",
+      "group": "No JS",
+      "action": "Home",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T134",
+      "group": "No JS",
+      "action": "profile/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T135",
+      "group": "No JS",
+      "action": "practice-areas/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T136",
+      "group": "No JS",
+      "action": "practice-areas/property-title-search/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T137",
+      "group": "No JS",
+      "action": "practice-areas/real-estate-property/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T138",
+      "group": "No JS",
+      "action": "practice-areas/corporate-commercial-advisory/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T139",
+      "group": "No JS",
+      "action": "practice-areas/intellectual-property-trademarks/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T140",
+      "group": "No JS",
+      "action": "practice-areas/insolvency-restructuring/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T141",
+      "group": "No JS",
+      "action": "practice-areas/civil-matters/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T142",
+      "group": "No JS",
+      "action": "insights/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T143",
+      "group": "No JS",
+      "action": "contact/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T144",
+      "group": "No JS",
+      "action": "faq/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T145",
+      "group": "No JS",
+      "action": "privacy-policy/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T146",
+      "group": "No JS",
+      "action": "legal-disclaimer/",
+      "expected": "Main content readable without scripts",
+      "status": "Pass",
+      "evidence": "HTTP 200; readable: true"
+    },
+    {
+      "id": "T147",
+      "group": "No JS",
+      "action": "Contact form fallback without scripts",
+      "expected": "No active compose control submitting by default GET",
+      "status": "Fail",
+      "evidence": "Visible: true; native method: get; not submitted"
+    },
+    {
+      "id": "T148",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/property-title-search/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/property-title-search/; active:  Practice Areas "
+    },
+    {
+      "id": "T149",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/property-title-search/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T150",
+      "group": "Fit",
+      "action": "Desktop: Check a flat before paying a deposit",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | purchase|buyer, sale deed|deposit | 41 words through evidence"
+    },
+    {
+      "id": "T151",
+      "group": "Fit",
+      "action": "Desktop: Sell an inherited share",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | inherited|inheritance, co-owner|undivided share | 391 words through evidence"
+    },
+    {
+      "id": "T152",
+      "group": "Fit",
+      "action": "Desktop: Assess property offered as security",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | lender, security | 78 words through evidence"
+    },
+    {
+      "id": "T153",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/real-estate-property/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/real-estate-property/; active:  Practice Areas "
+    },
+    {
+      "id": "T154",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/real-estate-property/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T155",
+      "group": "Fit",
+      "action": "Desktop: Respond to delayed possession",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/real-estate-property/ | builder, possession date | 301 words through evidence"
+    },
+    {
+      "id": "T156",
+      "group": "Fit",
+      "action": "Desktop: Review a commercial lease",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/real-estate-property/ | lease, deposit | 267 words through evidence"
+    },
+    {
+      "id": "T157",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/corporate-commercial-advisory/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/corporate-commercial-advisory/; active:  Practice Areas "
+    },
+    {
+      "id": "T158",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/corporate-commercial-advisory/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T159",
+      "group": "Fit",
+      "action": "Desktop: Check authority to sign a property deal",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/corporate-commercial-advisory/ | signatory, resolution | 220 words through evidence"
+    },
+    {
+      "id": "T160",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/intellectual-property-trademarks/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/intellectual-property-trademarks/; active:  Practice Areas "
+    },
+    {
+      "id": "T161",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/intellectual-property-trademarks/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T162",
+      "group": "Fit",
+      "action": "Desktop: Respond to a trade mark objection",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/intellectual-property-trademarks/ | objection, examination report | 232 words through evidence"
+    },
+    {
+      "id": "T163",
+      "group": "Fit",
+      "action": "Desktop: Assess trade mark infringement",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/intellectual-property-trademarks/ | infringement, claim or defence | 301 words through evidence"
+    },
+    {
+      "id": "T164",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/insolvency-restructuring/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/insolvency-restructuring/; active:  Practice Areas "
+    },
+    {
+      "id": "T165",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/insolvency-restructuring/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T166",
+      "group": "Fit",
+      "action": "Desktop: Review liquidation reporting",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/insolvency-restructuring/ | asset memorandums, liquidation reports | 154 words through evidence"
+    },
+    {
+      "id": "T167",
+      "group": "Journey",
+      "action": "Desktop: Home to practice-areas/civil-matters/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/civil-matters/; active:  Practice Areas "
+    },
+    {
+      "id": "T168",
+      "group": "Journey",
+      "action": "Desktop: practice-areas/civil-matters/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 728px; email at 818px; screen 900px"
+    },
+    {
+      "id": "T169",
+      "group": "Fit",
+      "action": "Desktop: Complain about a faulty product",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/civil-matters/ | consumer complaint, defective|faulty | 77 words through evidence"
+    },
+    {
+      "id": "T170",
+      "group": "Fit",
+      "action": "Desktop: Recover an unpaid invoice",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/civil-matters/ | invoice, recovery suits | 53 words through evidence"
+    },
+    {
+      "id": "T171",
+      "group": "Copy",
+      "action": "Desktop: copy tel to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T172",
+      "group": "Copy",
+      "action": "Desktop: copy mailto to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T173",
+      "group": "Copy",
+      "action": "Desktop: copy availability to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T174",
+      "group": "Convenience",
+      "action": "Desktop: look for copy or share actions",
+      "expected": "Dedicated quick-share action available",
+      "status": "Fail",
+      "evidence": "0 buttons"
+    },
+    {
+      "id": "T175",
+      "group": "Validation",
+      "action": "Desktop: submit blank",
+      "expected": "Five errors and focus on name",
+      "status": "Pass",
+      "evidence": "5 errors; focus fullName"
+    },
+    {
+      "id": "T176",
+      "group": "Validation",
+      "action": "Desktop: missing phone with callback, bad email, short text, no consent - phone",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "phone"
+    },
+    {
+      "id": "T177",
+      "group": "Validation",
+      "action": "Desktop: missing phone with callback, bad email, short text, no consent - email",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "email"
+    },
+    {
+      "id": "T178",
+      "group": "Validation",
+      "action": "Desktop: missing phone with callback, bad email, short text, no consent - message",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "message"
+    },
+    {
+      "id": "T179",
+      "group": "Validation",
+      "action": "Desktop: missing phone with callback, bad email, short text, no consent - consent",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "consent"
+    },
+    {
+      "id": "T180",
+      "group": "Validation",
+      "action": "Desktop: alphabetic phone",
+      "expected": "Flag invalid phone",
+      "status": "Pass",
+      "evidence": "123abc"
+    },
+    {
+      "id": "T181",
+      "group": "Validation",
+      "action": "Desktop: punctuation-only callback",
+      "expected": "Reject a phone value containing no digits",
+      "status": "Fail",
+      "evidence": "Six hyphens"
+    },
+    {
+      "id": "T182",
+      "group": "Input",
+      "action": "Desktop: enter 3,001 characters",
+      "expected": "Maximum 3,000 and accurate counter",
+      "status": "Pass",
+      "evidence": "3000 characters kept"
+    },
+    {
+      "id": "T183",
+      "group": "Input",
+      "action": "Desktop: type a 48-character inquiry",
+      "expected": "Exact value and input-to-second-frame p95 under 100ms",
+      "status": "Pass",
+      "evidence": "48 events, p95 32ms"
+    },
+    {
+      "id": "T184",
+      "group": "Draft",
+      "action": "Desktop: compose using synthetic details",
+      "expected": "Correct address and all seven fields encoded, including special characters",
+      "status": "Pass",
+      "evidence": "All seven fields and recipient checked"
+    },
+    {
+      "id": "T185",
+      "group": "Draft",
+      "action": "Desktop: review status and fallback",
+      "expected": "Explicitly unsent; fallback available and no network submission",
+      "status": "Pass",
+      "evidence": "Your email is ready — it has not been sent yet Nothing has been sent yet. Review the draft in your email app and press Send. If the app does not open, use the email address on this page. OPEN EMAIL APPLICATION; blocked requests 0"
+    },
+    {
+      "id": "T186",
+      "group": "Draft",
+      "action": "Desktop: edit after composing",
+      "expected": "Old mail link clears or reflects new text",
+      "status": "Fail",
+      "evidence": "Old draft still clickable"
+    },
+    {
+      "id": "T187",
+      "group": "Draft recovery",
+      "action": "Desktop: compose again after correcting the text",
+      "expected": "New draft contains only the corrected message",
+      "status": "Pass",
+      "evidence": "Second compose; no outbound delivery"
+    },
+    {
+      "id": "T188",
+      "group": "Scroll",
+      "action": "Desktop: scroll practice-areas/property-title-search/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/310 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T189",
+      "group": "Reveal",
+      "action": "Desktop: new content on practice-areas/property-title-search/",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "16/16 measured; p95 833ms"
+    },
+    {
+      "id": "T190",
+      "group": "Scroll",
+      "action": "Desktop: scroll home at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/223 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T191",
+      "group": "Reveal",
+      "action": "Desktop: new content on home",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "10/10 measured; p95 800ms"
+    },
+    {
+      "id": "T192",
+      "group": "Scroll",
+      "action": "Desktop: scroll profile/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/197 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T193",
+      "group": "Reveal",
+      "action": "Desktop: new content on profile/",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "4/4 measured; p95 600ms"
+    },
+    {
+      "id": "T194",
+      "group": "Scroll",
+      "action": "Desktop: scroll faq/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/159 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T195",
+      "group": "Loading",
+      "action": "Desktop: three fresh home visits",
+      "expected": "Median observed largest paint <=2.5s and accumulated early shift <=0.1",
+      "status": "Pass",
+      "evidence": "Median 156ms; max shift 0.010"
+    },
+    {
+      "id": "T196",
+      "group": "Navigation speed",
+      "action": "Desktop: home to title guide, three runs",
+      "expected": "Median click to loaded destination <=1.5s",
+      "status": "Pass",
+      "evidence": "Median 108ms"
+    },
+    {
+      "id": "T197",
+      "group": "Navigation",
+      "action": "Open phone menu, then Escape",
+      "expected": "Focus enters, closes and returns to menu toggle",
+      "status": "Pass",
+      "evidence": "Initial focus inside: true; dialog visible: false"
+    },
+    {
+      "id": "T198",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/property-title-search/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/property-title-search/; active:  Practice Areas "
+    },
+    {
+      "id": "T199",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/property-title-search/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T200",
+      "group": "Journey",
+      "action": "Phone: practice-areas/property-title-search/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T201",
+      "group": "Fit",
+      "action": "Phone: Check a flat before paying a deposit",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | purchase|buyer, sale deed|deposit | 41 words through evidence"
+    },
+    {
+      "id": "T202",
+      "group": "Fit",
+      "action": "Phone: Sell an inherited share",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | inherited|inheritance, co-owner|undivided share | 391 words through evidence"
+    },
+    {
+      "id": "T203",
+      "group": "Fit",
+      "action": "Phone: Assess property offered as security",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/property-title-search/ | lender, security | 78 words through evidence"
+    },
+    {
+      "id": "T204",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/real-estate-property/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/real-estate-property/; active:  Practice Areas "
+    },
+    {
+      "id": "T205",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/real-estate-property/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T206",
+      "group": "Journey",
+      "action": "Phone: practice-areas/real-estate-property/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T207",
+      "group": "Fit",
+      "action": "Phone: Respond to delayed possession",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/real-estate-property/ | builder, possession date | 301 words through evidence"
+    },
+    {
+      "id": "T208",
+      "group": "Fit",
+      "action": "Phone: Review a commercial lease",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/real-estate-property/ | lease, deposit | 267 words through evidence"
+    },
+    {
+      "id": "T209",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/corporate-commercial-advisory/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/corporate-commercial-advisory/; active:  Practice Areas "
+    },
+    {
+      "id": "T210",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/corporate-commercial-advisory/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T211",
+      "group": "Journey",
+      "action": "Phone: practice-areas/corporate-commercial-advisory/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T212",
+      "group": "Fit",
+      "action": "Phone: Check authority to sign a property deal",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/corporate-commercial-advisory/ | signatory, resolution | 220 words through evidence"
+    },
+    {
+      "id": "T213",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/intellectual-property-trademarks/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/intellectual-property-trademarks/; active:  Practice Areas "
+    },
+    {
+      "id": "T214",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/intellectual-property-trademarks/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T215",
+      "group": "Journey",
+      "action": "Phone: practice-areas/intellectual-property-trademarks/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T216",
+      "group": "Fit",
+      "action": "Phone: Respond to a trade mark objection",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/intellectual-property-trademarks/ | objection, examination report | 232 words through evidence"
+    },
+    {
+      "id": "T217",
+      "group": "Fit",
+      "action": "Phone: Assess trade mark infringement",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/intellectual-property-trademarks/ | infringement, claim or defence | 301 words through evidence"
+    },
+    {
+      "id": "T218",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/insolvency-restructuring/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/insolvency-restructuring/; active:  Practice Areas "
+    },
+    {
+      "id": "T219",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/insolvency-restructuring/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T220",
+      "group": "Journey",
+      "action": "Phone: practice-areas/insolvency-restructuring/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T221",
+      "group": "Fit",
+      "action": "Phone: Review liquidation reporting",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/insolvency-restructuring/ | asset memorandums, liquidation reports | 154 words through evidence"
+    },
+    {
+      "id": "T222",
+      "group": "Journey",
+      "action": "Phone: Home to practice-areas/civil-matters/",
+      "expected": "Correct practice page and active parent navigation",
+      "status": "Pass",
+      "evidence": "https://amitharjani93.github.io/SaurabhHarjani_PortfolioWebsite/staging/practice-areas/civil-matters/; active:  Practice Areas "
+    },
+    {
+      "id": "T223",
+      "group": "Shortcut",
+      "action": "Phone: open menu from practice-areas/civil-matters/",
+      "expected": "Phone and email visible and actionable within drawer",
+      "status": "Pass",
+      "evidence": "[{\"href\":\"tel:+917503782318\",\"visible\":true},{\"href\":\"mailto:saurabhharjani1996@gmail.com\",\"visible\":true}]"
+    },
+    {
+      "id": "T224",
+      "group": "Journey",
+      "action": "Phone: practice-areas/civil-matters/ to Contact",
+      "expected": "Both actions are available with correct destinations",
+      "status": "Pass",
+      "evidence": "Phone at 2392px; email at 2483px; screen 844px"
+    },
+    {
+      "id": "T225",
+      "group": "Fit",
+      "action": "Phone: Complain about a faulty product",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/civil-matters/ | consumer complaint, defective|faulty | 77 words through evidence"
+    },
+    {
+      "id": "T226",
+      "group": "Fit",
+      "action": "Phone: Recover an unpaid invoice",
+      "expected": "Both task-specific terms are present and direct contact is reachable",
+      "status": "Pass",
+      "evidence": "practice-areas/civil-matters/ | invoice, recovery suits | 53 words through evidence"
+    },
+    {
+      "id": "T227",
+      "group": "Copy",
+      "action": "Phone: copy tel to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T228",
+      "group": "Copy",
+      "action": "Phone: copy mailto to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T229",
+      "group": "Copy",
+      "action": "Phone: copy availability to another field",
+      "expected": "Selectable text survives browser copy and paste exactly",
+      "status": "Pass",
+      "evidence": "Selected: true; round trip: true"
+    },
+    {
+      "id": "T230",
+      "group": "Convenience",
+      "action": "Phone: look for copy or share actions",
+      "expected": "Dedicated quick-share action available",
+      "status": "Fail",
+      "evidence": "0 buttons"
+    },
+    {
+      "id": "T231",
+      "group": "Validation",
+      "action": "Phone: submit blank",
+      "expected": "Five errors and focus on name",
+      "status": "Pass",
+      "evidence": "5 errors; focus fullName"
+    },
+    {
+      "id": "T232",
+      "group": "Validation",
+      "action": "Phone: missing phone with callback, bad email, short text, no consent - phone",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "phone"
+    },
+    {
+      "id": "T233",
+      "group": "Validation",
+      "action": "Phone: missing phone with callback, bad email, short text, no consent - email",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "email"
+    },
+    {
+      "id": "T234",
+      "group": "Validation",
+      "action": "Phone: missing phone with callback, bad email, short text, no consent - message",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "message"
+    },
+    {
+      "id": "T235",
+      "group": "Validation",
+      "action": "Phone: missing phone with callback, bad email, short text, no consent - consent",
+      "expected": "Field marked invalid",
+      "status": "Pass",
+      "evidence": "consent"
+    },
+    {
+      "id": "T236",
+      "group": "Validation",
+      "action": "Phone: alphabetic phone",
+      "expected": "Flag invalid phone",
+      "status": "Pass",
+      "evidence": "123abc"
+    },
+    {
+      "id": "T237",
+      "group": "Validation",
+      "action": "Phone: punctuation-only callback",
+      "expected": "Reject a phone value containing no digits",
+      "status": "Fail",
+      "evidence": "Six hyphens"
+    },
+    {
+      "id": "T238",
+      "group": "Input",
+      "action": "Phone: enter 3,001 characters",
+      "expected": "Maximum 3,000 and accurate counter",
+      "status": "Pass",
+      "evidence": "3000 characters kept"
+    },
+    {
+      "id": "T239",
+      "group": "Input",
+      "action": "Phone: type a 48-character inquiry",
+      "expected": "Exact value and input-to-second-frame p95 under 100ms",
+      "status": "Pass",
+      "evidence": "48 events, p95 26ms"
+    },
+    {
+      "id": "T240",
+      "group": "Draft",
+      "action": "Phone: compose using synthetic details",
+      "expected": "Correct address and all seven fields encoded, including special characters",
+      "status": "Pass",
+      "evidence": "All seven fields and recipient checked"
+    },
+    {
+      "id": "T241",
+      "group": "Draft",
+      "action": "Phone: review status and fallback",
+      "expected": "Explicitly unsent; fallback available and no network submission",
+      "status": "Pass",
+      "evidence": "Your email is ready — it has not been sent yet Nothing has been sent yet. Review the draft in your email app and press Send. If the app does not open, use the email address on this page. OPEN EMAIL APPLICATION; blocked requests 0"
+    },
+    {
+      "id": "T242",
+      "group": "Draft",
+      "action": "Phone: edit after composing",
+      "expected": "Old mail link clears or reflects new text",
+      "status": "Fail",
+      "evidence": "Old draft still clickable"
+    },
+    {
+      "id": "T243",
+      "group": "Draft recovery",
+      "action": "Phone: compose again after correcting the text",
+      "expected": "New draft contains only the corrected message",
+      "status": "Pass",
+      "evidence": "Second compose; no outbound delivery"
+    },
+    {
+      "id": "T244",
+      "group": "Scroll",
+      "action": "Phone: scroll practice-areas/property-title-search/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/442 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T245",
+      "group": "Reveal",
+      "action": "Phone: new content on practice-areas/property-title-search/",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "16/16 measured; p95 850ms"
+    },
+    {
+      "id": "T246",
+      "group": "Scroll",
+      "action": "Phone: scroll home at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/349 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T247",
+      "group": "Reveal",
+      "action": "Phone: new content on home",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "10/10 measured; p95 800ms"
+    },
+    {
+      "id": "T248",
+      "group": "Scroll",
+      "action": "Phone: scroll profile/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/277 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T249",
+      "group": "Reveal",
+      "action": "Phone: new content on profile/",
+      "expected": "p95 to 90% opacity <=500ms after entering top 90% of viewport",
+      "status": "Fail",
+      "evidence": "4/4 measured; p95 617ms"
+    },
+    {
+      "id": "T250",
+      "group": "Scroll",
+      "action": "Phone: scroll faq/ at 1,600px/s",
+      "expected": "p95 frame gap <=33ms; no hidden content after settling",
+      "status": "Pass",
+      "evidence": "17ms p95; 0/228 gaps >50ms; 0 hidden"
+    },
+    {
+      "id": "T251",
+      "group": "Loading",
+      "action": "Phone: three fresh home visits",
+      "expected": "Median observed largest paint <=2.5s and accumulated early shift <=0.1",
+      "status": "Pass",
+      "evidence": "Median 820ms; max shift 0.000"
+    },
+    {
+      "id": "T252",
+      "group": "Navigation speed",
+      "action": "Phone: home to title guide, three runs",
+      "expected": "Median click to loaded destination <=1.5s",
+      "status": "Pass",
+      "evidence": "Median 652ms"
+    }
+  ],
+  "journeys": [
+    {
+      "audience": "Individual",
+      "job": "Check a flat before paying a deposit",
+      "path": "practice-areas/property-title-search/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 41,
+      "stepCount": 3,
+      "fit": 20,
+      "contactSeconds": 26
+    },
+    {
+      "audience": "Individual",
+      "job": "Sell an inherited share",
+      "path": "practice-areas/property-title-search/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 391,
+      "stepCount": 3,
+      "fit": 120,
+      "contactSeconds": 126
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Assess property offered as security",
+      "path": "practice-areas/property-title-search/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 78,
+      "stepCount": 3,
+      "fit": 30,
+      "contactSeconds": 36
+    },
+    {
+      "audience": "Individual",
+      "job": "Respond to delayed possession",
+      "path": "practice-areas/real-estate-property/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 301,
+      "stepCount": 3,
+      "fit": 94,
+      "contactSeconds": 100
+    },
+    {
+      "audience": "Independent",
+      "job": "Review a commercial lease",
+      "path": "practice-areas/real-estate-property/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 267,
+      "stepCount": 3,
+      "fit": 84,
+      "contactSeconds": 90
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Check authority to sign a property deal",
+      "path": "practice-areas/corporate-commercial-advisory/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 220,
+      "stepCount": 3,
+      "fit": 71,
+      "contactSeconds": 77
+    },
+    {
+      "audience": "Independent",
+      "job": "Respond to a trade mark objection",
+      "path": "practice-areas/intellectual-property-trademarks/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 232,
+      "stepCount": 3,
+      "fit": 74,
+      "contactSeconds": 80
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Assess trade mark infringement",
+      "path": "practice-areas/intellectual-property-trademarks/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 301,
+      "stepCount": 3,
+      "fit": 94,
+      "contactSeconds": 100
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Review liquidation reporting",
+      "path": "practice-areas/insolvency-restructuring/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 154,
+      "stepCount": 3,
+      "fit": 52,
+      "contactSeconds": 58
+    },
+    {
+      "audience": "Individual",
+      "job": "Complain about a faulty product",
+      "path": "practice-areas/civil-matters/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 77,
+      "stepCount": 3,
+      "fit": 30,
+      "contactSeconds": 36
+    },
+    {
+      "audience": "Independent",
+      "job": "Recover an unpaid invoice",
+      "path": "practice-areas/civil-matters/",
+      "device": "Desktop",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 728,
+        "emailTop": 818,
+        "height": 900
+      },
+      "words": 53,
+      "stepCount": 3,
+      "fit": 23,
+      "contactSeconds": 29
+    },
+    {
+      "audience": "Individual",
+      "job": "Check a flat before paying a deposit",
+      "path": "practice-areas/property-title-search/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 41,
+      "stepCount": 4,
+      "fit": 20,
+      "contactSeconds": 37
+    },
+    {
+      "audience": "Individual",
+      "job": "Sell an inherited share",
+      "path": "practice-areas/property-title-search/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 391,
+      "stepCount": 4,
+      "fit": 120,
+      "contactSeconds": 137
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Assess property offered as security",
+      "path": "practice-areas/property-title-search/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": true,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 78,
+      "stepCount": 4,
+      "fit": 30,
+      "contactSeconds": 47
+    },
+    {
+      "audience": "Individual",
+      "job": "Respond to delayed possession",
+      "path": "practice-areas/real-estate-property/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 301,
+      "stepCount": 4,
+      "fit": 94,
+      "contactSeconds": 111
+    },
+    {
+      "audience": "Independent",
+      "job": "Review a commercial lease",
+      "path": "practice-areas/real-estate-property/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 267,
+      "stepCount": 4,
+      "fit": 84,
+      "contactSeconds": 101
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Check authority to sign a property deal",
+      "path": "practice-areas/corporate-commercial-advisory/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 220,
+      "stepCount": 4,
+      "fit": 71,
+      "contactSeconds": 88
+    },
+    {
+      "audience": "Independent",
+      "job": "Respond to a trade mark objection",
+      "path": "practice-areas/intellectual-property-trademarks/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 232,
+      "stepCount": 4,
+      "fit": 74,
+      "contactSeconds": 91
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Assess trade mark infringement",
+      "path": "practice-areas/intellectual-property-trademarks/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 301,
+      "stepCount": 4,
+      "fit": 94,
+      "contactSeconds": 111
+    },
+    {
+      "audience": "Enterprise",
+      "job": "Review liquidation reporting",
+      "path": "practice-areas/insolvency-restructuring/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 154,
+      "stepCount": 4,
+      "fit": 52,
+      "contactSeconds": 69
+    },
+    {
+      "audience": "Individual",
+      "job": "Complain about a faulty product",
+      "path": "practice-areas/civil-matters/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 77,
+      "stepCount": 4,
+      "fit": 30,
+      "contactSeconds": 47
+    },
+    {
+      "audience": "Independent",
+      "job": "Recover an unpaid invoice",
+      "path": "practice-areas/civil-matters/",
+      "device": "Phone",
+      "supported": true,
+      "reached": true,
+      "firstFold": false,
+      "contact": {
+        "phone": "tel:+917503782318",
+        "email": "mailto:saurabhharjani1996@gmail.com",
+        "phoneTop": 2392,
+        "emailTop": 2483,
+        "height": 844
+      },
+      "words": 53,
+      "stepCount": 4,
+      "fit": 23,
+      "contactSeconds": 40
+    }
+  ],
+  "measurements": [
+    {
+      "device": "Desktop",
+      "run": 1,
+      "lcp": 156,
+      "shift": 0.0096966854142554,
+      "load": 161.59999990463257,
+      "click": 105
+    },
+    {
+      "device": "Desktop",
+      "run": 2,
+      "lcp": 192,
+      "shift": 0.0096966854142554,
+      "load": 207.89999985694885,
+      "click": 384
+    },
+    {
+      "device": "Desktop",
+      "run": 3,
+      "lcp": 152,
+      "shift": 0.0096966854142554,
+      "load": 177.40000009536743,
+      "click": 108
+    },
+    {
+      "device": "Phone",
+      "run": 1,
+      "lcp": 804,
+      "shift": 0,
+      "load": 1204.7000000476837,
+      "click": 634
+    },
+    {
+      "device": "Phone",
+      "run": 2,
+      "lcp": 820,
+      "shift": 0,
+      "load": 1221.7999999523163,
+      "click": 792
+    },
+    {
+      "device": "Phone",
+      "run": 3,
+      "lcp": 844,
+      "shift": 0,
+      "load": 1219.7999999523163,
+      "click": 652
+    }
+  ],
+  "scroll": [
+    {
+      "device": "Desktop",
+      "path": "practice-areas/property-title-search/",
+      "height": 9168,
+      "items": 16,
+      "hidden": 0,
+      "frames": 310,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": 833,
+      "maxReveal": 833,
+      "seen": 16
+    },
+    {
+      "device": "Desktop",
+      "path": "home",
+      "height": 6879,
+      "items": 10,
+      "hidden": 0,
+      "frames": 223,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 33,
+      "reveal95": 800,
+      "maxReveal": 800,
+      "seen": 10
+    },
+    {
+      "device": "Desktop",
+      "path": "profile/",
+      "height": 6138,
+      "items": 4,
+      "hidden": 0,
+      "frames": 197,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": 600,
+      "maxReveal": 600,
+      "seen": 4
+    },
+    {
+      "device": "Desktop",
+      "path": "faq/",
+      "height": 5148,
+      "items": 0,
+      "hidden": 0,
+      "frames": 159,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": null,
+      "maxReveal": null,
+      "seen": 0
+    },
+    {
+      "device": "Phone",
+      "path": "practice-areas/property-title-search/",
+      "height": 12628,
+      "items": 16,
+      "hidden": 0,
+      "frames": 442,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": 850,
+      "maxReveal": 850,
+      "seen": 16
+    },
+    {
+      "device": "Phone",
+      "path": "home",
+      "height": 10154,
+      "items": 10,
+      "hidden": 0,
+      "frames": 349,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": 800,
+      "maxReveal": 800,
+      "seen": 10
+    },
+    {
+      "device": "Phone",
+      "path": "profile/",
+      "height": 8209,
+      "items": 4,
+      "hidden": 0,
+      "frames": 277,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": 617,
+      "maxReveal": 617,
+      "seen": 4
+    },
+    {
+      "device": "Phone",
+      "path": "faq/",
+      "height": 6931,
+      "items": 0,
+      "hidden": 0,
+      "frames": 228,
+      "slow": 0,
+      "frame95": 17,
+      "maxGap": 17,
+      "reveal95": null,
+      "maxReveal": null,
+      "seen": 0
+    }
+  ],
+  "inputs": [
+    {
+      "device": "Desktop",
+      "p95": 32,
+      "samples": 48
+    },
+    {
+      "device": "Phone",
+      "p95": 26,
+      "samples": 48
+    }
+  ],
+  "rubric": [
+    {
+      "category": "Clarity",
+      "criterion": "Home identifies the advocate and work in its first 80 words",
+      "points": 0.5
+    },
+    {
+      "category": "Clarity",
+      "criterion": "Each service page gives at least one situation and a sequence",
+      "points": 0.5
+    },
+    {
+      "category": "Clarity",
+      "criterion": "Home shortcuts explicitly identify consumer and recovery work",
+      "points": 0
+    },
+    {
+      "category": "Clarity",
+      "criterion": "Process and title limitations are explained",
+      "points": 0.5
+    },
+    {
+      "category": "Fit",
+      "criterion": "All eleven client tasks have supporting text and a contact path",
+      "points": 0.5
+    },
+    {
+      "category": "Fit",
+      "criterion": "Profile provides a degree and specific experience",
+      "points": 0.5
+    },
+    {
+      "category": "Fit",
+      "criterion": "Profile or contact identifies a city, courts or regions served",
+      "points": 0
+    },
+    {
+      "category": "Fit",
+      "criterion": "Explains inquiry versus engagement",
+      "points": 0.5
+    },
+    {
+      "category": "Navigation",
+      "criterion": "All destinations load with valid internal links",
+      "points": 0.5
+    },
+    {
+      "category": "Navigation",
+      "criterion": "Desktop and mobile routes reach Contact and highlight the correct section",
+      "points": 0.5
+    },
+    {
+      "category": "Navigation",
+      "criterion": "Keyboard FAQ and Insights guidance work",
+      "points": 0.5
+    },
+    {
+      "category": "Navigation",
+      "criterion": "Missing pages recover within staging",
+      "points": 0
+    },
+    {
+      "category": "Contact",
+      "criterion": "Phone and email copy correctly across screen sizes",
+      "points": 0.5
+    },
+    {
+      "category": "Contact",
+      "criterion": "Direct email visible on first Contact screen at both widths",
+      "points": 0
+    },
+    {
+      "category": "Contact",
+      "criterion": "Form rejects bad details and never offers stale data",
+      "points": 0
+    },
+    {
+      "category": "Contact",
+      "criterion": "Dedicated quick sharing action",
+      "points": 0
+    },
+    {
+      "category": "Speed",
+      "criterion": "Load and navigation budgets met on both profiles",
+      "points": 0.5
+    },
+    {
+      "category": "Speed",
+      "criterion": "Scrolling stays within the frame budget",
+      "points": 0.5
+    },
+    {
+      "category": "Speed",
+      "criterion": "Content appears within the reveal budget",
+      "points": 0
+    },
+    {
+      "category": "Speed",
+      "criterion": "Typing is responsive and accurate",
+      "points": 0.5
+    }
+  ],
+  "browser": "156.0.8078.4",
+  "score": 6.5,
+  "finished": "2026-12-25T09:51:50.105Z"
+}
